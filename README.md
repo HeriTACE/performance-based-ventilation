@@ -83,8 +83,12 @@ agreement within the consortium on the licences and the author list.
    `out/` committed so an archived release holds a ready-to-use guide.
 3. Live page: https://heritace.github.io/performance-based-ventilation/ (Settings > Pages > Source: GitHub
    Actions). The workflow `.github/workflows/pages.yml` rebuilds it on every push to `main`.
-4. Zenodo: log in with GitHub (or link GitHub under Profile > GitHub), switch the repository on. Test the whole
-   flow first on https://sandbox.zenodo.org: records on zenodo.org are permanent (files cannot be removed).
+4. Zenodo: log in with GitHub (or link GitHub under Profile > GitHub) and switch the repository on. If it is not
+   listed, an owner of the HeriTACE organisation grants Zenodo access (GitHub > Settings > Applications >
+   Authorized OAuth Apps > Zenodo > Grant for HeriTACE, or approve the request under the organisation's
+   Third-party access). Use only this route: a manual upload on zenodo.org next to it would create a second
+   record with another DOI. Records on zenodo.org are permanent (files cannot be removed); test on
+   https://sandbox.zenodo.org first if in doubt.
 5. Create a GitHub release, e.g. tag `v1.0.0`, "D3.5 submission". Zenodo archives it and assigns two DOIs: one for
    this version and a concept DOI that always resolves to the latest version. Put the concept DOI in
    `CITATION.cff` and cite it in D3.5, together with the GitHub Pages link.
