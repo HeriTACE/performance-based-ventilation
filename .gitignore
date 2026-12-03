@@ -1,0 +1,4 @@
+__pycache__/
+*.pyc
+# Word and Excel lock files when the deliverable or a workbook is open next to the guide
+~$*

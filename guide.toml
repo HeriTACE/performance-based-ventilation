@@ -1,0 +1,212 @@
+# Settings and hand-written knowledge for build_guide.py.
+# The numbers in the guide come from selection_matrix.tsv; everything a designer reads as
+# explanation comes either from this file (principles, labels) or is computed from the matrix
+# (counts, ranges, rankings). Edit freely; the script only reads it.
+
+title = "Ventilation design guide for heritage townhouses (D3.5, v1)"
+
+# ---------------------------------------------------------------- criteria
+# A combination is acceptable when it meets all three; limits per archetype and envelope
+# scenario (the baseline values of D3.5). Key: "<archetype> <envelope>".
+[criteria]
+co2_min = 95.0          # % of occupied hours in CO2 Category II (same for all cases)
+
+[criteria.baseline."BE-A1 RB3"]
+comfort_min = 97.1      # % comfortable hours, worst occupant (D3.5 Sec. 2.2.5)
+rh90_max = 65.8
+[criteria.baseline."BE-A1 RB1"]
+comfort_min = 98.3      # RB1 baseline (D3.5 MCT RB1 section)
+rh90_max = 66.0
+[criteria.baseline."BE-A4 RB2"]
+comfort_min = 97.2      # upper apartments; ground-floor apartment excluded (D3.5 MFT section)
+rh90_max = 93.4
+
+# ---------------------------------------------------------------- mould
+# Mould status as built comes from the † marker in the matrix (some zone not mould-safe). A designer can
+# give the f-value of their own critical junction with --junction-f; it is then compared with the critical
+# f of the worst zone (class 1).
+
+# ---------------------------------------------------------------- codes
+[archetypes]
+"BE-A1" = "Middle-class townhouse"
+"BE-A2" = "Modest house"
+"BE-A3" = "Private mansion"
+"BE-A4" = "Multi-family townhouse"
+
+[heritage]
+"HV0" = "Highly valuable building as a whole"
+"HV1" = "Highly valuable façade, windows and interior"
+"HV2" = "Highly valuable façade with typical valuable interior elements"
+"HV3.1" = "Less valuable façade with valuable windows and interior elements"
+"HV3.2" = "Highly valuable façade with low valuable windows"
+"HV3.3" = "Highly valuable façade with low valuable interior"
+"HV4" = "Building without heritage value"
+
+[envelopes]
+"RB1" = "Light renovation: original window frames kept, front façade not insulated"
+"RB2" = "Renovation baseline of the multi-family townhouse: front façade not insulated"
+"RB3" = "Renovation with new wooden windows matching the original and the front façade insulated on the inside"
+
+[concepts]                # airflow principle; the system family (heat recovery or extract) is named separately
+"V1" = "Conventional: supply in the dry rooms, extract in the wet rooms"
+"V2" = "Conventional: trickle vents in the dry rooms, extract in the wet rooms"
+"V3" = "No mechanical ventilation"
+"V4" = "Hall supply"
+"V5" = "Hall supply"
+"V6" = "Cascade, supply in bedrooms"
+"V7" = "Cascade, exhaust in bedrooms"
+"V8" = "Cascade, supply in bedrooms"
+"V9" = "Cascade, exhaust in bedrooms"
+"V10" = "Active overflow"
+"V11" = "Active overflow"
+"V12" = "Infiltration based: extract only, fresh air through the leaky front façade"
+"V13" = "Decentralised variant 1: push-pull units"
+"V14" = "Decentralised variant 2: units with simultaneous supply and exhaust"
+
+# Variant details, optional. Key: "<archetype> <concept with variant>".
+[variants]
+"BE-A1 V1.3" = "second heat-recovery unit on the roof of the rear extension (office, WC, kitchen)"
+"BE-A4 V1.2" = "changing rooms switched from supply to exhaust (lower nominal flow)"
+"BE-A1 V12.1" = "exhaust along the entire back façade"
+
+[windows]
+"T" = "windows closed in winter"
+"F" = "windows opened in winter"
+
+[controls]
+"C1" = "Constant flow (continuous, 100 % design flow)"
+"C2" = "Central demand control (MaxRHCO2)"
+"C3" = "Two-zone demand control (Duco 2-zone)"
+"C4" = "Room-level demand control (Local, VAV per room)"
+
+# System families: the first technical choice a designer makes. Order = order in the guide.
+# name is shown first; code (optional) is the abbreviation, shown second.
+[[families]]
+name = "Central ventilation with heat recovery"
+code = "MVHR"
+codes = ["V1", "V5", "V8", "V9", "V11"]
+needs = "a central unit and supply and extract ducts to the rooms"
+[[families]]
+name = "Decentralised ventilation units"
+codes = ["V13", "V14"]
+needs = "a façade opening per room unit, no ducts"
+[[families]]
+name = "Mechanical extract with trickle vents"
+code = "MEV"
+codes = ["V2", "V4", "V6", "V7", "V10"]
+needs = "extract ducts and trickle vents (supply openings) in the façade or hall"
+[[families]]
+name = "Mechanical extract, supply by infiltration"
+code = "MEV, infiltration based"
+codes = ["V12"]
+needs = "extract ducts at the back only; no supply openings in the front façade"
+
+# ---------------------------------------------------------------- readable names
+# Shown first in the guide; the codes (V1.1, C4, RB3 ...) are shown second.
+[names.envelopes]
+"RB1" = "Original windows kept, façade not insulated"
+"RB2" = "Front façade not insulated"
+"RB3" = "New windows, façade insulated inside"
+
+[names.concepts]          # per base concept, within its system family
+"V1" = "Conventional"
+"V2" = "Conventional"
+"V3" = "No mechanical ventilation"
+"V4" = "Hall supply"
+"V5" = "Hall supply"
+"V6" = "Cascade, supply in bedrooms"
+"V7" = "Cascade, exhaust in bedrooms"
+"V8" = "Cascade, supply in bedrooms"
+"V9" = "Cascade, exhaust in bedrooms"
+"V10" = "Active overflow"
+"V11" = "Active overflow"
+"V12" = "Exhaust along the back façade"
+"V13" = "Push-pull units"
+"V14" = "Supply-and-exhaust units"
+
+[names.controls]
+"C1" = "constant flow"
+"C2" = "central control"
+"C3" = "two-zone control"
+"C4" = "room control"
+
+[names.windows]
+"T" = "windows closed"
+"F" = "windows open in winter"
+
+# ---------------------------------------------------------------- airtightness
+# Bands of n50 after renovation, shown on each envelope box and used by the Airtightness filter.
+# min is inclusive, max exclusive. The simulated cases have n50 = 1.41, 2.01 and 4.16 h⁻¹, so the limit
+# between the bands is judgement, not a simulation result.
+[[airtightness]]
+max = 3.0
+name = "airtight"
+label = "airtight (n50 < 3 h⁻¹)"
+text = "Front façade renovated: the supply must be organised, by mechanical supply or trickle vents."
+[[airtightness]]
+min = 3.0
+name = "leaky"
+label = "leaky (n50 ≥ 3 h⁻¹)"
+text = "Leaky front façade kept: infiltration supplies part of the fresh air, so mechanical extract with supply by infiltration becomes possible."
+
+# ---------------------------------------------------------------- principles
+# Hand-written knowledge, shown at the most specific node it matches.
+# Match keys (all optional, combined with AND): archetype, hv, envelope, family, concept, control.
+# 'concept' matches the base code (V1) or the full code (V1.3). Keep 'source' so every statement
+# stays traceable.
+
+[[principle]]
+text = "Indoor air quality comes first: a combination is only acceptable with at least 95 % of the occupied hours in CO₂ Category II. Energy use is compared only among acceptable combinations."
+source = "D3.5 Sec. 2.2.5"
+
+[[principle]]
+text = "Comfort failures (*) come from the capacity of the existing radiators, not from the ventilation concept itself. Their primary energy use is a lower bound. They become options again with extra heat emission (D3.8)."
+source = "D3.5 Sec. 2.2.3"
+
+[[principle]]
+text = "Room-level demand control (C4) gives the lowest energy use, followed by two-zone control (C3), central demand control (C2) and continuous flow (C1). Continuous flow is a fallback when a demand-controlled variant fails."
+source = "D3.5 MFT key findings; Sec. 2.6"
+
+[[principle]]
+family = "Central ventilation with heat recovery"
+text = "Central ventilation with heat recovery meets all criteria in both archetypes studied. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints."
+source = "D3.5 Sec. 2.6, 3.1"
+
+[[principle]]
+family = "Mechanical extract with trickle vents"
+text = "Natural supply through trickle vents raises the ventilation heat loss. With the existing radiators, comfort often drops below the baseline: in all mechanical-extract concepts of the multi-family townhouse and with hall supply in the middle-class townhouse. Check the emitter capacity before choosing mechanical extract."
+source = "D3.5 Sec. 2.2.3; MFT key findings"
+
+[[principle]]
+family = "Mechanical extract, supply by infiltration"
+text = "Uses the leaky front façade as the fresh-air supply, so no supply openings are needed in the façade of high heritage value. It works only with a leaky front façade (light renovation, RB1), and only in its first variant, with exhaust along the entire back façade."
+source = "D3.5 MCT RB1 key findings"
+
+[[principle]]
+family = "Mechanical extract, supply by infiltration"
+control = "C4"
+text = "With local control the CO₂ criterion is missed (69–73 %), but IAQ is 17–21 percentage points better than the baseline at a similar or lower energy use: an option when energy is the priority."
+source = "D3.5 MCT RB1 results"
+
+[[principle]]
+archetype = "BE-A4"
+text = "Dry rooms, bedrooms in particular, need supply air; extraction belongs in the wet rooms. Cascade with exhaust in the bedrooms fails on CO₂ in the multi-family townhouse."
+source = "D3.5 MFT key findings"
+
+[[principle]]
+archetype = "BE-A1"
+envelope = "RB3"
+text = "Mould: the bathroom junction (heritage detail of the front façade, f = 0.557) becomes mould-safe with f ≥ 0.61 or with post-ventilation in the bathroom."
+source = "D3.5 Table 4.5 note †"
+
+[[principle]]
+archetype = "BE-A1"
+hv = "HV3.3"
+text = "A façade of high value with an interior of low value allows the renovation with new windows (RB3: front façade insulated on the inside, new windows matching the original) and ducts through the interior."
+source = "D3.5 Table 4.2; to be refined"
+
+[[principle]]
+archetype = "BE-A1"
+envelope = "RB1"
+text = "When the windows or the interior must be kept, the front façade stays leaky and uninsulated (light renovation, RB1). Its junctions keep their existing f-values (0.24–0.40) and are not mould-safe in any combination studied."
+source = "D3.5 Table 4.5 notes †, RB1"

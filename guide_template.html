@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ventilation design guide</title>
+<!-- Page template for build_guide.py: the script fills the placeholders (double-underscore names) with static HTML
+     and the comparison data. Box positions are computed in Python, so the guide shows without JavaScript; the
+     script below adds the inputs (fading options that do not fit), the drawer, the filters and the Compare tab. -->
+<style>
+:root{--bg:#f7f6f3;--fg:#1d1d1b;--muted:#6b6b66;--line:#cfcdc6;--card:#fff;--ok:#2f7d4f;--warn:#b0701c;--no:#a33a3a;--note:#efede6;--sel:#2c5a8c;
+  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;--muted:#a3a29c;--line:#45443f;--card:#22211f;--ok:#6cc08f;--warn:#e0a85a;--no:#e38a8a;--note:#2b2a26;--sel:#7fb0e6;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}}
+:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a3a29c;--line:#45443f;--card:#22211f;--ok:#6cc08f;--warn:#e0a85a;--no:#e38a8a;--note:#2b2a26;--sel:#7fb0e6;
+  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+header{padding:20px 16px 8px;max-width:1600px;margin:auto}
+h1{font-size:1.35rem;margin:0 0 .3rem}
+.legend{color:var(--muted);font-size:.85em;margin:.2rem 0 .6rem;max-width:1000px}
+.keys{display:flex;gap:14px;flex-wrap:wrap;font-size:.85em;color:var(--muted);margin-bottom:.6rem}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;flex:none}
+.dot.ok{background:var(--ok)}.dot.comfort{background:var(--warn)}.dot.no{background:var(--no)}
+.filters{display:none;border-top:1px solid var(--line);padding:6px 0;font-size:.9em}
+.js .filters{display:block}
+.filters .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:3px 0}
+.filters b{min-width:150px;font-weight:600}
+.filters label{white-space:nowrap}
+select,input[type=number]{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:2px 6px;max-width:100%}
+input[type=number]{width:6em}
+.pr{background:var(--note);border-radius:6px;padding:.4rem .65rem;margin:.3rem 0;font-size:.9em}
+.pr small{color:var(--muted)}
+.tabs{display:none;gap:4px;border-bottom:1px solid var(--line);margin-top:8px}
+.js .tabs{display:flex}
+.tabs button{font:inherit;background:none;border:0;border-bottom:3px solid transparent;padding:6px 12px;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--sel);font-weight:600}
+main{max-width:1600px;margin:auto;padding:0 16px 24px}
+.chart{overflow-x:auto;padding:8px 0 16px}
+.heads{position:relative;height:22px;margin-bottom:6px}
+.ch{position:absolute;top:0;font-size:.75em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+.graph{position:relative}
+.graph svg{position:absolute;left:0;top:0;pointer-events:none}
+.graph path{fill:none;stroke:var(--line);stroke-width:2;transition:opacity .15s}
+.graph path.dim{opacity:.12}
+.node{position:absolute;display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--no);border-radius:7px;padding:7px 10px;overflow:hidden;transition:opacity .15s}
+.node.ok{border-left-color:var(--ok)}.node.comfort{border-left-color:var(--warn)}
+.node:hover{box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.node.sel{outline:2px solid var(--sel);outline-offset:1px}
+.node.picked{outline:2px solid var(--fg);outline-offset:1px}
+.node .g.picked{background:var(--note)}
+.node.dim{opacity:.15}
+.node.sys{cursor:pointer}
+.node .hd{display:block;color:inherit;text-decoration:none}
+.node .k{font-size:.7em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.node .t{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.node.sys .t{-webkit-line-clamp:1;padding-right:92px}
+.node .s{font-size:.78em;color:var(--muted);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .b{font-size:.78em;color:var(--muted);margin-top:1px}
+.node .o,.node .oh{display:flex;align-items:center;gap:8px;font-size:.84em;height:19px;white-space:nowrap}
+.node .oh{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;height:16px;margin-top:3px;padding-left:14px}
+.node .o .l,.node .oh .l{flex:1;overflow:hidden;text-overflow:ellipsis}
+.node .o .c,.node .oh .c{width:7.2em;color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis}
+.node .oh .c{font-size:1em}
+.node .o .f,.node .oh .f{width:4.4em;text-align:right}
+.node .o .pe,.node .oh .pe{width:3.8em;text-align:right}
+.node .o .f,.node .o .pe{font-variant-numeric:tabular-nums;color:var(--muted)}
+.node .g{display:flex;align-items:baseline;gap:8px;height:19px;margin-top:2px;font-size:.8em;font-weight:600;white-space:nowrap;border-top:1px solid var(--line);padding-top:2px}
+.node .g .l{flex:1;overflow:hidden;text-overflow:ellipsis}
+.node .g .gn{font-weight:400;color:var(--muted);font-size:.92em}
+.node .o{padding-left:10px}
+.node .o.off{opacity:.3}
+.node .o.off .l{text-decoration:line-through}
+.node .more{font-size:.74em;color:var(--muted);margin-top:2px}
+.cmp{display:none;position:absolute;top:6px;right:8px;font:inherit;font-size:.78em;width:96px;padding:2px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;z-index:2}
+.js .cmp{display:block}
+.cmp.sm{position:static;width:84px;font-size:.92em;font-weight:400;padding:0;margin-left:4px}
+.cmp[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cmp:disabled{opacity:.4;cursor:default}
+aside{position:fixed;top:0;right:0;height:100vh;width:min(760px,100vw);overflow:auto;background:var(--card);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(0,0,0,.15);padding:14px 16px;transform:translateX(105%);transition:transform .2s;z-index:5}
+aside.open{transform:none}
+.x{float:right;font:inherit;font-size:1.2rem;background:none;border:0;color:var(--muted);cursor:pointer}
+h2{font-size:1.05rem;margin:0 0 .4rem}
+h3{font-size:.95rem;margin:1rem 0 .2rem}
+.detail ul{padding-left:1.1rem;margin:.3rem 0 .6rem}
+.hint{color:var(--muted)}
+table{border-collapse:collapse;font-size:.8em;margin:.4rem 0;width:100%}
+th,td{border-bottom:1px solid var(--line);padding:.25rem .35rem;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.st{white-space:nowrap;font-weight:600}.st.ok{color:var(--ok)}.st.comfort{color:var(--warn)}.st.no{color:var(--no)}
+#details{border-top:1px solid var(--line);margin-top:16px}
+#details .detail{padding:10px 0;border-bottom:1px solid var(--line)}
+.js #details{display:none}
+#compare{display:none;padding-top:12px;max-width:1200px}
+.mode-compare #guide{display:none}.mode-compare #compare{display:block}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:.3rem 0 .8rem}
+.chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:2px 4px 2px 10px;font-size:.85em}
+.chip button{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1em;padding:0 4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.panel{margin:0 0 18px}
+.panel .ttl{font-weight:600}
+.panel .ttl small{font-weight:400;color:var(--muted)}
+.panel svg{display:block;overflow:visible}
+.panel text{fill:var(--muted);font-size:11px}
+.panel text.lab{fill:var(--fg);font-size:12px}
+.panel text.sub{fill:var(--muted);font-size:10.5px}
+.panel .grid{stroke:var(--line);stroke-width:1}
+.panel .lim{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3}
+.panel .you{stroke:var(--sel);stroke-width:2}
+.panel .hit{fill:transparent;cursor:default}
+.panel .hit:focus{outline:none}
+.panel .hit:focus+circle,.panel .hit:hover+circle{stroke:var(--fg)}
+.ckeys{display:flex;gap:16px;flex-wrap:wrap;font-size:.85em;color:var(--muted);margin:.2rem 0 1rem;align-items:center}
+.tip{position:fixed;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:.82em;box-shadow:0 2px 10px rgba(0,0,0,.18);max-width:320px;z-index:9;display:none}
+.tip b{font-weight:600}.tip .m{color:var(--muted)}
+.empty{color:var(--muted);padding:24px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>__TITLE__</h1>
+  <p class="legend">__LEGEND__</p>
+  <div class="keys">
+    <span><i class="dot ok"></i>meets all criteria</span>
+    <span><i class="dot comfort"></i>needs extra emitter capacity (fails comfort with the existing radiators)</span>
+    <span><i class="dot no"></i>no acceptable option</span>
+    <span>__INTRO__</span>
+  </div>
+  __PRINCIPLES__
+  <div class="filters">__FILTERS__</div>
+  <div class="tabs" role="tablist">
+    <button type="button" role="tab" id="tg" aria-selected="true">Guide</button>
+    <button type="button" role="tab" id="tc" aria-selected="false">Compare (0)</button>
+  </div>
+</header>
+<main>
+  <div id="guide">
+    <div class="chart">__GRAPH__</div>
+    <div id="details"><h2>Explanation per box</h2>__DETAILS__</div>
+  </div>
+  <section id="compare" aria-label="Compare systems"></section>
+</main>
+<aside id="panel"></aside>
+<div class="tip" id="tip"></div>
+<script id="cmpdata" type="application/json">/*__COMPARE__*/{}</script>
+<script>
+document.documentElement.classList.add("js");
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+const CMP = JSON.parse($("cmpdata").textContent);
+const panel = $("panel");
+let selected = null;
+function close() {
+  panel.classList.remove("open");
+  if (selected) { selected.classList.remove("sel"); selected = null; }
+}
+document.querySelectorAll(".graph .node").forEach(a => a.addEventListener("click", ev => {
+  if (ev.target.closest("button")) return;
+  ev.preventDefault();
+  if (selected) selected.classList.remove("sel");
+  selected = a; a.classList.add("sel");
+  panel.innerHTML = '<button class="x" title="close">×</button>' + document.querySelector(a.dataset.d || a.getAttribute("href")).innerHTML;
+  panel.querySelector(".x").onclick = close;
+  panel.classList.add("open");
+}));
+document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+
+// ---------------------------------------------------------------- constraints and filters
+function constraints() {
+  const fj = parseFloat($("fj").value);
+  return {em: $("fe").value, fj: isNaN(fj) ? null : fj};
+}
+// does an option fit the designer's constraints? returns [fits, reason]
+function fits(o, c) {
+  if (o.st === "no") return [false, "rejected: " + o.why];
+  if (o.st === "comfort" && c.em !== "spare") return [false, c.em === "existing" ? "needs extra emitter capacity" : "fails comfort with the existing radiators"];
+  if (c.fj !== null && o.f > c.fj) return [false, `needs junction f ≥ ${o.f.toFixed(3)}`];
+  return [true, o.st === "comfort" ? "fits with extra emitter capacity" : "meets all criteria"];
+}
+const boxes = [...document.querySelectorAll(".graph .node")];
+boxes.forEach(b => { const c = b.querySelector(".b"); if (c) c.dataset.orig = c.textContent; });
+function update() {
+  const a = $("fa").value, h = $("fh").value, band = $("fb").value, c = constraints();
+  const fams = new Set([...$("ff").querySelectorAll("input:checked")].map(i => i.value));
+  const has = (b, k, v) => !v || (b.dataset[k] || "").split(" ").includes(v);
+  boxes.forEach(b => {
+    const on = has(b, "arch", a) && has(b, "hv", h) && has(b, "band", band) && (!b.dataset.fam || fams.has(b.dataset.fam));
+    b.classList.toggle("dim", !on);
+    if (!b.classList.contains("sys")) return;
+    let fit = 0, open = 0;
+    b.querySelectorAll(".o").forEach(o => {
+      const st = o.dataset.st, f = +o.dataset.f;
+      const off = (st === "comfort" && c.em === "existing") || (c.fj !== null && f > c.fj);
+      o.classList.toggle("off", off);
+      if (!off && (st === "ok" || (st === "comfort" && c.em === "spare"))) fit++;
+      if (!off) open++;
+    });
+    const n = b.querySelector(".b");
+    n.textContent = c.em || c.fj !== null ? `${fit} fit your constraints` : n.dataset.orig;
+    b.classList.remove("ok", "comfort", "no");
+    b.classList.add(fit ? "ok" : open ? "comfort" : "no");
+  });
+  document.querySelectorAll(".graph path").forEach(p =>
+    p.classList.toggle("dim", $(p.dataset.a).classList.contains("dim") || $(p.dataset.b).classList.contains("dim")));
+  if (document.body.classList.contains("mode-compare")) renderCompare();
+}
+["fa", "fh", "fb", "fe"].forEach(i => $(i).onchange = update);
+$("fj").oninput = update;
+$("ff").onchange = update;
+
+// ---------------------------------------------------------------- selection for the comparison
+// a selection is a system or one airflow principle within it; colour follows the selection: it keeps its slot
+// until it is removed; at most five selections
+const MAXSEL = 5, slots = {};
+let picked = [];
+function setPicked(id, on) {
+  if (on && !picked.includes(id) && picked.length < MAXSEL) {
+    const used = new Set(Object.values(slots));
+    slots[id] = [1, 2, 3, 4, 5].find(s => !used.has(s));
+    picked.push(id);
+  } else if (!on) {
+    picked = picked.filter(x => x !== id); delete slots[id];
+  }
+  document.querySelectorAll(".cmp").forEach(b => {
+    const p = picked.includes(b.dataset.box);
+    b.setAttribute("aria-pressed", p); b.textContent = p ? "✓ comparing" : "+ compare";
+    b.disabled = !p && picked.length >= MAXSEL;
+    b.title = b.disabled ? `at most ${MAXSEL} selections; remove one first` : "";
+    (b.closest(".g") || b.closest(".node")).classList.toggle("picked", p);
+  });
+  $("tc").textContent = `Compare (${picked.length})`;
+  if (document.body.classList.contains("mode-compare")) renderCompare();
+}
+document.querySelectorAll(".cmp").forEach(b => b.onclick = () => setPicked(b.dataset.box, b.getAttribute("aria-pressed") !== "true"));
+function showTab(compare) {
+  document.body.classList.toggle("mode-compare", compare);
+  $("tg").setAttribute("aria-selected", !compare); $("tc").setAttribute("aria-selected", compare);
+  close();
+  if (compare) renderCompare();
+}
+$("tg").onclick = () => showTab(false);
+$("tc").onclick = () => showTab(true);
+
+// ---------------------------------------------------------------- the comparison: one strip chart per measure
+const METRICS = [
+  {k: "pe", t: "Primary energy", u: "kWh/m²·year", better: "lower"},
+  {k: "co2", t: "Time in CO₂ Category II", u: "% of occupied hours", better: "higher", lim: "co2"},
+  {k: "comfort", t: "Thermal comfort, worst occupant", u: "% of time", better: "higher", lim: "comfort"},
+  {k: "rh90", t: "Humidity, 90th percentile", u: "% relative humidity", better: "lower", lim: "rh90"},
+  {k: "f", t: "Junction temperature factor needed to be mould-safe", u: "f, class 1, worst zone", better: "lower", you: true},
+];
+const fmt = (k, v) => k === "f" ? v.toFixed(3) : v.toFixed(1);
+const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
+function niceTicks(lo, hi, n) {
+  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+  const out = [];
+  for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
+  return out;
+}
+function renderCompare() {
+  const root = $("compare"), c = constraints();
+  if (!picked.length) {
+    root.innerHTML = '<p class="empty">No systems selected yet. In the Guide, press “+ compare” on up to five systems or airflow principles (the button ' +
+      'on a principle heading), for example the same principle behind two envelopes, to see what more airtightness changes.</p>';
+    return;
+  }
+  const sel = picked.map(id => ({id, slot: slots[id], ...CMP[id]}));
+  const what = s => s.sys ? `${s.name} (${s.sys})` : s.name;  // a principle names its system
+  let h = '<div class="chips">' + sel.map(s =>
+    `<span class="chip"><i class="sw" style="background:var(--s${s.slot})"></i>${esc(what(s))} · ${esc(s.case)}` +
+    `<button type="button" data-rm="${s.id}" title="remove" aria-label="remove ${esc(what(s))}">×</button></span>`).join("") + "</div>";
+  h += '<div class="ckeys"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg> fits your constraints</span>' +
+    '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--muted)" stroke-width="2"/></svg> does not fit (rejected, comfort, or junction f)</span>' +
+    '<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" class="lim" stroke="var(--fg)" stroke-dasharray="3 3"/></svg> limit of that case</span>' +
+    (c.fj !== null ? `<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" stroke="var(--sel)" stroke-width="2"/></svg> your junction f (${c.fj})</span>` : "") +
+    '<span>&lt; primary energy is a lower bound (existing radiators too small): the real value lies further left</span>' +
+    '<span>every axis: worse to the left, better to the right</span></div>';
+  h += METRICS.map((m, i) => `<div class="panel"><div class="ttl">${m.t} <small>${m.u} · ${m.better} is better, so better lies to the right</small></div><div id="p${i}"></div></div>`).join("");
+  // summary table and the full table: every value in the charts is also readable here
+  h += "<h3>Summary</h3><table><tr><th>Selection</th><th>Case</th><th>Fit your constraints</th><th>Lowest primary energy that fits</th>" +
+    "<th>Junction f needed, lowest among those that fit</th><th>Need extra emitter capacity</th></tr>";
+  sel.forEach(s => {
+    const ok = s.opts.filter(o => fits(o, c)[0]);
+    const best = ok.slice().sort((a, b) => a.pe - b.pe)[0];
+    h += `<tr><td><i class="sw" style="background:var(--s${s.slot})"></i> ${esc(what(s))}</td><td>${esc(s.case)}</td>` +
+      `<td class="n">${ok.length} of ${s.opts.length}</td><td>${best ? `${esc(best.name)} (${esc(best.code)}): ${best.lower ? ">" : ""}${best.pe.toFixed(1)}` : "none"}</td>` +
+      `<td class="n">${ok.length ? Math.min(...ok.map(o => o.f)).toFixed(3) : "–"}</td><td class="n">${s.opts.filter(o => o.st === "comfort").length}</td></tr>`;
+  });
+  h += "</table><h3>All options</h3><table><tr><th>Selection</th><th>Option</th><th>Code</th><th>Your constraints</th>" +
+    METRICS.map(m => `<th>${m.t}</th>`).join("") + "</tr>";
+  sel.forEach(s => s.opts.forEach(o => {
+    const [ok, why] = fits(o, c);
+    h += `<tr><td>${esc(what(s))} · ${esc(s.case_code)}</td><td>${esc(o.name)}</td><td>${esc(o.code)}</td><td>${ok ? "fits" : "does not fit"}: ${esc(why)}</td>` +
+      METRICS.map(m => `<td class="n">${m.k === "pe" && o.lower ? ">" : ""}${fmt(m.k, o[m.k])}</td>`).join("") + "</tr>";
+  }));
+  root.innerHTML = h + "</table>";
+  root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => setPicked(b.dataset.rm, false));
+  METRICS.forEach((m, i) => drawPanel($("p" + i), m, sel, c));
+}
+function drawPanel(el, m, sel, c) {
+  const W = Math.max(520, el.clientWidth), L = 300, R = 24, RH = 36, top = 6, H = top + RH * sel.length + 26;
+  const vals = sel.flatMap(s => s.opts.map(o => o[m.k]))
+    .concat(m.lim ? sel.map(s => s.limits[m.lim]).filter(v => v != null) : [])
+    .concat(m.you && c.fj !== null ? [c.fj] : []);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  // better to the right: axes where lower is better run from high (left) to low (right)
+  const flip = m.better === "lower", x = v => L + (flip ? hi - v : v - lo) / (hi - lo) * (W - L - R);
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(m.t)} per option, one row per system">`;
+  niceTicks(lo, hi, 6).forEach(t => {
+    s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + RH * sel.length}"/>` +
+      `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${m.k === "f" ? t.toFixed(2) : t}</text>`;
+  });
+  sel.forEach((sy, r) => {
+    const cy = top + RH * r + RH / 2;
+    s += `<circle cx="10" cy="${cy}" r="5" fill="var(--s${sy.slot})"/>` +
+      `<text class="lab" x="22" y="${cy - 2}">${esc(cut(sy.name, 40))}</text>` +
+      `<text class="sub" x="22" y="${cy + 11}">${esc(cut(sy.case_code + " · " + (sy.sys ? sy.sys + " · " : "") + sy.case, 52))}</text>`;
+    if (m.lim && sy.limits[m.lim] != null)
+      s += `<line class="lim" x1="${x(sy.limits[m.lim])}" x2="${x(sy.limits[m.lim])}" y1="${cy - RH / 2 + 3}" y2="${cy + RH / 2 - 3}"><title>limit of this case: ${sy.limits[m.lim]}</title></line>`;
+    // options with the same value are spread a little vertically so none hides another
+    const seen = {};
+    sy.opts.forEach((o, j) => {
+      const v = o[m.k], key = v.toFixed(m.k === "f" ? 3 : 1), n = seen[key] = (seen[key] || 0) + 1;
+      const dy = n === 1 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 5, [ok] = fits(o, c);
+      const col = `var(--s${sy.slot})`;
+      s += `<circle class="hit" tabindex="0" cx="${x(v)}" cy="${cy + dy}" r="12" data-s="${sy.id}" data-o="${j}" data-m="${m.k}"/>` +
+        (ok ? `<circle cx="${x(v)}" cy="${cy + dy}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`
+            : `<circle cx="${x(v)}" cy="${cy + dy}" r="4" fill="var(--card)" stroke="${col}" stroke-width="2"/>`);
+      if (m.k === "pe" && o.lower)
+        s += `<path d="M${x(v) - 7} ${cy + dy - 3} l-4 3 l4 3" fill="none" stroke="${col}" stroke-width="1.5"/>`;  // the real value lies further left
+    });
+  });
+  if (m.you && c.fj !== null)
+    s += `<line class="you" x1="${x(c.fj)}" x2="${x(c.fj)}" y1="${top - 4}" y2="${top + RH * sel.length + 4}"><title>your junction f</title></line>`;
+  el.innerHTML = s + "</svg>";
+  el.querySelectorAll(".hit").forEach(dot => {
+    const show = ev => {
+      const sy = CMP[dot.dataset.s], o = sy.opts[+dot.dataset.o], [ok, why] = fits(o, constraints());
+      const tip = $("tip");
+      tip.innerHTML = `<b>${esc(o.name)}</b> <span class="m">${esc(o.code)}</span><br>${esc(sy.sys ? `${sy.name} (${sy.sys})` : sy.name)} · ${esc(sy.case)}<br>` +
+        `${esc(m.t)}: <b>${m.k === "pe" && o.lower ? "at least " : ""}${fmt(m.k, o[m.k])}</b> ${esc(m.u)}<br><span class="m">${ok ? "fits" : "does not fit"}: ${esc(why)}</span>`;
+      const r = dot.getBoundingClientRect();
+      tip.style.display = "block";
+      tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, r.right + 6) + "px";
+      tip.style.top = Math.max(8, r.top - tip.offsetHeight - 4) + "px";
+    };
+    const hide = () => { $("tip").style.display = "none"; };
+    dot.addEventListener("mouseenter", show); dot.addEventListener("focus", show);
+    dot.addEventListener("mouseleave", hide); dot.addEventListener("blur", hide);
+  });
+}
+addEventListener("resize", () => { if (document.body.classList.contains("mode-compare")) renderCompare(); });
+</script>
+</body>
+</html>

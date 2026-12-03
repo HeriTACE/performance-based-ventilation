@@ -1,0 +1,38 @@
+# Citation metadata (https://citation-file-format.github.io). GitHub shows it as "Cite this repository".
+# Before the first release: complete the author list (and ORCIDs), and add the DOI once Zenodo has
+# assigned one (use the concept DOI, which always resolves to the latest version).
+cff-version: 1.2.0
+message: "If you use this design guide, please cite it as below."
+type: software
+title: "Ventilation design guide for heritage townhouses (heriTACE D3.5)"
+abstract: >-
+  An interactive design guide that turns the selection matrix of heriTACE deliverable D3.5 into a graph a
+  designer can walk: archetype, heritage value, envelope and airtightness (n50), ventilation system and
+  airflow principle, with ranked concept and control combinations. Constraints such as heat emitter capacity
+  and the temperature factor of the worst junction fade the options that do not fit, and a Compare tab sets
+  systems or airflow principles side by side. The page is generated from the matrix by a Python script using
+  only the standard library.
+authors:
+  - family-names: "De Jonge"
+    given-names: "Klaas"
+    affiliation: "Ghent University"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+  # - family-names: "..."
+  #   given-names: "..."
+  #   affiliation: "..."
+version: "1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - heritage buildings
+  - townhouses
+  - ventilation
+  - indoor air quality
+  - thermal comfort
+  - mould risk
+  - airtightness
+  - design guide
+repository-code: "https://github.com/HeriTACE/performance-based-ventilation"
+url: "https://heritace.github.io/performance-based-ventilation/"
+# doi: "10.5281/zenodo.<concept-record-id>"
