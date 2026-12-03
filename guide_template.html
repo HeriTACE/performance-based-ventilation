@@ -259,7 +259,7 @@ const METRICS = [
   {k: "f", t: "Junction temperature factor needed to be mould-safe", u: "f, class 1, worst zone", better: "lower", you: true},
 ];
 const fmt = (k, v) => v === null || v === undefined ? "–" : k === "f" ? v.toFixed(3) : v.toFixed(1);
-// a value as in the matrix: > lower bound, ≈ approximate, ‡ ventilation energy relative to the original state
+// a value as in the matrix: > lower bound, ≈ approximate, ‡ primary energy of the ventilation energy only
 const val = (m, o) => (m.k === "pe" && o.lower ? ">" : "") + ((m.k === "co2" || m.k === "comfort") && o.approx ? "≈" : "") +
   fmt(m.k, o[m.k]) + (m.k === "pe" && o.vent ? " ‡" : "");
 const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
@@ -287,8 +287,8 @@ function renderCompare() {
     '<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" class="lim" stroke="var(--fg)" stroke-dasharray="3 3"/></svg> limit of that case</span>' +
     (c.fj !== null ? `<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" stroke="var(--sel)" stroke-width="2"/></svg> your junction f (${c.fj})</span>` : "") +
     '<span>&lt; primary energy is a lower bound (existing radiators too small): the real value lies further left</span>' +
-    (sel.some(s => s.opts.some(o => o.vent)) ? '<span>‡ ventilation energy relative to the original state (Estonian case): ' +
-      'not total primary energy, so compare it within that case only</span>' : "") +
+    (sel.some(s => s.opts.some(o => o.vent)) ? '<span>‡ primary energy of the ventilation energy relative to the original ' +
+      'state (Estonian case): not the total primary energy of the building, so compare it within that case only</span>' : "") +
     '<span>every axis: worse to the left, better to the right</span></div>';
   h += METRICS.map((m, i) => `<div class="panel"><div class="ttl">${m.t} <small>${m.u} · ${m.better} is better, so better lies to the right</small></div><div id="p${i}"></div></div>`).join("");
   // summary table and the full table: every value in the charts is also readable here
@@ -361,7 +361,7 @@ function drawPanel(el, m, sel, c) {
       const tip = $("tip");
       tip.innerHTML = `<b>${esc(o.name)}</b> <span class="m">${esc(o.code)}</span><br>${esc(sy.sys ? `${sy.name} (${sy.sys})` : sy.name)} · ${esc(sy.case)}<br>` +
         `${esc(m.t)}: <b>${m.k === "pe" && o.lower ? "at least " : ""}${esc(val(m, o))}</b> ${esc(m.u)}` +
-        (m.k === "pe" && o.vent ? '<br><span class="m">‡ ventilation energy relative to the original state, not total primary energy</span>' : "") +
+        (m.k === "pe" && o.vent ? '<br><span class="m">‡ primary energy of the ventilation energy relative to the original state, not the total primary energy of the building</span>' : "") +
         ((m.k === "co2" || m.k === "comfort") && o.approx ? '<br><span class="m">≈ approximate value</span>' : "") +
         `<br><span class="m">${ok ? "fits" : "does not fit"}: ${esc(why)}</span>`;
       const r = dot.getBoundingClientRect();

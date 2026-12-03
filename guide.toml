@@ -26,7 +26,7 @@ comfort_min = 97.2      # upper apartments; ground-floor apartment excluded (D3.
 rh90_max = 93.4
 # A case without comfort_min or rh90_max is not checked on that criterion; note says why.
 [criteria.baseline."EE-A1 as built"]
-note = "Thermal comfort is not a criterion here: the Estonian model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available."
+note = "CO₂ Category II limits per room type: 950 ppm in bedrooms and 1 200 ppm in the other rooms (outdoor 400 ppm), for the most exposed occupant of a stochastic profile with four persons (IDA ICE 5.2, Estonian TRY 1990–2020). Thermal comfort is not a criterion here: the model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available."
 
 # ---------------------------------------------------------------- mould
 # Mould status as built comes from the † marker in the matrix (some zone not mould-safe). A designer can
@@ -190,6 +190,13 @@ name = "leaky"
 label = "leaky (n50 ≥ 3 h⁻¹)"
 text = "Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical extract with supply by infiltration possible."
 
+# Archetypes whose airtightness column holds another measure than n50. Their envelope shows that measure and is
+# not placed in an airtightness band.
+[airtightness_measure."EE-A1"]
+name = "qE50"
+unit = "m³/(h·m²)"
+note = "Airtightness is given as qE50, the air leakage rate at 50 Pa per square metre of envelope area, not as n50. It cannot be converted without the envelope area and volume of the building, so it is not placed in an airtightness band."
+
 # ---------------------------------------------------------------- principles
 # Hand-written knowledge, shown at the most specific node it matches.
 # Match keys (all optional, combined with AND): archetype, hv, envelope, family, concept, control.
@@ -264,5 +271,5 @@ source = "D3.5 Estonia key findings"
 
 [[principle]]
 archetype = "EE-A1"
-text = "Energy here is ventilation energy relative to the original state (‡), not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions."
+text = "Energy here (‡) is the primary energy of the ventilation energy relative to the original state: the heat need of the concept minus that of the original ventilation, plus fan electricity, per heated floor area, with the building gas boiler (efficiency about 0.97) and the Estonian weighting factors (natural gas 1.0, electricity 2.0). It is not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions."
 source = "D3.5 Table 4.5 note ‡"

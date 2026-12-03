@@ -224,7 +224,8 @@ def attach_principles(node, cfg):
 
 
 def fmt_pe(r):
-    """> lower bound (existing radiators too small); ‡ ventilation energy relative to the original state."""
+    """> lower bound (existing radiators too small); ‡ primary energy of the ventilation energy relative to the
+    original state (Estonian case)."""
     return (">" if r["pe_lower"] else "") + f"{r['pe']:.1f}" + (" ‡" if r.get("pe_vent") else "")
 
 
@@ -237,7 +238,7 @@ def explain_case(node, cfg):
     rows, c = node.rows, node.ctx
     case = f"{c['archetype']} {c['envelope']}"
     base = cfg["criteria"]["baseline"].get(case, {})
-    node.why.append(f"n50 = {rows[0]['n50']:.2f} h⁻¹. {cfg['envelopes'].get(c['envelope'], '')}.")
+    node.why.append(f"{airtightness(c['archetype'], rows[0]['n50'], cfg)[0]}. {cfg['envelopes'].get(c['envelope'], '')}.")
     limits = [f"CO₂ Cat. II ≥ {cfg['criteria']['co2_min']:g} %"]
     limits += [f"comfort ≥ {base['comfort_min']} %"] if "comfort_min" in base else []
     limits += [f"RH90 ≤ {base['rh90_max']} %"] if "rh90_max" in base else []
@@ -283,7 +284,7 @@ def explain_family(node, cfg, fam):
         pes = [r["pe"] for r in ok]
         rng = f"{min(pes):.1f}" if min(pes) == max(pes) else f"{min(pes):.1f}–{max(pes):.1f}"
         node.why.append(f"Primary energy of those: {rng} kWh/m²·year"
-                        + (" (ventilation energy relative to the original state, ‡)." if rows[0].get("pe_vent") else "."))
+                        + (" (‡: only the ventilation energy relative to the original state)." if rows[0].get("pe_vent") else "."))
     reasons = Counter(k for r in rows for k, _ in r["fails"])
     if reasons:
         node.why.append("Failures: " + ", ".join(f"{k} in {v}" for k, v in reasons.most_common()) + ".")
@@ -296,6 +297,16 @@ def explain_family(node, cfg, fam):
         node.why.append(f"Airflow principle {desc if desc.lower() != short.lower() else short} ({base}): "
                         f"{len(ok_g)} of {len(grp)} meet all criteria{rng}.")
     node.why = [w for w in node.why if w]
+
+
+def airtightness(arch, value, cfg):
+    """Text, band index and band of an envelope's airtightness: n50 in h⁻¹, or the measure the archetype's
+    results use instead ([airtightness_measure] in guide.toml, e.g. qE50), which gets no band."""
+    m = cfg.get("airtightness_measure", {}).get(arch)
+    if m:
+        return f"{m['name']} = {value:g} {m['unit']}", None, {}
+    bi, band = band_of(value, cfg)
+    return f"n50 = {value:.2f} h⁻¹", bi, band
 
 
 def band_of(n50, cfg):
@@ -319,15 +330,18 @@ def build(rows, cfg):
         na.cases = []
         for env in sorted({r["envelope"] for r in ra}, key=lambda e: next(r["n50"] for r in ra if r["envelope"] == e)):
             rc = [r for r in ra if r["envelope"] == env]
-            n50, (bi, band) = rc[0]["n50"], band_of(rc[0]["n50"], cfg)
+            tight, bi, band = airtightness(arch, rc[0]["n50"], cfg)
             hvs = sorted({h for r in rc for h in r["hv"]})
-            nc = Node(3, f"{nm(cfg, 'envelopes', env)} ({env}), n50 = {n50:.2f} h⁻¹",
+            nc = Node(3, f"{nm(cfg, 'envelopes', env)} ({env}), {tight}",
                       {"archetype": arch, "envelope": env, "hv": hvs}, rc)
             nc.kind, nc.short = "Envelope and airtightness", nm(cfg, "envelopes", env)
-            nc.sub = f"n50 = {n50:.2f} h⁻¹" + (f", {band['name']}" if band.get("name") else "") + f" · {env}"
+            nc.sub = tight + (f", {band['name']}" if band.get("name") else "") + f" · {env}"
             nc.band = bi
             if band:
                 nc.why.append(f"{band['label']}: {band.get('text', '')}")
+            measure = cfg.get("airtightness_measure", {}).get(arch, {})
+            if measure.get("note"):
+                nc.why.append(measure["note"])
             explain_case(nc, cfg)
             attach_principles(nc, cfg)
             add_families(nc, rc, cfg)
@@ -597,8 +611,8 @@ LEGEND = ("Options per system: green meets all criteria; amber fails only therma
           "radiators, so it needs extra emitter capacity (its primary energy is then a lower bound, >); rejected "
           "options (not enough time in CO₂ Category II, or too humid) are counted, not listed. 'f needed': the "
           "temperature factor the worst junction needs to be mould-safe (class 1, worst zone). † with the existing "
-          "junctions another zone is not mould-safe (D3.5 Table 4.5). ‡ ventilation energy relative to the original "
-          "state (Estonian case), not total primary energy. ≈ approximate value. – not yet available. Codes such as "
+          "junctions another zone is not mould-safe (D3.5 Table 4.5). ‡ primary energy of the ventilation energy relative "
+          "to the original state (Estonian case, Estonian weighting factors), not the total primary energy of the building. ≈ approximate value. – not yet available. Codes such as "
           "V1.1 + C4 refer to D3.5.")
 INTRO = ("Read from left to right. Lines from several heritage values into one envelope: those values lead to the same "
          "renovation, so to the same simulated case. A lower n50 means more effort in airtightness; compare the systems "

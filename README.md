@@ -15,7 +15,7 @@ The page reads from left to right, in four columns:
 2. **Heritage value**: what has to be preserved (façade, windows, interior). It decides how far the envelope
    can be renovated, so it leads to an envelope.
 3. **Envelope and airtightness**: the renovated (or original) envelope that was simulated, with its airtightness
-   n50 and whether that counts as airtight or leaky. When several heritage values lead to the same envelope, their
+   (n50, and whether that counts as airtight or leaky; the Estonian results give qE50 instead). When several heritage values lead to the same envelope, their
    lines cross into one box. Reading this column top to bottom shows what more effort in airtightness means for
    the ventilation.
 4. **System and options**: per ventilation system (central with heat recovery, decentralised units, mechanical
@@ -68,7 +68,7 @@ Energy is compared only among options that meet these criteria. Marks next to va
 |---|---|
 | > | lower bound: the existing radiators are too small, so the real energy use is higher |
 | † | with the existing junctions, a zone (not necessarily the worst one) is not mould-safe |
-| ‡ | ventilation energy relative to the original state, not total primary energy (Estonian case) |
+| ‡ | primary energy of the ventilation energy relative to the original state, not the total primary energy of the building (Estonian case) |
 | ≈ | approximate value |
 | – | not yet available |
 
@@ -82,7 +82,7 @@ lowest f of a thermal bridge that keeps it free of mould growth with that option
 | Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), n50 2.01 h⁻¹ | HV3.3 | 27 | 24 meet all criteria |
 | Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), n50 4.16 h⁻¹ | HV2, HV3.1, HV3.2 | 6 | infiltration-based extract only; 3 meet all criteria |
 | Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), n50 1.41 h⁻¹ | HV2 | 19 | 11 meet all criteria; mechanical extract needs extra emitter capacity |
-| Estonia | Wooden apartment building (EE-A1) | Unrenovated, n50 6 h⁻¹ | HV1, HV2, HV3 (per concept) | 4 | critical f and humidity not yet available; comfort not assessed (ideal heaters) |
+| Estonia | Wooden apartment building (EE-A1) | Unrenovated, qE50 6 m³/(h·m²) | HV1, HV2, HV3 (per concept) | 4 | critical f and humidity not yet available; comfort not assessed (ideal heaters) |
 
 Heritage values are defined per country: HV2 in Estonia is another scenario than HV2 in Belgium, and the filter
 lists them per country. Italian cases are not yet included.
@@ -92,9 +92,11 @@ lists them per country. Italian cases are not yet included.
 - The results hold for the simulated archetypes, envelopes and climates. Transferring them to another building is
   a matter of judgement; the design principles in the explanations help with that.
 - The airtightness bands (airtight below 3 h⁻¹, leaky above) are a reading aid: the limit lies between the
-  simulated values.
-- Energy in the Estonian case is ventilation energy relative to the original state; do not compare it with the
-  total primary energy of the Belgian cases.
+  simulated values. They apply to n50 only. The Estonian results give qE50, the air leakage rate per square metre
+  of envelope area, which cannot be converted to n50 without the envelope area and volume of the building.
+- The Estonian case differs in method: CO₂ limits per room type (950 ppm in bedrooms, 1 200 ppm elsewhere), ideal
+  heaters (so comfort is not assessed), and energy as the primary energy of the ventilation energy relative to the
+  original state, with Estonian weighting factors. Do not compare its energy with the Belgian cases.
 - Options marked > or amber were simulated with the existing radiators; their comfort and energy with adapted
   heat emission are treated in D3.8.
 
