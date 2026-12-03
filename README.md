@@ -69,7 +69,9 @@ when the `*` marker in the matrix disagrees with the limits in `guide.toml`.
 - For now no licence is granted: all rights reserved (see `LICENSE`) until the consortium decides. A proposal
   to discuss: MIT for the software (`build_guide.py`, `guide_template.html`, `.github/workflows/`) and CC BY 4.0
   for the data and texts (`selection_matrix.tsv`, `guide.toml`, `out/`).
-- Cite the archived version through its Zenodo DOI; `CITATION.cff` holds the citation metadata.
+- Cite through the Zenodo concept DOI [10.5281/zenodo.24784903](https://doi.org/10.5281/zenodo.24784903), which
+  always resolves to the latest version; each release also has its own DOI (v0.0.1:
+  [10.5281/zenodo.24784904](https://doi.org/10.5281/zenodo.24784904)). `CITATION.cff` holds the citation metadata.
 
 ## Publishing (GitHub Pages and Zenodo)
 
