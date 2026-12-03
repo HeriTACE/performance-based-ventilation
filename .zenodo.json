@@ -8,8 +8,7 @@
       "affiliation": "Ghent University"
     }
   ],
-  "access_right": "open",
-  "license": "mit",
+  "access_right": "closed",
   "keywords": [
     "heritage buildings",
     "townhouses",
@@ -21,5 +20,5 @@
     "design guide"
   ],
   "language": "eng",
-  "notes": "Software under the MIT licence; data and texts (selection_matrix.tsv, guide.toml, out/) under CC BY 4.0, see LICENSE-DATA.md."
+  "notes": "Licence to be decided by the heriTACE consortium; until then all rights reserved (see LICENSE). Set access_right to open and add the licence before the first public release."
 }
