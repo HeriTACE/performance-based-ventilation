@@ -6,7 +6,7 @@ matrix, the hand-written principles come from guide.toml.
 
 usage:
   python build_guide.py                               # guide.html, guide.md, scored_matrix.csv in out/
-  python build_guide.py --docx ../../D3.5_PerformanceBasedVentilation.docx   # read Table 4.5 from Word
+  python build_guide.py --docx D3.5.docx --write-tsv  # read Table 4.5 from Word and store it as selection_matrix.tsv
   python build_guide.py --archetype BE-A1 --hv 3.2 [--junction-f 0.61] [--exclude "Central ventilation with heat recovery"]
                                                       # also print the advice for one specific case
 Python 3.11+, standard library only.
@@ -82,11 +82,12 @@ def parse(rows):
         f = g("f")
         f_vals = NUM.findall(f)
         out.append(dict(
-            num=g("num"), archetype=arch[1], envelope=arch[2] or "?",
+            num=g("num"), archetype=arch[1], envelope=arch[2] or "as built",
             hv=["HV" + h for h in re.split(r"[;/,\s]+", g("hv").replace("HV", "")) if h],
             n50=num(g("n50")), concept=vent[1] + (vent[2] or ""), base=vent[1], window=vent[3],
             control=g("ctrl"), co2=num(g("co2")), comfort=num(g("comfort")), comfort_mark="*" in g("comfort"),
             rh10=num(g("rh10")), rh90=num(g("rh90")), pe=num(g("pe")), pe_lower=">" in g("pe"),
+            pe_vent="‡" in g("pe"), approx="≈" in g("co2") + g("comfort"),
             f1=float(f_vals[0].replace(",", ".")) if f_vals else None,
             f3=float(f_vals[1].replace(",", ".")) if len(f_vals) > 1 else None,
             f3_le="≤" in f or "<=" in f, dagger="†" in f))
@@ -105,11 +106,11 @@ def score(rows, cfg, junction_override=None):
         if base is None:
             warnings.append(f"row {r['num']}: no baseline for '{case}' in guide.toml; comfort and RH90 not checked")
         else:
-            if r["comfort"] < base["comfort_min"]:
+            if "comfort_min" in base and r["comfort"] is not None and r["comfort"] < base["comfort_min"]:
                 r["fails"].append(("comfort", f"comfort {r['comfort']:.1f} % < baseline {base['comfort_min']:g} %"))
-            if r["rh90"] > base["rh90_max"]:
+            if "rh90_max" in base and r["rh90"] is not None and r["rh90"] > base["rh90_max"]:
                 r["fails"].append(("RH90", f"RH90 {r['rh90']:.1f} % > baseline {base['rh90_max']:g} %"))
-            if r["comfort_mark"] != any(k == "comfort" for k, _ in r["fails"]):
+            if "comfort_min" in base and r["comfort_mark"] != any(k == "comfort" for k, _ in r["fails"]):
                 warnings.append(f"row {r['num']}: comfort marker (*) in the matrix disagrees with the "
                                 f"baseline {base['comfort_min']:g} % in guide.toml")
         kinds = {k for k, _ in r["fails"]}
@@ -117,7 +118,11 @@ def score(rows, cfg, junction_override=None):
         # As built: the matrix marks with † a combination in which some zone is not mould-safe. With a designer's
         # own junction f, compare with the critical f of the worst zone (class 1) instead.
         r["junction_f"] = junction_override
-        r["mould_safe"] = (not r["dagger"]) if junction_override is None else junction_override >= r["f1"]
+        # None: not yet known (the matrix has no critical f for this row yet)
+        if r["f1"] is None:
+            r["mould_safe"] = None
+        else:
+            r["mould_safe"] = (not r["dagger"]) if junction_override is None else junction_override >= r["f1"]
     return warnings
 
 
@@ -140,6 +145,20 @@ def name(r, cfg):
     """Readable name of an option: concept, control and, when it matters, the windows."""
     return (f"{nm(cfg, 'concepts', r['base'])}, {nm(cfg, 'controls', r['control'])}"
             + (f", {nm(cfg, 'windows', r['window'])}" if r["window"] else ""))
+
+
+def country(arch):
+    return arch.split("-")[0]
+
+
+def hv_name(cfg, arch, hv):
+    """The heritage scenario behind a code is defined per country (D3.5 Table 4.2)."""
+    return cfg.get("heritage_by_country", {}).get(country(arch), {}).get(hv) or cfg["heritage"].get(hv, hv)
+
+
+def hv_tokens(arch, hvs):
+    """Filter tokens: HV2 in Belgium is another scenario than HV2 in Estonia."""
+    return " ".join(f"{country(arch)}-{h}" for h in hvs)
 
 
 def named(r, cfg):
@@ -205,7 +224,12 @@ def attach_principles(node, cfg):
 
 
 def fmt_pe(r):
-    return (">" if r["pe_lower"] else "") + f"{r['pe']:.1f}"
+    """> lower bound (existing radiators too small); ‡ ventilation energy relative to the original state."""
+    return (">" if r["pe_lower"] else "") + f"{r['pe']:.1f}" + (" ‡" if r.get("pe_vent") else "")
+
+
+def fmt_f(r):
+    return f"{r['f1']:.3f}" if r["f1"] is not None else "–"
 
 
 def explain_case(node, cfg):
@@ -214,20 +238,30 @@ def explain_case(node, cfg):
     case = f"{c['archetype']} {c['envelope']}"
     base = cfg["criteria"]["baseline"].get(case, {})
     node.why.append(f"n50 = {rows[0]['n50']:.2f} h⁻¹. {cfg['envelopes'].get(c['envelope'], '')}.")
-    node.why.append(f"Limits: CO₂ Cat. II ≥ {cfg['criteria']['co2_min']:g} %, comfort ≥ {base.get('comfort_min', '?')} %, "
-                    f"RH90 ≤ {base.get('rh90_max', '?')} % (baseline of this case).")
+    limits = [f"CO₂ Cat. II ≥ {cfg['criteria']['co2_min']:g} %"]
+    limits += [f"comfort ≥ {base['comfort_min']} %"] if "comfort_min" in base else []
+    limits += [f"RH90 ≤ {base['rh90_max']} %"] if "rh90_max" in base else []
+    node.why.append("Limits: " + ", ".join(limits) + " (baseline of this case)."
+                    + (f" {base['note']}" if base.get("note") else ""))
     ok = [r for r in rows if r["status"] == "ok"]
     if not ok:
         node.why.append("No combination meets all criteria in this case.")
         return
     low = min(ok, key=lambda r: r["pe"])
-    robust = min(ok, key=lambda r: r["f1"])
     node.why.append(f"Lowest energy: {named(low, cfg)}, {fmt_pe(low)} kWh/m²·year, {family_of(low['base'], cfg)}.")
-    node.why.append(f"Most mould-robust: {named(robust, cfg)} (needs junction f ≥ {robust['f1']:.3f}, "
-                    f"{fmt_pe(robust)} kWh/m²·year).")
-    safe = [r for r in ok if r["mould_safe"]]
-    node.why.append(f"With the existing junctions: {len(safe)} of {len(ok)} acceptable combinations are mould-safe in "
-                    "every zone" + ("." if safe else "; improve the junctions or add post-ventilation."))
+    known = [r for r in ok if r["f1"] is not None]
+    if known:
+        robust = min(known, key=lambda r: r["f1"])
+        node.why.append(f"Most mould-robust: {named(robust, cfg)} (needs junction f ≥ {robust['f1']:.3f}, "
+                        f"{fmt_pe(robust)} kWh/m²·year).")
+    if len(known) < len(ok):
+        node.why.append("Mould: the critical f-value is not yet available for "
+                        + ("these combinations" if not known else f"{len(ok) - len(known)} of them")
+                        + ", so mould safety is not yet assessed.")
+    if known:
+        safe = [r for r in known if r["mould_safe"]]
+        node.why.append(f"With the existing junctions: {len(safe)} of {len(known)} acceptable combinations are mould-safe "
+                        "in every zone" + ("." if safe else "; improve the junctions or add post-ventilation."))
     # control effect: per concept with at least two acceptable controls, which control is cheapest
     wins, n = Counter(), 0
     for key in sorted({(r["concept"], r["window"]) for r in ok}, key=str):
@@ -248,7 +282,8 @@ def explain_family(node, cfg, fam):
     if ok:
         pes = [r["pe"] for r in ok]
         rng = f"{min(pes):.1f}" if min(pes) == max(pes) else f"{min(pes):.1f}–{max(pes):.1f}"
-        node.why.append(f"Primary energy of those: {rng} kWh/m²·year.")
+        node.why.append(f"Primary energy of those: {rng} kWh/m²·year"
+                        + (" (ventilation energy relative to the original state, ‡)." if rows[0].get("pe_vent") else "."))
     reasons = Counter(k for r in rows for k, _ in r["fails"])
     if reasons:
         node.why.append("Failures: " + ", ".join(f"{k} in {v}" for k, v in reasons.most_common()) + ".")
@@ -300,8 +335,8 @@ def build(rows, cfg):
         na.hvs = []
         for hv in sorted({h for r in ra for h in r["hv"]}):
             rh = [r for r in ra if hv in r["hv"]]
-            nh = Node(2, f"{cfg['heritage'].get(hv, hv)} ({hv})", {"archetype": arch, "hv": [hv]}, rh)
-            nh.kind, nh.short, nh.sub = "Heritage value", cfg["heritage"].get(hv, hv), hv
+            nh = Node(2, f"{hv_name(cfg, arch, hv)} ({hv})", {"archetype": arch, "hv": [hv]}, rh)
+            nh.kind, nh.short, nh.sub = "Heritage value", hv_name(cfg, arch, hv), hv
             nh.targets = [c for c in na.cases if hv in c.ctx["hv"]]
             nh.why.append("Leads to the envelope " + "; ".join(c.title for c in nh.targets) + ".")
             attach_principles(nh, cfg)
@@ -330,14 +365,18 @@ def row_cells(r, cfg):
     var = cfg.get("variants", {}).get(f"{r['archetype']} {r['concept']}")
     win = cfg.get("windows", {}).get(r["window"] or "", "")
     what = concept + (f"; {var}" if var else "") + (f"; {win}" if win else "")
-    if r["junction_f"] is None:
+    if r["f1"] is None:
+        mould = "not yet assessed"
+    elif r["junction_f"] is None:
         mould = "safe" if r["mould_safe"] else "not safe in one zone (†)"
     else:
         mould = f"safe at f = {r['junction_f']:g}" if r["mould_safe"] else f"needs f ≥ {r['f1']:.3f}"
         mould += " (†: check the other zones)" if r["dagger"] else ""
     why = "; ".join(t for _, t in r["fails"]) or "–"
-    return [named(r, cfg), what, cfg["controls"].get(r["control"], r["control"]), f"{r['co2']:.1f}",
-            f"{r['comfort']:.1f}", f"{r['rh90']:.1f}", fmt_pe(r), f"{r['f1']:.3f}", mould, why]
+    ax = "≈" if r.get("approx") else ""
+    return [named(r, cfg), what, cfg["controls"].get(r["control"], r["control"]), f"{ax}{r['co2']:.1f}",
+            f"{ax}{r['comfort']:.1f}", f"{r['rh90']:.1f}" if r["rh90"] is not None else "–", fmt_pe(r), fmt_f(r),
+            mould, why]
 
 
 HEAD = ["Option", "Concept", "Control", "Time in CO₂ Category II, %", "Thermal comfort, %",
@@ -439,7 +478,9 @@ def to_html(root, cfg):
         def opts(rows):
             return [dict(name=name(r, cfg), principle=nm(cfg, "concepts", r["base"]), code=label(r, cfg),
                          st=r["status"], co2=r["co2"], comfort=r["comfort"], rh90=r["rh90"], pe=r["pe"],
-                         lower=r["pe_lower"], f=r["f1"], dagger=r["dagger"], why="; ".join(t for _, t in r["fails"]))
+                         lower=r["pe_lower"], vent=r.get("pe_vent", False), approx=r.get("approx", False),
+                         f=r["f1"], dagger=r["dagger"], hv=hv_tokens(r["archetype"], r["hv"]).split(),
+                         why="; ".join(t for _, t in r["fails"]))
                     for r in rows]
 
         def button(key, small):
@@ -460,10 +501,11 @@ def to_html(root, cfg):
                       f'{e(nm(cfg, "concepts", base))}</span><span class="gn">'
                       f'{f"{k} of {len(grp)} meet all criteria" if vis else "all rejected"}</span>{button(key, True)}</div>')
             inner += "".join(
-                f'<div class="o" data-st="{r["status"]}" data-f="{r["f1"]:.3f}" title="{e(named(r, cfg))}">'
+                f'<div class="o" data-st="{r["status"]}" data-f="{fmt_f(r) if r["f1"] is not None else ""}" '
+                f'data-hv="{hv_tokens(r["archetype"], r["hv"])}" title="{e(named(r, cfg))}">'
                 f'<i class="dot {r["status"]}"></i><span class="l">{e(short_name(r, grp, cfg))}'
                 f'{" †" if r["dagger"] else ""}</span><span class="c">{e(label(r, cfg))}</span>'
-                f'<span class="f">{r["f1"]:.3f}</span><span class="pe">{e(fmt_pe(r))}</span></div>' for r in vis)
+                f'<span class="f">{fmt_f(r)}</span><span class="pe">{e(fmt_pe(r))}</span></div>' for r in vis)
         rej = sum(r["status"] == "no" for r in n.table)
         inner += (f'<div class="more">{f"+ {rej} rejected (see explanation) · " if rej else ""}'
                   f'energy: primary energy, kWh/m²·year</div>')
@@ -491,11 +533,11 @@ def to_html(root, cfg):
             for nf in nc.children:
                 h = (HEAD_H + ROW_H * sum(r["status"] != "no" for r in nf.table)
                      + GROUP_H * len(by_principle(nf.table)))
-                place(nf, 3, y, h, {"arch": arch, "hv": " ".join(nc.ctx["hv"]), "band": bands([nc]),
+                place(nf, 3, y, h, {"arch": arch, "hv": hv_tokens(arch, nc.ctx["hv"]), "band": bands([nc]),
                                     "fam": nf.ctx["family"]})
                 y += h + VGAP
             place(nc, 2, (top + y - VGAP) / 2 - BOX_H / 2, BOX_H,
-                  {"arch": arch, "hv": " ".join(nc.ctx["hv"]), "band": bands([nc])})
+                  {"arch": arch, "hv": hv_tokens(arch, nc.ctx["hv"]), "band": bands([nc])})
             y += 2 * VGAP
         # heritage values next to the envelope they lead to, without overlapping
         groups = {}  # heritage values with the same envelope(s) form a group, centred on its envelope(s)
@@ -506,12 +548,12 @@ def to_html(root, cfg):
             span = len(grp) * BOX_H + (len(grp) - 1) * VGAP
             yy = max(centre - span / 2, end + VGAP)
             for nh in grp:
-                place(nh, 1, yy, BOX_H, {"arch": arch, "hv": nh.sub, "band": bands(nh.targets)})
+                place(nh, 1, yy, BOX_H, {"arch": arch, "hv": hv_tokens(arch, [nh.sub]), "band": bands(nh.targets)})
                 yy += BOX_H + VGAP
             end = yy - VGAP
         bottom = max(y, end)
         place(na, 0, sum(map(mid, na.hvs)) / len(na.hvs) - BOX_H / 2, BOX_H,
-              {"arch": arch, "hv": " ".join(n.sub for n in na.hvs), "band": bands(na.cases)})
+              {"arch": arch, "hv": hv_tokens(arch, [n.sub for n in na.hvs]), "band": bands(na.cases)})
         for nh in na.hvs:
             line(na, nh)
             for nc in nh.targets:
@@ -536,7 +578,9 @@ def filters_html(root, cfg):
         return (f'<label>{name} <select id="{i}"><option value="">all</option>'
                 + "".join(f'<option value="{e(v)}">{e(t)}</option>' for v, t in opts) + "</select></label>")
     archs = [(n.ctx["archetype"], f"{n.short} ({n.sub})") for n in root.children]
-    hvs = sorted({(h.sub, f"{h.short} ({h.sub})") for n in root.children for h in n.hvs})
+    hvs = sorted({(hv_tokens(n.ctx["archetype"], [h.sub]),
+                   f"{cfg.get('countries', {}).get(country(n.ctx['archetype']), country(n.ctx['archetype']))}: "
+                   f"{h.short} ({h.sub})") for n in root.children for h in n.hvs})
     bands = [(f"b{i}", b["label"]) for i, b in enumerate(cfg.get("airtightness", []))]
     return ('<div class="row"><b>Your building</b>' + sel("fa", "Archetype", archs)
             + sel("fh", "Heritage value", hvs) + sel("fb", "Airtightness", bands) + "</div>"
@@ -553,7 +597,9 @@ LEGEND = ("Options per system: green meets all criteria; amber fails only therma
           "radiators, so it needs extra emitter capacity (its primary energy is then a lower bound, >); rejected "
           "options (not enough time in CO₂ Category II, or too humid) are counted, not listed. 'f needed': the "
           "temperature factor the worst junction needs to be mould-safe (class 1, worst zone). † with the existing "
-          "junctions another zone is not mould-safe (D3.5 Table 4.5). Codes such as V1.1 + C4 refer to D3.5.")
+          "junctions another zone is not mould-safe (D3.5 Table 4.5). ‡ ventilation energy relative to the original "
+          "state (Estonian case), not total primary energy. ≈ approximate value. – not yet available. Codes such as "
+          "V1.1 + C4 refer to D3.5.")
 INTRO = ("Read from left to right. Lines from several heritage values into one envelope: those values lead to the same "
          "renovation, so to the same simulated case. A lower n50 means more effort in airtightness; compare the systems "
          "behind each envelope. Set your constraints above: options that do not fit fade. Click a box for the explanation.")
@@ -566,6 +612,7 @@ def write_outputs(root, rows, cfg, out, warnings):
     e = html.escape
     fill = {
         "__TITLE__": e(root.title),
+        "__SUBTITLE__": f'<p class="subtitle">{e(cfg["subtitle"])}</p>' if cfg.get("subtitle") else "",
         "__STATUS__": (f'<p class="status" role="note"><b>{e(cfg["status"])}.</b> {e(cfg.get("status_text", ""))}</p>'
                        if cfg.get("status") else ""),
         "__LEGEND__": e(LEGEND),
@@ -597,14 +644,16 @@ def advise(rows, cfg, a):
     sel = [r for r in rows if r["archetype"] == a.archetype and hv in r["hv"]
            and family_of(r["base"], cfg) not in (a.exclude or [])]
     print(f"\nCase: {a.archetype} ({cfg['archetypes'].get(a.archetype, '?')}), {hv} "
-          f"({cfg['heritage'].get(hv, '?')})" + (f", excluded: {', '.join(a.exclude)}" if a.exclude else ""))
+          f"({hv_name(cfg, a.archetype, hv)})" + (f", excluded: {', '.join(a.exclude)}" if a.exclude else ""))
     if not sel:
         print("No simulated combination matches this case. Closest data: other heritage values of this archetype.")
         return
     for env in sorted({r["envelope"] for r in sel}):
         print(f"\nEnvelope {env}: {cfg['envelopes'].get(env, '')}")
         for i, r in enumerate(rank([r for r in sel if r["envelope"] == env]), 1):
-            if r["junction_f"] is None:
+            if r["f1"] is None:
+                m = " mould safety not yet assessed"
+            elif r["junction_f"] is None:
                 m = " mould-safe" if r["mould_safe"] else " not mould-safe in one zone (†)"
             else:
                 m = " mould-safe in worst zone" if r["mould_safe"] else f" needs f ≥ {r['f1']:.3f}"
@@ -618,6 +667,9 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--matrix", default=HERE / "selection_matrix.tsv", type=Path)
     ap.add_argument("--docx", type=Path, help="read Table 4.5 from the Word deliverable instead of the TSV")
+    ap.add_argument("--write-tsv", action="store_true",
+                    help="with --docx: also write the table to --matrix (selection_matrix.tsv), so the repository "
+                         "holds the matrix the guide was built from")
     ap.add_argument("--config", default=HERE / "guide.toml", type=Path)
     ap.add_argument("--out", default=HERE / "out", type=Path)
     ap.add_argument("--archetype"), ap.add_argument("--hv")
@@ -625,7 +677,14 @@ def main():
     ap.add_argument("--exclude", nargs="*", help='system families that are not possible, e.g. "Central ventilation with heat recovery"')
     a = ap.parse_args()
     cfg = tomllib.loads(a.config.read_text(encoding="utf-8"))
-    rows = parse(read_docx(a.docx) if a.docx else read_tsv(a.matrix))
+    table = read_docx(a.docx) if a.docx else read_tsv(a.matrix)
+    if a.write_tsv:
+        if not a.docx:
+            sys.exit("--write-tsv needs --docx")
+        with open(a.matrix, "w", encoding="utf-8", newline="") as f:
+            csv.writer(f, delimiter="\t", lineterminator="\n").writerows(table)
+        print(f"{len(table) - 1} rows from {a.docx.name} -> {a.matrix}")
+    rows = parse(table)
     warnings = score(rows, cfg)
     root = build(rows, cfg)
     write_outputs(root, rows, cfg, a.out, warnings)

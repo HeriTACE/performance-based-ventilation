@@ -3,7 +3,8 @@
 # explanation comes either from this file (principles, labels) or is computed from the matrix
 # (counts, ranges, rankings). Edit freely; the script only reads it.
 
-title = "Ventilation design guide for heritage townhouses (D3.5)"
+title = "Performance-based ventilation for heritage buildings"
+subtitle = "Selection and comparison tool · heriTACE"
 # Banner at the top of the page; remove both lines (or leave status empty) when the guide is final.
 status = "In development"
 status_text = "Work in progress on deliverable D3.5: the results and recommendations may still change."
@@ -23,6 +24,9 @@ rh90_max = 66.0
 [criteria.baseline."BE-A4 RB2"]
 comfort_min = 97.2      # upper apartments; ground-floor apartment excluded (D3.5 MFT section)
 rh90_max = 93.4
+# A case without comfort_min or rh90_max is not checked on that criterion; note says why.
+[criteria.baseline."EE-A1 as built"]
+note = "Thermal comfort is not a criterion here: the Estonian model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available."
 
 # ---------------------------------------------------------------- mould
 # Mould status as built comes from the † marker in the matrix (some zone not mould-safe). A designer can
@@ -35,6 +39,18 @@ rh90_max = 93.4
 "BE-A2" = "Modest house"
 "BE-A3" = "Private mansion"
 "BE-A4" = "Multi-family townhouse"
+"IT-A1" = "Palazzetto"
+"IT-A2" = "Gothic lot"
+"IT-A3" = "Extended building"
+"IT-A4" = "Courtyard building"
+"EE-A1" = "Wooden apartment building"
+"EE-A2" = "Stalinist-style brick apartment building"
+
+# Country of an archetype = the first two letters of its code.
+[countries]
+"BE" = "Belgium"
+"IT" = "Italy"
+"EE" = "Estonia"
 
 [heritage]
 "HV0" = "Highly valuable building as a whole"
@@ -45,10 +61,27 @@ rh90_max = 93.4
 "HV3.3" = "Highly valuable façade with low valuable interior"
 "HV4" = "Building without heritage value"
 
+# The codes are shared, but the scenario behind a code is defined per country (D3.5 Table 4.2). Codes not listed
+# for a country fall back to [heritage] above (the Belgian definitions).
+[heritage_by_country.EE]
+"HV0" = "Highly valuable building as a whole"
+"HV1" = "Highly valuable façade, windows and interior"
+"HV2" = "Highly valuable façade with low value windows"
+"HV3" = "Less valuable façade and low value windows"
+"HV4" = "Building without heritage value"
+
+[heritage_by_country.IT]
+"HV0" = "Highly valuable building as a whole"
+"HV1" = "Highly valuable building with typical interior elements that should be preserved"
+"HV2" = "Valuable building with partially modified elements"
+"HV3" = "Valuable building already object of renovation"
+"HV4" = "Building without heritage value"
+
 [envelopes]
 "RB1" = "Light renovation: original window frames kept, front façade not insulated"
 "RB2" = "Renovation baseline of the multi-family townhouse: front façade not insulated"
 "RB3" = "Renovation with new wooden windows matching the original and the front façade insulated on the inside"
+"as built" = "Unrenovated: the original envelope (rows without an envelope scenario in the matrix)"
 
 [concepts]                # airflow principle; the system family (heat recovery or extract) is named separately
 "V1" = "Conventional: supply in the dry rooms, extract in the wet rooms"
@@ -65,6 +98,7 @@ rh90_max = 93.4
 "V12" = "Infiltration based: extract only, fresh air through the leaky front façade"
 "V13" = "Decentralised variant 1: push-pull units"
 "V14" = "Decentralised variant 2: units with simultaneous supply and exhaust"
+"V15" = "Room-based units with heat recovery, plus mechanical extract in the wet rooms"
 
 # Variant details, optional. Key: "<archetype> <concept with variant>".
 [variants]
@@ -81,6 +115,7 @@ rh90_max = 93.4
 "C2" = "Central demand control (MaxRHCO2)"
 "C3" = "Two-zone demand control (Duco 2-zone)"
 "C4" = "Room-level demand control (Local, VAV per room)"
+"C5" = "Wet-room demand control of exhaust (units at constant flow; WC by CO₂, bathroom by RH)"
 
 # System families: the first technical choice a designer makes. Order = order in the guide.
 # name is shown first; code (optional) is the abbreviation, shown second.
@@ -91,7 +126,7 @@ codes = ["V1", "V5", "V8", "V9", "V11"]
 needs = "a central unit and supply and extract ducts to the rooms"
 [[families]]
 name = "Decentralised ventilation units"
-codes = ["V13", "V14"]
+codes = ["V13", "V14", "V15"]
 needs = "a façade opening per room unit, no ducts"
 [[families]]
 name = "Mechanical extract with trickle vents"
@@ -110,6 +145,7 @@ needs = "extract ducts at the back only; no supply openings in the front façade
 "RB1" = "Original windows kept, façade not insulated"
 "RB2" = "Front façade not insulated"
 "RB3" = "New windows, façade insulated inside"
+"as built" = "Unrenovated"
 
 [names.concepts]          # per base concept, within its system family
 "V1" = "Conventional"
@@ -126,12 +162,14 @@ needs = "extract ducts at the back only; no supply openings in the front façade
 "V12" = "Exhaust along the back façade"
 "V13" = "Push-pull units"
 "V14" = "Supply-and-exhaust units"
+"V15" = "Room units, extract in wet rooms"
 
 [names.controls]
 "C1" = "constant flow"
 "C2" = "central control"
 "C3" = "two-zone control"
 "C4" = "room control"
+"C5" = "wet-room control"
 
 [names.windows]
 "T" = "windows closed"
@@ -145,12 +183,12 @@ needs = "extract ducts at the back only; no supply openings in the front façade
 max = 3.0
 name = "airtight"
 label = "airtight (n50 < 3 h⁻¹)"
-text = "Front façade renovated: the supply must be organised, by mechanical supply or trickle vents."
+text = "Airtight envelope: the fresh-air supply must be organised, by mechanical supply or trickle vents."
 [[airtightness]]
 min = 3.0
 name = "leaky"
 label = "leaky (n50 ≥ 3 h⁻¹)"
-text = "Leaky front façade kept: infiltration supplies part of the fresh air, so mechanical extract with supply by infiltration becomes possible."
+text = "Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical extract with supply by infiltration possible."
 
 # ---------------------------------------------------------------- principles
 # Hand-written knowledge, shown at the most specific node it matches.
@@ -172,7 +210,7 @@ source = "D3.5 MFT key findings; Sec. 2.6"
 
 [[principle]]
 family = "Central ventilation with heat recovery"
-text = "Central ventilation with heat recovery meets all criteria in both archetypes studied. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints."
+text = "Central ventilation with heat recovery meets all criteria in all archetypes studied so far. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints."
 source = "D3.5 Sec. 2.6, 3.1"
 
 [[principle]]
@@ -213,3 +251,18 @@ archetype = "BE-A1"
 envelope = "RB1"
 text = "When the windows or the interior must be kept, the front façade stays leaky and uninsulated (light renovation, RB1). Its junctions keep their existing f-values (0.24–0.40) and are not mould-safe in any combination studied."
 source = "D3.5 Table 4.5 notes †, RB1"
+
+[[principle]]
+archetype = "EE-A1"
+text = "In the cold climate, heat recovery decides the energy cost of adequate ventilation: the heat need rises by 33 % with mechanical extract, but by only 5.4 % with a flat unit with heat recovery. Room-based units lose most of their advantage when the WC and bathroom exhaust draws in unheated outdoor air; that exhaust should be demand controlled or pass a heat exchanger."
+source = "D3.5 Estonia key findings"
+
+[[principle]]
+archetype = "EE-A1"
+text = "Room-level demand control is not automatically the best option: with closed doors it fails the CO₂ target with a control range of 800 → 1 000 ppm, so its set points must suit the bedroom limit of 950 ppm. It is not listed for that reason."
+source = "D3.5 Estonia key findings"
+
+[[principle]]
+archetype = "EE-A1"
+text = "Energy here is ventilation energy relative to the original state (‡), not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions."
+source = "D3.5 Table 4.5 note ‡"

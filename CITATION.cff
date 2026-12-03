@@ -4,10 +4,10 @@
 cff-version: 1.2.0
 message: "If you use this design guide, please cite it as below."
 type: software
-title: "Ventilation design guide for heritage townhouses (heriTACE D3.5)"
+title: "Performance-based ventilation for heritage buildings: selection and comparison tool"
 abstract: >-
-  An interactive design guide that turns the selection matrix of heriTACE deliverable D3.5 into a graph a
-  designer can walk: archetype, heritage value, envelope and airtightness (n50), ventilation system and
+  An interactive selection and comparison tool that turns the selection matrix of heriTACE deliverable D3.5
+  into a graph a designer can walk: archetype, heritage value, envelope and airtightness (n50), ventilation system and
   airflow principle, with ranked concept and control combinations. Constraints such as heat emitter capacity
   and the temperature factor of the worst junction fade the options that do not fit, and a Compare tab sets
   systems or airflow principles side by side. The page is generated from the matrix by a Python script using
@@ -25,12 +25,14 @@ license: CC-BY-4.0
 keywords:
   - heritage buildings
   - townhouses
+  - apartment buildings
   - ventilation
   - indoor air quality
   - thermal comfort
   - mould risk
   - airtightness
-  - design guide
+  - ventilation concepts
+  - selection tool
 repository-code: "https://github.com/HeriTACE/performance-based-ventilation"
 url: "https://heritace.github.io/performance-based-ventilation/"
 doi: "10.5281/zenodo.24784903"

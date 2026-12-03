@@ -51,3 +51,7 @@
 50,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C4,98.3,99.3,79.6,55.0,False,0.524,0.225,True,,False,ok,
 51,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C1,98.6,99.5,76.9,75.6,False,0.39,0.2,False,,True,ok,
 52,BE-A4,RB2,HV2,Decentralised ventilation units,V14,,C1,99.4,97.2,79.9,107.7,False,0.336,0.2,False,,True,ok,
+53,EE-A1,as built,HV2 HV3,Mechanical extract with trickle vents,V2,,C1,98.7,95.6,,68.7,False,,,False,,,ok,
+54,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C1,99.0,94.5,,62.3,False,,,False,,,ok,
+55,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C5,98.0,94.3,,35.2,False,,,False,,,ok,
+56,EE-A1,as built,HV1 HV2 HV3,Central ventilation with heat recovery,V1,,C1,98.5,95.0,,21.3,False,,,False,,,ok,

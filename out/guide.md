@@ -1,4 +1,4 @@
-# Ventilation design guide for heritage townhouses (D3.5)
+# Performance-based ventilation for heritage buildings
 
 **In development.** Work in progress on deliverable D3.5: the results and recommendations may still change.
 
@@ -23,7 +23,7 @@
 > A façade of high value with an interior of low value allows the renovation with new windows (RB3: front façade insulated on the inside, new windows matching the original) and ducts through the interior. *(D3.5 Table 4.2; to be refined)*
 
 ### New windows, façade insulated inside (RB3), n50 = 2.01 h⁻¹
-- airtight (n50 < 3 h⁻¹): Front façade renovated: the supply must be organised, by mechanical supply or trickle vents.
+- airtight (n50 < 3 h⁻¹): Airtight envelope: the fresh-air supply must be organised, by mechanical supply or trickle vents.
 - n50 = 2.01 h⁻¹. Renovation with new wooden windows matching the original and the front façade insulated on the inside.
 - Limits: CO₂ Cat. II ≥ 95 %, comfort ≥ 97.1 %, RH90 ≤ 65.8 % (baseline of this case).
 - Lowest energy: Conventional, room control (V1.3 + C4), 31.0 kWh/m²·year, Central ventilation with heat recovery.
@@ -40,7 +40,7 @@
 - Airflow principle Hall supply (V5): 3 of 3 meet all criteria, 31.5–76.5 kWh/m²·year.
 - Airflow principle Cascade, supply in bedrooms (V8): 3 of 3 meet all criteria, 32.3–55.8 kWh/m²·year.
 - Airflow principle Cascade, exhaust in bedrooms (V9): 2 of 2 meet all criteria, 44.4–62.8 kWh/m²·year.
-> Central ventilation with heat recovery meets all criteria in both archetypes studied. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints. *(D3.5 Sec. 2.6, 3.1)*
+> Central ventilation with heat recovery meets all criteria in all archetypes studied so far. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints. *(D3.5 Sec. 2.6, 3.1)*
 
 | Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@
 | fails comfort only (existing radiators) | Hall supply, constant flow (V4 + C1) | Hall supply | Constant flow (continuous, 100 % design flow) | 98.8 | 95.8 | 65.8 | >96.5 | 0.455 | safe | comfort 95.8 % < baseline 97.1 % |
 
 ### Original windows kept, façade not insulated (RB1), n50 = 4.16 h⁻¹
-- leaky (n50 ≥ 3 h⁻¹): Leaky front façade kept: infiltration supplies part of the fresh air, so mechanical extract with supply by infiltration becomes possible.
+- leaky (n50 ≥ 3 h⁻¹): Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical extract with supply by infiltration possible.
 - n50 = 4.16 h⁻¹. Light renovation: original window frames kept, front façade not insulated.
 - Limits: CO₂ Cat. II ≥ 95 %, comfort ≥ 98.3 %, RH90 ≤ 66.0 % (baseline of this case).
 - Lowest energy: Exhaust along the back façade, central control, windows closed (V12.1 (T) + C2), 93.6 kWh/m²·year, Mechanical extract, supply by infiltration.
@@ -129,7 +129,7 @@
 - Leads to the envelope Front façade not insulated (RB2), n50 = 1.41 h⁻¹.
 
 ### Front façade not insulated (RB2), n50 = 1.41 h⁻¹
-- airtight (n50 < 3 h⁻¹): Front façade renovated: the supply must be organised, by mechanical supply or trickle vents.
+- airtight (n50 < 3 h⁻¹): Airtight envelope: the fresh-air supply must be organised, by mechanical supply or trickle vents.
 - n50 = 1.41 h⁻¹. Renovation baseline of the multi-family townhouse: front façade not insulated.
 - Limits: CO₂ Cat. II ≥ 95 %, comfort ≥ 97.2 %, RH90 ≤ 93.4 % (baseline of this case).
 - Lowest energy: Conventional, room control (V1.1 + C4), 54.9 kWh/m²·year, Central ventilation with heat recovery.
@@ -143,7 +143,7 @@
 - Primary energy of those: 54.9–78.2 kWh/m²·year.
 - Airflow principle Conventional: supply in the dry rooms, extract in the wet rooms (V1): 8 of 8 meet all criteria, 54.9–78.2 kWh/m²·year.
 - Airflow principle Cascade, supply in bedrooms (V8): 2 of 2 meet all criteria, 55.0–75.6 kWh/m²·year.
-> Central ventilation with heat recovery meets all criteria in both archetypes studied. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints. *(D3.5 Sec. 2.6, 3.1)*
+> Central ventilation with heat recovery meets all criteria in all archetypes studied so far. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints. *(D3.5 Sec. 2.6, 3.1)*
 
 | Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -187,3 +187,59 @@
 | fails comfort only (existing radiators) | Cascade, supply in bedrooms, constant flow (V6 + C1) | Cascade, supply in bedrooms | Constant flow (continuous, 100 % design flow) | 98.9 | 94.0 | 79.4 | >107.2 | 0.364 | safe | comfort 94.0 % < baseline 97.2 % |
 | fails comfort only (existing radiators) | Conventional, constant flow (V2.2 + C1) | Conventional: trickle vents in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | 95.9 | 94.3 | 80.0 | >108.4 | 0.353 | safe | comfort 94.3 % < baseline 97.2 % |
 | fails comfort only (existing radiators) | Conventional, constant flow (V2.1 + C1) | Conventional: trickle vents in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | 96.2 | 94.4 | 79.9 | >109.8 | 0.354 | safe | comfort 94.4 % < baseline 97.2 % |
+
+## Wooden apartment building (EE-A1)
+- 4 combinations simulated, 4 meet all criteria.
+> In the cold climate, heat recovery decides the energy cost of adequate ventilation: the heat need rises by 33 % with mechanical extract, but by only 5.4 % with a flat unit with heat recovery. Room-based units lose most of their advantage when the WC and bathroom exhaust draws in unheated outdoor air; that exhaust should be demand controlled or pass a heat exchanger. *(D3.5 Estonia key findings)*
+> Room-level demand control is not automatically the best option: with closed doors it fails the CO₂ target with a control range of 800 → 1 000 ppm, so its set points must suit the bedroom limit of 950 ppm. It is not listed for that reason. *(D3.5 Estonia key findings)*
+> Energy here is ventilation energy relative to the original state (‡), not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions. *(D3.5 Table 4.5 note ‡)*
+
+### Highly valuable façade, windows and interior (HV1)
+- Leads to the envelope Unrenovated (as built), n50 = 6.00 h⁻¹.
+
+### Highly valuable façade with low value windows (HV2)
+- Leads to the envelope Unrenovated (as built), n50 = 6.00 h⁻¹.
+
+### Less valuable façade and low value windows (HV3)
+- Leads to the envelope Unrenovated (as built), n50 = 6.00 h⁻¹.
+
+### Unrenovated (as built), n50 = 6.00 h⁻¹
+- leaky (n50 ≥ 3 h⁻¹): Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical extract with supply by infiltration possible.
+- n50 = 6.00 h⁻¹. Unrenovated: the original envelope (rows without an envelope scenario in the matrix).
+- Limits: CO₂ Cat. II ≥ 95 % (baseline of this case). Thermal comfort is not a criterion here: the Estonian model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available.
+- Lowest energy: Conventional, constant flow (V1 + C1), 21.3 ‡ kWh/m²·year, Central ventilation with heat recovery.
+- Mould: the critical f-value is not yet available for these combinations, so mould safety is not yet assessed.
+- Control strategy: wet-room control (C5) is cheapest in 1 of 1 concepts.
+
+#### Central ventilation with heat recovery: Wooden apartment building, unrenovated (as built), n50 = 6.00 h⁻¹
+- Needs a central unit and supply and extract ducts to the rooms.
+- 1 of 1 combinations meet all criteria.
+- Primary energy of those: 21.3 kWh/m²·year (ventilation energy relative to the original state, ‡).
+- Airflow principle Conventional: supply in the dry rooms, extract in the wet rooms (V1): 1 of 1 meet all criteria, 21.3 kWh/m²·year.
+> Central ventilation with heat recovery meets all criteria in all archetypes studied so far. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints. *(D3.5 Sec. 2.6, 3.1)*
+
+| Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| meets all criteria | Conventional, constant flow (V1 + C1) | Conventional: supply in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.5 | ≈95.0 | – | 21.3 ‡ | – | not yet assessed | – |
+
+#### Decentralised ventilation units: Wooden apartment building, unrenovated (as built), n50 = 6.00 h⁻¹
+- Needs a façade opening per room unit, no ducts.
+- 2 of 2 combinations meet all criteria.
+- Primary energy of those: 35.2–62.3 kWh/m²·year (ventilation energy relative to the original state, ‡).
+- Airflow principle Room-based units with heat recovery, plus mechanical extract in the wet rooms (V15): 2 of 2 meet all criteria, 35.2–62.3 kWh/m²·year.
+
+| Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| meets all criteria | Room units, extract in wet rooms, wet-room control (V15 + C5) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Wet-room demand control of exhaust (units at constant flow; WC by CO₂, bathroom by RH) | ≈98.0 | ≈94.3 | – | 35.2 ‡ | – | not yet assessed | – |
+| meets all criteria | Room units, extract in wet rooms, constant flow (V15 + C1) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈99.0 | ≈94.5 | – | 62.3 ‡ | – | not yet assessed | – |
+
+#### Mechanical extract with trickle vents: Wooden apartment building, unrenovated (as built), n50 = 6.00 h⁻¹
+- Needs extract ducts and trickle vents (supply openings) in the façade or hall.
+- 1 of 1 combinations meet all criteria.
+- Primary energy of those: 68.7 kWh/m²·year (ventilation energy relative to the original state, ‡).
+- Airflow principle Conventional: trickle vents in the dry rooms, extract in the wet rooms (V2): 1 of 1 meet all criteria, 68.7 kWh/m²·year.
+> Natural supply through trickle vents raises the ventilation heat loss. With the existing radiators, comfort often drops below the baseline: in all mechanical-extract concepts of the multi-family townhouse and with hall supply in the middle-class townhouse. Check the emitter capacity before choosing mechanical extract. *(D3.5 Sec. 2.2.3; MFT key findings)*
+
+| Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
+|---|---|---|---|---|---|---|---|---|---|---|
+| meets all criteria | Conventional, constant flow (V2 + C1) | Conventional: trickle vents in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.7 | ≈95.6 | – | 68.7 ‡ | – | not yet assessed | – |
