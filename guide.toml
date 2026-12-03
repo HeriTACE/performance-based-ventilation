@@ -273,3 +273,9 @@ source = "D3.5 Estonia key findings"
 archetype = "EE-A1"
 text = "Energy here (‡) is the primary energy of the ventilation energy relative to the original state: the heat need of the concept minus that of the original ventilation, plus fan electricity, per heated floor area, with the building gas boiler (efficiency about 0.97) and the Estonian weighting factors (natural gas 1.0, electricity 2.0). It is not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions."
 source = "D3.5 Table 4.5 note ‡"
+
+[[principle]]
+archetype = "EE-A1"
+envelope = "as built"
+text = "Mould: the worst room is the bathroom, an interior room. Because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The kitchen, on the exterior wall (f = 0.8 in this wooden archetype), needs 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit: at f = 0.8 it passes with mechanical extract and with the flat unit, and fails with the room units. Class 3 (mineral finishes) is ≤ 0.20 in all rooms."
+source = "D3.5 Table 4.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed"

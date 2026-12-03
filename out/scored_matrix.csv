@@ -1,57 +1,57 @@
-﻿#,archetype,envelope,hv,family,concept,window,control,co2,comfort,rh90,pe,pe_lower_bound,f1,f3,dagger,junction_f,mould_safe,status,reasons
-1,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C4,99.3,98.5,61.8,31.2,False,0.584,0.2,True,,False,ok,
-2,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C3,99.3,98.9,61.4,41.8,False,0.54,0.2,False,,True,ok,
-3,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C2,99.5,98.9,61.5,42.6,False,0.567,0.2,True,,False,ok,
-4,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C1,99.6,98.7,61.8,61.2,False,0.49,0.2,False,,True,ok,
-5,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C4,98.3,98.6,61.9,31.3,False,0.585,0.2,True,,False,ok,
-6,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C3,97.4,99.0,61.5,41.0,False,0.532,0.2,False,,True,ok,
-7,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C2,98.6,99.1,61.5,42.2,False,0.554,0.2,False,,True,ok,
-8,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C1,98.9,98.9,61.7,58.5,False,0.491,0.2,False,,True,ok,
-9,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C4,99.2,98.9,61.6,31.0,False,0.559,0.2,True,,False,ok,
-10,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C3,99.8,98.8,61.5,40.1,False,0.552,0.2,False,,True,ok,
-11,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C2,99.7,98.9,61.3,40.2,False,0.58,0.2,True,,False,ok,
-12,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C1,100.0,98.7,62.0,63.7,False,0.489,0.2,False,,True,ok,
-13,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C4,97.8,97.0,65.0,56.0,True,0.562,0.2,True,,False,comfort,comfort 97.0 % < baseline 97.1 %
-14,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C2,98.6,96.4,65.5,75.6,True,0.533,0.2,False,,True,comfort,comfort 96.4 % < baseline 97.1 %
-15,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C1,98.8,95.8,65.8,96.5,True,0.455,0.2,False,,True,comfort,comfort 95.8 % < baseline 97.1 %
-16,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C4,97.7,98.4,62.4,31.5,False,0.589,0.2,True,,False,ok,
-17,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C2,98.9,98.6,62.1,50.9,False,0.524,0.2,False,,True,ok,
-18,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C1,99.0,98.4,62.3,76.5,False,0.452,0.2,False,,True,ok,
-19,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V7,,C1,96.7,99.2,63.9,81.1,False,0.455,0.2,False,,True,ok,
-20,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V7,,C4,98.3,98.4,65.1,81.5,False,0.551,0.2,False,,True,ok,
-21,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C4,97.0,98.8,61.8,32.3,False,0.594,0.2,True,,False,ok,
-22,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C2,98.2,99.2,61.7,40.5,False,0.54,0.2,False,,True,ok,
-23,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C1,98.6,99.2,61.8,55.8,False,0.478,0.2,False,,True,ok,
-24,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V9,,C2,98.8,98.8,61.8,44.4,False,0.542,0.2,False,,True,ok,
-25,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V9,,C1,99.0,98.6,61.9,62.8,False,0.467,0.2,False,,True,ok,
-26,BE-A1,RB3,HV3.3,Decentralised ventilation units,V14,,C4,99.2,98.8,61.8,33.2,False,0.603,0.2,True,,False,ok,
-27,BE-A1,RB3,HV3.3,Decentralised ventilation units,V14,,C1,99.8,98.7,62.7,80.8,False,0.427,0.2,False,,True,ok,
-28,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C4,68.9,98.1,65.1,66.3,True,0.537,0.2,True,,False,no,CO₂ Cat. II 68.9 % < 95 %; comfort 98.1 % < baseline 98.3 %
-29,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C4,73.3,97.6,65.2,76.0,True,0.475,0.2,True,,False,no,CO₂ Cat. II 73.3 % < 95 %; comfort 97.6 % < baseline 98.3 %
-30,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C2,98.8,98.7,65.3,93.6,False,0.487,0.2,True,,False,ok,
-31,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C2,98.7,98.5,65.3,99.9,False,0.473,0.2,True,,False,ok,
-32,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C1,99.0,98.3,65.7,110.4,False,0.459,0.2,True,,False,ok,
-33,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C1,99.0,97.9,65.7,118.1,True,0.425,0.2,True,,False,comfort,comfort 97.9 % < baseline 98.3 %
-34,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C4,98.5,99.2,83.1,54.9,False,0.512,0.21,False,,True,ok,
-35,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C3,98.8,99.3,80.9,61.1,False,0.448,0.2,False,,True,ok,
-36,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C2,98.3,99.2,80.6,65.7,False,0.428,0.2,False,,True,ok,
-37,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C1,98.9,99.2,80.1,78.2,False,0.38,0.2,False,,True,ok,
-38,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C4,98.5,99.2,82.6,55.2,False,0.512,0.21,False,,True,ok,
-39,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C3,98.8,99.2,80.7,61.5,False,0.447,0.2,False,,True,ok,
-40,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C2,98.3,99.2,80.4,64.8,False,0.429,0.2,False,,True,ok,
-41,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C1,98.9,99.3,79.9,76.4,False,0.38,0.2,False,,True,ok,
-42,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.1,,C2,96.2,95.2,80.3,95.7,True,0.392,0.2,False,,True,comfort,comfort 95.2 % < baseline 97.2 %
-43,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.1,,C1,96.2,94.4,79.9,109.8,True,0.354,0.2,False,,True,comfort,comfort 94.4 % < baseline 97.2 %
-44,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.2,,C2,95.9,95.2,80.4,94.9,True,0.391,0.2,False,,True,comfort,comfort 95.2 % < baseline 97.2 %
-45,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.2,,C1,95.9,94.3,80.0,108.4,True,0.353,0.2,False,,True,comfort,comfort 94.3 % < baseline 97.2 %
-46,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V4,,C4,97.1,95.0,83.0,88.2,True,0.605,0.2,False,,True,comfort,comfort 95.0 % < baseline 97.2 %
-47,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C4,99.3,95.7,80.2,80.8,True,0.47,0.2,False,,True,comfort,comfort 95.7 % < baseline 97.2 %
-48,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C2,98.9,95.0,79.8,89.9,True,0.406,0.2,False,,True,comfort,comfort 95.0 % < baseline 97.2 %
-49,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C1,98.9,94.0,79.4,107.2,True,0.364,0.2,False,,True,comfort,comfort 94.0 % < baseline 97.2 %
-50,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C4,98.3,99.3,79.6,55.0,False,0.524,0.225,True,,False,ok,
-51,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C1,98.6,99.5,76.9,75.6,False,0.39,0.2,False,,True,ok,
-52,BE-A4,RB2,HV2,Decentralised ventilation units,V14,,C1,99.4,97.2,79.9,107.7,False,0.336,0.2,False,,True,ok,
-53,EE-A1,as built,HV2 HV3,Mechanical extract with trickle vents,V2,,C1,98.7,95.6,,68.7,False,,,False,,,ok,
-54,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C1,99.0,94.5,,62.3,False,,,False,,,ok,
-55,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C5,98.0,94.3,,35.2,False,,,False,,,ok,
-56,EE-A1,as built,HV1 HV2 HV3,Central ventilation with heat recovery,V1,,C1,98.5,95.0,,21.3,False,,,False,,,ok,
+﻿#,archetype,envelope,hv,family,concept,window,control,co2,comfort,rh90,pe,pe_lower_bound,f1,f1_more_than,f3,dagger,junction_f,mould_safe,status,reasons
+1,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C4,99.3,98.5,61.8,31.2,False,0.584,False,0.2,True,,False,ok,
+2,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C3,99.3,98.9,61.4,41.8,False,0.54,False,0.2,False,,True,ok,
+3,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C2,99.5,98.9,61.5,42.6,False,0.567,False,0.2,True,,False,ok,
+4,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.1,,C1,99.6,98.7,61.8,61.2,False,0.49,False,0.2,False,,True,ok,
+5,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C4,98.3,98.6,61.9,31.3,False,0.585,False,0.2,True,,False,ok,
+6,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C3,97.4,99.0,61.5,41.0,False,0.532,False,0.2,False,,True,ok,
+7,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C2,98.6,99.1,61.5,42.2,False,0.554,False,0.2,False,,True,ok,
+8,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.2,,C1,98.9,98.9,61.7,58.5,False,0.491,False,0.2,False,,True,ok,
+9,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C4,99.2,98.9,61.6,31.0,False,0.559,False,0.2,True,,False,ok,
+10,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C3,99.8,98.8,61.5,40.1,False,0.552,False,0.2,False,,True,ok,
+11,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C2,99.7,98.9,61.3,40.2,False,0.58,False,0.2,True,,False,ok,
+12,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V1.3,,C1,100.0,98.7,62.0,63.7,False,0.489,False,0.2,False,,True,ok,
+13,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C4,97.8,97.0,65.0,56.0,True,0.562,False,0.2,True,,False,comfort,comfort 97.0 % < baseline 97.1 %
+14,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C2,98.6,96.4,65.5,75.6,True,0.533,False,0.2,False,,True,comfort,comfort 96.4 % < baseline 97.1 %
+15,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V4,,C1,98.8,95.8,65.8,96.5,True,0.455,False,0.2,False,,True,comfort,comfort 95.8 % < baseline 97.1 %
+16,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C4,97.7,98.4,62.4,31.5,False,0.589,False,0.2,True,,False,ok,
+17,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C2,98.9,98.6,62.1,50.9,False,0.524,False,0.2,False,,True,ok,
+18,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V5,,C1,99.0,98.4,62.3,76.5,False,0.452,False,0.2,False,,True,ok,
+19,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V7,,C1,96.7,99.2,63.9,81.1,False,0.455,False,0.2,False,,True,ok,
+20,BE-A1,RB3,HV3.3,Mechanical extract with trickle vents,V7,,C4,98.3,98.4,65.1,81.5,False,0.551,False,0.2,False,,True,ok,
+21,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C4,97.0,98.8,61.8,32.3,False,0.594,False,0.2,True,,False,ok,
+22,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C2,98.2,99.2,61.7,40.5,False,0.54,False,0.2,False,,True,ok,
+23,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V8,,C1,98.6,99.2,61.8,55.8,False,0.478,False,0.2,False,,True,ok,
+24,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V9,,C2,98.8,98.8,61.8,44.4,False,0.542,False,0.2,False,,True,ok,
+25,BE-A1,RB3,HV3.3,Central ventilation with heat recovery,V9,,C1,99.0,98.6,61.9,62.8,False,0.467,False,0.2,False,,True,ok,
+26,BE-A1,RB3,HV3.3,Decentralised ventilation units,V14,,C4,99.2,98.8,61.8,33.2,False,0.603,False,0.2,True,,False,ok,
+27,BE-A1,RB3,HV3.3,Decentralised ventilation units,V14,,C1,99.8,98.7,62.7,80.8,False,0.427,False,0.2,False,,True,ok,
+28,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C4,68.9,98.1,65.1,66.3,True,0.537,False,0.2,True,,False,no,CO₂ Cat. II 68.9 % < 95 %; comfort 98.1 % < baseline 98.3 %
+29,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C4,73.3,97.6,65.2,76.0,True,0.475,False,0.2,True,,False,no,CO₂ Cat. II 73.3 % < 95 %; comfort 97.6 % < baseline 98.3 %
+30,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C2,98.8,98.7,65.3,93.6,False,0.487,False,0.2,True,,False,ok,
+31,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C2,98.7,98.5,65.3,99.9,False,0.473,False,0.2,True,,False,ok,
+32,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,T,C1,99.0,98.3,65.7,110.4,False,0.459,False,0.2,True,,False,ok,
+33,BE-A1,RB1,HV2 HV3.1 HV3.2,"Mechanical extract, supply by infiltration",V12.1,F,C1,99.0,97.9,65.7,118.1,True,0.425,False,0.2,True,,False,comfort,comfort 97.9 % < baseline 98.3 %
+34,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C4,98.5,99.2,83.1,54.9,False,0.512,False,0.21,False,,True,ok,
+35,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C3,98.8,99.3,80.9,61.1,False,0.448,False,0.2,False,,True,ok,
+36,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C2,98.3,99.2,80.6,65.7,False,0.428,False,0.2,False,,True,ok,
+37,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.1,,C1,98.9,99.2,80.1,78.2,False,0.38,False,0.2,False,,True,ok,
+38,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C4,98.5,99.2,82.6,55.2,False,0.512,False,0.21,False,,True,ok,
+39,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C3,98.8,99.2,80.7,61.5,False,0.447,False,0.2,False,,True,ok,
+40,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C2,98.3,99.2,80.4,64.8,False,0.429,False,0.2,False,,True,ok,
+41,BE-A4,RB2,HV2,Central ventilation with heat recovery,V1.2,,C1,98.9,99.3,79.9,76.4,False,0.38,False,0.2,False,,True,ok,
+42,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.1,,C2,96.2,95.2,80.3,95.7,True,0.392,False,0.2,False,,True,comfort,comfort 95.2 % < baseline 97.2 %
+43,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.1,,C1,96.2,94.4,79.9,109.8,True,0.354,False,0.2,False,,True,comfort,comfort 94.4 % < baseline 97.2 %
+44,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.2,,C2,95.9,95.2,80.4,94.9,True,0.391,False,0.2,False,,True,comfort,comfort 95.2 % < baseline 97.2 %
+45,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V2.2,,C1,95.9,94.3,80.0,108.4,True,0.353,False,0.2,False,,True,comfort,comfort 94.3 % < baseline 97.2 %
+46,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V4,,C4,97.1,95.0,83.0,88.2,True,0.605,False,0.2,False,,True,comfort,comfort 95.0 % < baseline 97.2 %
+47,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C4,99.3,95.7,80.2,80.8,True,0.47,False,0.2,False,,True,comfort,comfort 95.7 % < baseline 97.2 %
+48,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C2,98.9,95.0,79.8,89.9,True,0.406,False,0.2,False,,True,comfort,comfort 95.0 % < baseline 97.2 %
+49,BE-A4,RB2,HV2,Mechanical extract with trickle vents,V6,,C1,98.9,94.0,79.4,107.2,True,0.364,False,0.2,False,,True,comfort,comfort 94.0 % < baseline 97.2 %
+50,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C4,98.3,99.3,79.6,55.0,False,0.524,False,0.225,True,,False,ok,
+51,BE-A4,RB2,HV2,Central ventilation with heat recovery,V8,,C1,98.6,99.5,76.9,75.6,False,0.39,False,0.2,False,,True,ok,
+52,BE-A4,RB2,HV2,Decentralised ventilation units,V14,,C1,99.4,97.2,79.9,107.7,False,0.336,False,0.2,False,,True,ok,
+53,EE-A1,as built,HV2 HV3,Mechanical extract with trickle vents,V2,,C1,98.7,95.6,,68.7,False,1.0,True,0.2,False,,False,ok,
+54,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C1,99.0,94.5,,62.3,False,1.0,True,0.2,False,,False,ok,
+55,EE-A1,as built,HV3,Decentralised ventilation units,V15,,C5,98.0,94.3,,35.2,False,1.0,True,0.2,False,,False,ok,
+56,EE-A1,as built,HV1 HV2 HV3,Central ventilation with heat recovery,V1,,C1,98.5,95.0,,21.3,False,1.0,True,0.2,False,,False,ok,

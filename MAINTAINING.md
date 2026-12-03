@@ -56,8 +56,9 @@ status, then by energy. The script warns when the `*` marker in the matrix disag
    (`python tools/xlsx_dump.py workbook.xlsx "V50"` finds it) and V the heated volume of the simulation model.
    When a country's results give another measure (Estonia: qE50, leakage per envelope area), enter it as it is and
    add an `[airtightness_measure."<archetype>"]` entry with its name, unit and a note; it then gets no band.
-5. Critical f-values come with the full result files of a case; until then leave the cell empty or `[ ]` (the
-   Estonian rows 53 to 56 wait for them).
+5. Critical f-values come with the full result files of a case; until then leave the cell empty or `[ ]`. A value
+   above 1, written `> 1.00`, means no junction reaches it: the script shows it as not mould-safe whatever the
+   junction f. Explain such a case (which room, why) in a `[[principle]]`, as for EE-A1 (note ᵃ).
 6. Open `out/guide.html` in a browser and check the new boxes, then commit and push: the live page rebuilds.
 7. When the guide is final, remove `status` and `status_text` from `guide.toml` (the "In development" banner).
 

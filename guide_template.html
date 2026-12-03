@@ -181,7 +181,8 @@ function fits(o, c) {
   if (o.st === "no") return [false, "rejected: " + o.why];
   if (c.hv && !o.hv.includes(c.hv)) return [false, "not possible with the chosen heritage value"];
   if (o.st === "comfort" && c.em !== "spare") return [false, c.em === "existing" ? "needs extra emitter capacity" : "fails comfort with the existing radiators"];
-  if (c.fj !== null && o.f !== null && o.f > c.fj) return [false, `needs junction f ≥ ${o.f.toFixed(3)}`];
+  if (c.fj !== null && o.f !== null && (o.f > c.fj || (o.fgt && o.f >= c.fj)))
+    return [false, o.fgt ? `needs f > ${o.f.toFixed(2)}, which no junction reaches` : `needs junction f ≥ ${o.f.toFixed(3)}`];
   const ok = o.st === "comfort" ? "fits with extra emitter capacity" : "meets all criteria";
   return [true, o.f === null ? ok + "; critical f not yet available, so mould safety is not assessed" : ok];
 }
@@ -198,7 +199,8 @@ function update() {
     let fit = 0, open = 0;
     b.querySelectorAll(".o").forEach(o => {
       const st = o.dataset.st, f = o.dataset.f === "" ? null : +o.dataset.f;  // empty: critical f not yet available
-      const off = (st === "comfort" && c.em === "existing") || (c.fj !== null && f !== null && f > c.fj) ||
+      const fgt = o.dataset.fgt === "1";  // needs more than f: no junction is enough
+      const off = (st === "comfort" && c.em === "existing") || (c.fj !== null && f !== null && (f > c.fj || (fgt && f >= c.fj))) ||
                   (h !== "" && !o.dataset.hv.split(" ").includes(h));  // heritage value given per option
       o.classList.toggle("off", off);
       if (!off && (st === "ok" || (st === "comfort" && c.em === "spare"))) fit++;
@@ -260,7 +262,8 @@ const METRICS = [
 ];
 const fmt = (k, v) => v === null || v === undefined ? "–" : k === "f" ? v.toFixed(3) : v.toFixed(1);
 // a value as in the matrix: > lower bound, ≈ approximate, ‡ primary energy of the ventilation energy only
-const val = (m, o) => (m.k === "pe" && o.lower ? ">" : "") + ((m.k === "co2" || m.k === "comfort") && o.approx ? "≈" : "") +
+const val = (m, o) => m.k === "f" && o.fgt ? `> ${o.f.toFixed(2)}` :
+  (m.k === "pe" && o.lower ? ">" : "") + ((m.k === "co2" || m.k === "comfort") && o.approx ? "≈" : "") +
   fmt(m.k, o[m.k]) + (m.k === "pe" && o.vent ? " ‡" : "");
 const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
 function niceTicks(lo, hi, n) {
@@ -286,7 +289,8 @@ function renderCompare() {
     '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--muted)" stroke-width="2"/></svg> does not fit (rejected, comfort, or junction f)</span>' +
     '<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" class="lim" stroke="var(--fg)" stroke-dasharray="3 3"/></svg> limit of that case</span>' +
     (c.fj !== null ? `<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" stroke="var(--sel)" stroke-width="2"/></svg> your junction f (${c.fj})</span>` : "") +
-    '<span>&lt; primary energy is a lower bound (existing radiators too small): the real value lies further left</span>' +
+    '<span>&lt; the real value lies further left: primary energy is a lower bound (existing radiators too small), ' +
+      'or the f needed is more than 1.00 (no junction reaches it)</span>' +
     (sel.some(s => s.opts.some(o => o.vent)) ? '<span>‡ primary energy of the ventilation energy relative to the original ' +
       'state (Estonian case): not the total primary energy of the building, so compare it within that case only</span>' : "") +
     '<span>every axis: worse to the left, better to the right</span></div>';
@@ -299,7 +303,8 @@ function renderCompare() {
     const best = ok.slice().sort((a, b) => a.pe - b.pe)[0];
     h += `<tr><td><i class="sw" style="background:var(--s${s.slot})"></i> ${esc(what(s))}</td><td>${esc(s.case)}</td>` +
       `<td class="n">${ok.length} of ${s.opts.length}</td><td>${best ? `${esc(best.name)} (${esc(best.code)}): ${esc(val(METRICS[0], best))}` : "none"}</td>` +
-      `<td class="n">${ok.some(o => o.f !== null) ? Math.min(...ok.filter(o => o.f !== null).map(o => o.f)).toFixed(3) : ok.length ? "not yet available" : "–"}</td>` +
+      `<td class="n">${(() => { const k = ok.filter(o => o.f !== null).sort((a, b) => a.f - b.f || a.fgt - b.fgt);
+        return k.length ? val(METRICS[4], k[0]) : ok.length ? "not yet available" : "–"; })()}</td>` +
       `<td class="n">${s.opts.filter(o => o.st === "comfort").length}</td></tr>`;
   });
   h += "</table><h3>All options</h3><table><tr><th>Selection</th><th>Option</th><th>Code</th><th>Your constraints</th>" +
@@ -348,7 +353,7 @@ function drawPanel(el, m, sel, c) {
       s += `<circle class="hit" tabindex="0" cx="${x(v)}" cy="${cy + dy}" r="12" data-s="${sy.id}" data-o="${j}" data-m="${m.k}"/>` +
         (ok ? `<circle cx="${x(v)}" cy="${cy + dy}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`
             : `<circle cx="${x(v)}" cy="${cy + dy}" r="4" fill="var(--card)" stroke="${col}" stroke-width="2"/>`);
-      if (m.k === "pe" && o.lower)
+      if ((m.k === "pe" && o.lower) || (m.k === "f" && o.fgt))
         s += `<path d="M${x(v) - 7} ${cy + dy - 3} l-4 3 l4 3" fill="none" stroke="${col}" stroke-width="1.5"/>`;  // the real value lies further left
     });
   });
@@ -363,6 +368,7 @@ function drawPanel(el, m, sel, c) {
         `${esc(m.t)}: <b>${m.k === "pe" && o.lower ? "at least " : ""}${esc(val(m, o))}</b> ${esc(m.u)}` +
         (m.k === "pe" && o.vent ? '<br><span class="m">‡ primary energy of the ventilation energy relative to the original state, not the total primary energy of the building</span>' : "") +
         ((m.k === "co2" || m.k === "comfort") && o.approx ? '<br><span class="m">≈ approximate value</span>' : "") +
+        (m.k === "f" && o.fgt ? '<br><span class="m">more than 1.00: no junction can make this zone mould-safe</span>' : "") +
         `<br><span class="m">${ok ? "fits" : "does not fit"}: ${esc(why)}</span>`;
       const r = dot.getBoundingClientRect();
       tip.style.display = "block";

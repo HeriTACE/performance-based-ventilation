@@ -90,7 +90,8 @@ def parse(rows):
             pe_vent="‡" in g("pe"), approx="≈" in g("co2") + g("comfort"),
             f1=float(f_vals[0].replace(",", ".")) if f_vals else None,
             f3=float(f_vals[1].replace(",", ".")) if len(f_vals) > 1 else None,
-            f3_le="≤" in f or "<=" in f, dagger="†" in f))
+            f3_le="≤" in f or "<=" in f, dagger="†" in f,
+            f1_gt=f.strip().startswith(">")))  # "> 1.00": more than any junction can reach
     return out
 
 
@@ -121,6 +122,8 @@ def score(rows, cfg, junction_override=None):
         # None: not yet known (the matrix has no critical f for this row yet)
         if r["f1"] is None:
             r["mould_safe"] = None
+        elif r["f1_gt"]:  # needs more than f = 1.00: no junction is mould-safe there
+            r["mould_safe"] = False
         else:
             r["mould_safe"] = (not r["dagger"]) if junction_override is None else junction_override >= r["f1"]
     return warnings
@@ -229,8 +232,15 @@ def fmt_pe(r):
     return (">" if r["pe_lower"] else "") + f"{r['pe']:.1f}" + (" ‡" if r.get("pe_vent") else "")
 
 
+def f_num(r):
+    """Critical f as a plain number for the page script; empty when not yet available."""
+    return "" if r["f1"] is None else f"{r['f1']:.3f}"
+
+
 def fmt_f(r):
-    return f"{r['f1']:.3f}" if r["f1"] is not None else "–"
+    if r["f1"] is None:
+        return "–"
+    return f"> {r['f1']:.2f}" if r.get("f1_gt") else f"{r['f1']:.3f}"
 
 
 def explain_case(node, cfg):
@@ -251,15 +261,19 @@ def explain_case(node, cfg):
     low = min(ok, key=lambda r: r["pe"])
     node.why.append(f"Lowest energy: {named(low, cfg)}, {fmt_pe(low)} kWh/m²·year, {family_of(low['base'], cfg)}.")
     known = [r for r in ok if r["f1"] is not None]
-    if known:
-        robust = min(known, key=lambda r: r["f1"])
+    reach = [r for r in known if not r.get("f1_gt")]  # a junction can make these mould-safe
+    if known and not reach:
+        node.why.append("Mould: in every acceptable combination the worst zone needs f > 1.00, which no junction "
+                        "reaches; see the principle below.")
+    if reach:
+        robust = min(reach, key=lambda r: r["f1"])
         node.why.append(f"Most mould-robust: {named(robust, cfg)} (needs junction f ≥ {robust['f1']:.3f}, "
                         f"{fmt_pe(robust)} kWh/m²·year).")
     if len(known) < len(ok):
         node.why.append("Mould: the critical f-value is not yet available for "
                         + ("these combinations" if not known else f"{len(ok) - len(known)} of them")
                         + ", so mould safety is not yet assessed.")
-    if known:
+    if reach:
         safe = [r for r in known if r["mould_safe"]]
         node.why.append(f"With the existing junctions: {len(safe)} of {len(known)} acceptable combinations are mould-safe "
                         "in every zone" + ("." if safe else "; improve the junctions or add post-ventilation."))
@@ -381,6 +395,8 @@ def row_cells(r, cfg):
     what = concept + (f"; {var}" if var else "") + (f"; {win}" if win else "")
     if r["f1"] is None:
         mould = "not yet assessed"
+    elif r.get("f1_gt"):
+        mould = f"not mould-safe: the worst zone needs f > {r['f1']:.2f}, which no junction reaches"
     elif r["junction_f"] is None:
         mould = "safe" if r["mould_safe"] else "not safe in one zone (†)"
     else:
@@ -493,7 +509,8 @@ def to_html(root, cfg):
             return [dict(name=name(r, cfg), principle=nm(cfg, "concepts", r["base"]), code=label(r, cfg),
                          st=r["status"], co2=r["co2"], comfort=r["comfort"], rh90=r["rh90"], pe=r["pe"],
                          lower=r["pe_lower"], vent=r.get("pe_vent", False), approx=r.get("approx", False),
-                         f=r["f1"], dagger=r["dagger"], hv=hv_tokens(r["archetype"], r["hv"]).split(),
+                         f=r["f1"], fgt=r.get("f1_gt", False), dagger=r["dagger"],
+                         hv=hv_tokens(r["archetype"], r["hv"]).split(),
                          why="; ".join(t for _, t in r["fails"]))
                     for r in rows]
 
@@ -515,7 +532,8 @@ def to_html(root, cfg):
                       f'{e(nm(cfg, "concepts", base))}</span><span class="gn">'
                       f'{f"{k} of {len(grp)} meet all criteria" if vis else "all rejected"}</span>{button(key, True)}</div>')
             inner += "".join(
-                f'<div class="o" data-st="{r["status"]}" data-f="{fmt_f(r) if r["f1"] is not None else ""}" '
+                f'<div class="o" data-st="{r["status"]}" data-f="{f_num(r)}" '
+                f'data-fgt="{1 if r.get("f1_gt") else 0}" '
                 f'data-hv="{hv_tokens(r["archetype"], r["hv"])}" title="{e(named(r, cfg))}">'
                 f'<i class="dot {r["status"]}"></i><span class="l">{e(short_name(r, grp, cfg))}'
                 f'{" †" if r["dagger"] else ""}</span><span class="c">{e(label(r, cfg))}</span>'
@@ -644,12 +662,14 @@ def write_outputs(root, rows, cfg, out, warnings):
     with open(out / "scored_matrix.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
         w.writerow(["#", "archetype", "envelope", "hv", "family", "concept", "window", "control", "co2", "comfort",
-                    "rh90", "pe", "pe_lower_bound", "f1", "f3", "dagger", "junction_f", "mould_safe", "status",
+                    "rh90", "pe", "pe_lower_bound", "f1", "f1_more_than", "f3", "dagger", "junction_f", "mould_safe",
+                    "status",
                     "reasons"])
         for r in rows:
             w.writerow([r["num"], r["archetype"], r["envelope"], " ".join(r["hv"]), family_of(r["base"], cfg),
                         r["concept"], r["window"] or "", r["control"], r["co2"], r["comfort"], r["rh90"], r["pe"],
-                        r["pe_lower"], r["f1"], r["f3"], r["dagger"], r["junction_f"], r["mould_safe"], r["status"],
+                        r["pe_lower"], r["f1"], r.get("f1_gt", False), r["f3"], r["dagger"], r["junction_f"],
+                        r["mould_safe"], r["status"],
                         "; ".join(t for _, t in r["fails"])])
 
 
@@ -667,6 +687,8 @@ def advise(rows, cfg, a):
         for i, r in enumerate(rank([r for r in sel if r["envelope"] == env]), 1):
             if r["f1"] is None:
                 m = " mould safety not yet assessed"
+            elif r.get("f1_gt"):
+                m = f" not mould-safe: worst zone needs f > {r['f1']:.2f}"
             elif r["junction_f"] is None:
                 m = " mould-safe" if r["mould_safe"] else " not mould-safe in one zone (†)"
             else:
