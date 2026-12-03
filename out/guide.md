@@ -207,10 +207,12 @@
 - Airtightness is given as qE50, the air leakage rate at 50 Pa per square metre of envelope area, not as n50. It cannot be converted without the envelope area and volume of the building, so it is not placed in an airtightness band.
 - qE50 = 6 m³/(h·m²). Unrenovated: the original envelope (rows without an envelope scenario in the matrix).
 - Limits: CO₂ Cat. II ≥ 95 % (baseline of this case). CO₂ Category II limits per room type: 950 ppm in bedrooms and 1 200 ppm in the other rooms (outdoor 400 ppm), for the most exposed occupant of a stochastic profile with four persons (IDA ICE 5.2, Estonian TRY 1990–2020). Thermal comfort is not a criterion here: the model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available.
+- ᵃ The critical f excludes the bathroom: it is that of the kitchen, on the exterior wall. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, which no junction reaches, so improving the junctions cannot solve it.
 - Lowest energy: Conventional, constant flow (V1 + C1), 21.3 ‡ kWh/m²·year, Central ventilation with heat recovery.
-- Mould: in every acceptable combination the worst zone needs f > 1.00, which no junction reaches; see the principle below.
+- Most mould-robust: Conventional, constant flow (V2 + C1) (needs junction f ≥ 0.60, 68.7 ‡ kWh/m²·year).
+- With the existing junctions: 2 of 4 acceptable combinations are mould-safe in every zone (ᵃ bathroom excluded).
 - Control strategy: wet-room control (C5) is cheapest in 1 of 1 concepts.
-> Mould: the worst room is the bathroom, an interior room. Because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The kitchen, on the exterior wall (f = 0.8 in this wooden archetype), needs 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit: at f = 0.8 it passes with mechanical extract and with the flat unit, and fails with the room units. Class 3 (mineral finishes) is ≤ 0.20 in all rooms. *(D3.5 Table 4.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed)*
+> Mould: the critical f of this case excludes the bathroom. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall (f = 0.8 in this wooden archetype): 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit. At f = 0.8 the kitchen passes with mechanical extract and with the flat unit, and fails with the room units (†). Class 3 (mineral finishes) is ≤ 0.20 in all rooms. *(D3.5 Table 4.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed)*
 
 #### Central ventilation with heat recovery: Wooden apartment building, unrenovated (as built), qE50 = 6 m³/(h·m²)
 - Needs a central unit and supply and extract ducts to the rooms.
@@ -221,7 +223,7 @@
 
 | Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets all criteria | Conventional, constant flow (V1 + C1) | Conventional: supply in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.5 | ≈95.0 | – | 21.3 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
+| meets all criteria | Conventional, constant flow (V1 + C1) | Conventional: supply in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.5 | ≈95.0 | – | 21.3 ‡ | 0.61 | safe; ᵃ bathroom excluded | – |
 
 #### Decentralised ventilation units: Wooden apartment building, unrenovated (as built), qE50 = 6 m³/(h·m²)
 - Needs a façade opening per room unit, no ducts.
@@ -231,8 +233,8 @@
 
 | Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets all criteria | Room units, extract in wet rooms, wet-room control (V15 + C5) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Wet-room demand control of exhaust (units at constant flow; WC by CO₂, bathroom by RH) | ≈98.0 | ≈94.3 | – | 35.2 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
-| meets all criteria | Room units, extract in wet rooms, constant flow (V15 + C1) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈99.0 | ≈94.5 | – | 62.3 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
+| meets all criteria | Room units, extract in wet rooms, wet-room control (V15 + C5) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Wet-room demand control of exhaust (units at constant flow; WC by CO₂, bathroom by RH) | ≈98.0 | ≈94.3 | – | 35.2 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches; ᵃ bathroom excluded | – |
+| meets all criteria | Room units, extract in wet rooms, constant flow (V15 + C1) | Room-based units with heat recovery, plus mechanical extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈99.0 | ≈94.5 | – | 62.3 ‡ | 0.85 | not safe in one zone (†); ᵃ bathroom excluded | – |
 
 #### Mechanical extract with trickle vents: Wooden apartment building, unrenovated (as built), qE50 = 6 m³/(h·m²)
 - Needs extract ducts and trickle vents (supply openings) in the façade or hall.
@@ -243,4 +245,4 @@
 
 | Status | Option | Concept | Control | Time in CO₂ Category II, % | Thermal comfort, % | Humidity, 90th percentile, % | Primary energy, kWh/m²·year | Junction f needed | Mould, existing junctions | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets all criteria | Conventional, constant flow (V2 + C1) | Conventional: trickle vents in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.7 | ≈95.6 | – | 68.7 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
+| meets all criteria | Conventional, constant flow (V2 + C1) | Conventional: trickle vents in the dry rooms, extract in the wet rooms | Constant flow (continuous, 100 % design flow) | ≈98.7 | ≈95.6 | – | 68.7 ‡ | 0.60 | safe; ᵃ bathroom excluded | – |

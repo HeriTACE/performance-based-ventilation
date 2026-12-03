@@ -74,6 +74,7 @@ main{max-width:1600px;margin:auto;padding:0 16px 24px}
 .node .o{padding-left:10px}
 .node .o.off{opacity:.3}
 .node .o.off .l{text-decoration:line-through}
+.node .warn{font-size:.78em;margin-top:2px;padding-left:6px;border-left:3px solid var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .node .more{font-size:.74em;color:var(--muted);margin-top:2px}
 .cmp{display:none;position:absolute;top:6px;right:8px;font:inherit;font-size:.78em;width:96px;padding:2px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;z-index:2}
 .js .cmp{display:block}
@@ -293,6 +294,7 @@ function renderCompare() {
       'or the f needed is more than 1.00 (no junction reaches it)</span>' +
     (sel.some(s => s.opts.some(o => o.vent)) ? '<span>‡ primary energy of the ventilation energy relative to the original ' +
       'state (Estonian case): not the total primary energy of the building, so compare it within that case only</span>' : "") +
+    [...new Set(sel.flatMap(s => s.opts.flatMap(o => o.notes)))].map(t => `<span>${esc(t)}</span>`).join("") +
     '<span>every axis: worse to the left, better to the right</span></div>';
   h += METRICS.map((m, i) => `<div class="panel"><div class="ttl">${m.t} <small>${m.u} · ${m.better} is better, so better lies to the right</small></div><div id="p${i}"></div></div>`).join("");
   // summary table and the full table: every value in the charts is also readable here
@@ -369,6 +371,7 @@ function drawPanel(el, m, sel, c) {
         (m.k === "pe" && o.vent ? '<br><span class="m">‡ primary energy of the ventilation energy relative to the original state, not the total primary energy of the building</span>' : "") +
         ((m.k === "co2" || m.k === "comfort") && o.approx ? '<br><span class="m">≈ approximate value</span>' : "") +
         (m.k === "f" && o.fgt ? '<br><span class="m">more than 1.00: no junction can make this zone mould-safe</span>' : "") +
+        (m.k === "f" && o.notes.length ? `<br><span class="m">${esc(o.notes.join("; "))}</span>` : "") +
         `<br><span class="m">${ok ? "fits" : "does not fit"}: ${esc(why)}</span>`;
       const r = dot.getBoundingClientRect();
       tip.style.display = "block";

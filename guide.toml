@@ -197,6 +197,13 @@ name = "qE50"
 unit = "m³/(h·m²)"
 note = "Airtightness is given as qE50, the air leakage rate at 50 Pa per square metre of envelope area, not as n50. It cannot be converted without the envelope area and volume of the building, so it is not placed in an airtightness band."
 
+# Footnote marks in the critical f column: how the value was derived for that case. label: a few words shown next to
+# the mould status; warning: shown in the system boxes of the case; text: shown in the explanation of the case.
+[f_notes."ᵃ"]
+label = "bathroom excluded"
+warning = "the bathroom (an interior room) is not mould-safe in any option"
+text = "The critical f excludes the bathroom: it is that of the kitchen, on the exterior wall. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, which no junction reaches, so improving the junctions cannot solve it."
+
 # ---------------------------------------------------------------- principles
 # Hand-written knowledge, shown at the most specific node it matches.
 # Match keys (all optional, combined with AND): archetype, hv, envelope, family, concept, control.
@@ -277,5 +284,5 @@ source = "D3.5 Table 4.5 note ‡"
 [[principle]]
 archetype = "EE-A1"
 envelope = "as built"
-text = "Mould: the worst room is the bathroom, an interior room. Because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The kitchen, on the exterior wall (f = 0.8 in this wooden archetype), needs 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit: at f = 0.8 it passes with mechanical extract and with the flat unit, and fails with the room units. Class 3 (mineral finishes) is ≤ 0.20 in all rooms."
+text = "Mould: the critical f of this case excludes the bathroom. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall (f = 0.8 in this wooden archetype): 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit. At f = 0.8 the kitchen passes with mechanical extract and with the flat unit, and fails with the room units (†). Class 3 (mineral finishes) is ≤ 0.20 in all rooms."
 source = "D3.5 Table 4.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed"

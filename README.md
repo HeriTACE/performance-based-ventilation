@@ -70,6 +70,7 @@ Energy is compared only among options that meet these criteria. Marks next to va
 | † | with the existing junctions, a zone (not necessarily the worst one) is not mould-safe |
 | ‡ | primary energy of the ventilation energy relative to the original state, not the total primary energy of the building (Estonian case) |
 | ≈ | approximate value |
+| ᵃ | a note on how the critical f of that case was derived (Estonia: the bathroom is excluded, see below) |
 | > 1.00 (f needed) | more than any junction reaches: that zone cannot be made mould-safe by improving junctions |
 | – | not yet available |
 
@@ -83,7 +84,7 @@ lowest f of a thermal bridge that keeps it free of mould growth with that option
 | Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), n50 2.01 h⁻¹ | HV3.3 | 27 | 24 meet all criteria |
 | Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), n50 4.16 h⁻¹ | HV2, HV3.1, HV3.2 | 6 | infiltration-based extract only; 3 meet all criteria |
 | Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), n50 1.41 h⁻¹ | HV2 | 19 | 11 meet all criteria; mechanical extract needs extra emitter capacity |
-| Estonia | Wooden apartment building (EE-A1) | Unrenovated, qE50 6 m³/(h·m²) | HV1, HV2, HV3 (per concept) | 4 | mould: the bathroom (interior) needs f > 1.00 in all options; humidity not yet available; comfort not assessed (ideal heaters) |
+| Estonia | Wooden apartment building (EE-A1) | Unrenovated, qE50 6 m³/(h·m²) | HV1, HV2, HV3 (per concept) | 4 | critical f without the bathroom (kitchen); **the bathroom is not mould-safe in any option**; humidity not yet available; comfort not assessed (ideal heaters) |
 
 Heritage values are defined per country: HV2 in Estonia is another scenario than HV2 in Belgium, and the filter
 lists them per country. Italian cases are not yet included.
@@ -98,6 +99,10 @@ lists them per country. Italian cases are not yet included.
 - The Estonian case differs in method: CO₂ limits per room type (950 ppm in bedrooms, 1 200 ppm elsewhere), ideal
   heaters (so comfort is not assessed), and energy as the primary energy of the ventilation energy relative to the
   original state, with Estonian weighting factors. Do not compare its energy with the Belgian cases.
+- **Mould in the Estonian case: the bathroom is excluded from the critical f.** It is an interior room and is not
+  mould-safe in any option: because of humidity peaks it needs f > 1.00, which no junction reaches, so better
+  junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall. Every Estonian
+  option carries the mark ᵃ, and its system boxes and explanation repeat the warning.
 - Options marked > or amber were simulated with the existing radiators; their comfort and energy with adapted
   heat emission are treated in D3.8.
 
