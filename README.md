@@ -1,6 +1,6 @@
 # D3.5 design guide (v1)
 
-**Use it:** open `out/guide.html` in a web browser (Edge, Chrome, Firefox, Safari). It works offline and needs no
+**Use it:** online at https://heritace.github.io/performance-based-ventilation/, or open `out/guide.html` in a web browser (Edge, Chrome, Firefox, Safari). It works offline and needs no
 installation. Previews inside other programs (file previews, some chat or document viewers) show the guide but do
 not run its script, so the inputs, the explanation drawer and the Compare tab only work in a browser.
 
@@ -79,12 +79,10 @@ agreement within the consortium on the licences and the author list.
 1. Decide the licence (now all rights reserved) and replace `LICENSE`; add it to `CITATION.cff` (`license:`)
    and `.zenodo.json` (`"license"`, and set `"access_right": "open"`). Complete the metadata: authors and
    ORCIDs in `CITATION.cff` and `.zenodo.json`; funding, if the project has a grant number Zenodo knows.
-2. The repository is https://github.com/HeriTACE/performance-based-ventilation, private until D3.5 may be
-   public; then switch it to public (Settings > General > Danger Zone > Change visibility). Keep `out/` committed
-   so the archive holds a ready-to-use guide.
-3. GitHub: Settings > Pages > Source: **GitHub Actions**. The workflow `.github/workflows/pages.yml` rebuilds the
-   guide on every push to `main` and publishes it at https://heritace.github.io/performance-based-ventilation/.
-   While the repository is private the workflow skips itself (Pages needs a public repository on a free plan).
+2. Repository: https://github.com/HeriTACE/performance-based-ventilation (public since 2026-12-03). Keep
+   `out/` committed so an archived release holds a ready-to-use guide.
+3. Live page: https://heritace.github.io/performance-based-ventilation/ (Settings > Pages > Source: GitHub
+   Actions). The workflow `.github/workflows/pages.yml` rebuilds it on every push to `main`.
 4. Zenodo: log in with GitHub (or link GitHub under Profile > GitHub), switch the repository on. Test the whole
    flow first on https://sandbox.zenodo.org: records on zenodo.org are permanent (files cannot be removed).
 5. Create a GitHub release, e.g. tag `v1.0.0`, "D3.5 submission". Zenodo archives it and assigns two DOIs: one for
