@@ -361,6 +361,8 @@ def to_md(root, cfg):
         out.append("")
 
     node(root, 1)
+    if cfg.get("status"):  # same banner as on the page
+        out[1:1] = ["", f"**{cfg['status']}.** {cfg.get('status_text', '')}", ""]
     for na in root.children:
         node(na, 2)
         for nh in na.hvs:
@@ -564,6 +566,8 @@ def write_outputs(root, rows, cfg, out, warnings):
     e = html.escape
     fill = {
         "__TITLE__": e(root.title),
+        "__STATUS__": (f'<p class="status" role="note"><b>{e(cfg["status"])}.</b> {e(cfg.get("status_text", ""))}</p>'
+                       if cfg.get("status") else ""),
         "__LEGEND__": e(LEGEND),
         "__INTRO__": e(INTRO),
         "__PRINCIPLES__": prin_html(root.principles) + "".join(f'<div class="pr">⚠ {e(w)}</div>' for w in warnings),

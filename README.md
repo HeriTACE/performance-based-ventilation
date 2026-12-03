@@ -1,4 +1,4 @@
-# D3.5 design guide (v1)
+# D3.5 design guide
 
 **Use it:** online at https://heritace.github.io/performance-based-ventilation/, or open `out/guide.html` in a web browser (Edge, Chrome, Firefox, Safari). It works offline and needs no
 installation. Previews inside other programs (file previews, some chat or document viewers) show the guide but do

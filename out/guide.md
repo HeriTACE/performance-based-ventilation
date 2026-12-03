@@ -1,4 +1,7 @@
-# Ventilation design guide for heritage townhouses (D3.5, v1)
+# Ventilation design guide for heritage townhouses (D3.5)
+
+**In development.** Work in progress on deliverable D3.5: the results and recommendations may still change.
+
 > Indoor air quality comes first: a combination is only acceptable with at least 95 % of the occupied hours in CO₂ Category II. Energy use is compared only among acceptable combinations. *(D3.5 Sec. 2.2.5)*
 > Comfort failures (*) come from the capacity of the existing radiators, not from the ventilation concept itself. Their primary energy use is a lower bound. They become options again with extra heat emission (D3.8). *(D3.5 Sec. 2.2.3)*
 > Room-level demand control (C4) gives the lowest energy use, followed by two-zone control (C3), central demand control (C2) and continuous flow (C1). Continuous flow is a fallback when a demand-controlled variant fails. *(D3.5 MFT key findings; Sec. 2.6)*

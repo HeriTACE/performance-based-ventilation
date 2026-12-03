@@ -3,7 +3,10 @@
 # explanation comes either from this file (principles, labels) or is computed from the matrix
 # (counts, ranges, rankings). Edit freely; the script only reads it.
 
-title = "Ventilation design guide for heritage townhouses (D3.5, v1)"
+title = "Ventilation design guide for heritage townhouses (D3.5)"
+# Banner at the top of the page; remove both lines (or leave status empty) when the guide is final.
+status = "In development"
+status_text = "Work in progress on deliverable D3.5: the results and recommendations may still change."
 
 # ---------------------------------------------------------------- criteria
 # A combination is acceptable when it meets all three; limits per archetype and envelope
