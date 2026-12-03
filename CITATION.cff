@@ -4,7 +4,7 @@
 cff-version: 1.2.0
 message: "If you use this design guide, please cite it as below."
 type: software
-title: "Performance-based ventilation for heritage buildings: selection and comparison tool"
+title: "D3.5 Performance-based ventilation for heritage buildings: Selection and comparison tool"
 abstract: >-
   An interactive selection and comparison tool that turns the selection matrix of heriTACE deliverable D3.5
   into a graph a designer can walk: archetype, heritage value, envelope and airtightness (n50), ventilation system and

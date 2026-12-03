@@ -1,5 +1,5 @@
 {
-  "title": "Performance-based ventilation for heritage buildings: selection and comparison tool",
+  "title": "D3.5 Performance-based ventilation for heritage buildings: Selection and comparison tool",
   "upload_type": "software",
   "description": "<p>An interactive selection and comparison tool that turns the selection matrix of heriTACE deliverable D3.5 into a graph a designer can walk: archetype, heritage value, envelope and airtightness (n50), ventilation system and airflow principle, with ranked concept and control combinations.</p><p>Constraints such as heat emitter capacity and the temperature factor of the worst junction fade the options that do not fit, and a Compare tab sets systems or airflow principles side by side.</p><p>Open <code>out/guide.html</code> in a web browser to use the tool; it needs no internet connection or installation. <code>build_guide.py</code> (Python 3.11 or later, standard library only) regenerates it from <code>selection_matrix.tsv</code> and <code>guide.toml</code>.</p>",
   "creators": [
