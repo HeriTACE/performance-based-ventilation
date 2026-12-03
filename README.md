@@ -31,8 +31,8 @@ archetype → heritage value → envelope and airtightness (n50) → system fami
 | `guide.toml` | Limits per case (baseline comfort and RH90), code labels, readable names, airtightness bands, system families and the hand-written principles. Each principle is shown at the most specific box it matches and keeps its source. |
 | `build_guide.py` | The script, Python 3.11+, standard library only. It also computes the layout of the graph. |
 | `guide_template.html` | Page layout (CSS and a small script); `build_guide.py` writes the boxes, lines and explanations as plain HTML into it. Restyle here. Without JavaScript (file previews, Word) the graph still shows, with the explanations listed below it; in a browser, clicking a box opens them in a drawer and the inputs at the top work. |
-| `LICENSE` | All rights reserved for now: the licence is still to be decided by the consortium. |
-| `CITATION.cff`, `.zenodo.json` | Citation and Zenodo metadata (authors, keywords; licence still open). |
+| `LICENSE` | Creative Commons Attribution 4.0 International (CC BY 4.0), for the whole repository. |
+| `CITATION.cff`, `.zenodo.json` | Citation and Zenodo metadata (authors, keywords, licence). |
 | `.github/workflows/pages.yml` | Builds the guide and publishes it on GitHub Pages. |
 | `out/` | Generated: `guide.html` (the graph), `guide.md` (same content as text), `scored_matrix.csv` (every row with its status and reasons). |
 
@@ -66,9 +66,8 @@ when the `*` marker in the matrix disagrees with the limits in `guide.toml`.
 
 ## Licence and citation
 
-- For now no licence is granted: all rights reserved (see `LICENSE`) until the consortium decides. A proposal
-  to discuss: MIT for the software (`build_guide.py`, `guide_template.html`, `.github/workflows/`) and CC BY 4.0
-  for the data and texts (`selection_matrix.tsv`, `guide.toml`, `out/`).
+- Everything in this repository (software, data and texts) is licensed under CC BY 4.0, see `LICENSE`:
+  you may share and adapt it for any purpose, with credit to the authors and a link to the licence.
 - Cite through the Zenodo concept DOI [10.5281/zenodo.24784903](https://doi.org/10.5281/zenodo.24784903), which
   always resolves to the latest version; each release also has its own DOI (v0.0.1:
   [10.5281/zenodo.24784904](https://doi.org/10.5281/zenodo.24784904)). `CITATION.cff` holds the citation metadata.
@@ -78,9 +77,8 @@ when the `*` marker in the matrix disagrees with the limits in `guide.toml`.
 Check first: the dissemination level of D3.5 (the matrix may only be made public when the deliverable is), and
 agreement within the consortium on the licences and the author list.
 
-1. Decide the licence (now all rights reserved) and replace `LICENSE`; add it to `CITATION.cff` (`license:`)
-   and `.zenodo.json` (`"license"`, and set `"access_right": "open"`). Complete the metadata: authors and
-   ORCIDs in `CITATION.cff` and `.zenodo.json`; funding, if the project has a grant number Zenodo knows.
+1. Before a release: complete the metadata (authors and ORCIDs in `CITATION.cff` and `.zenodo.json`; funding,
+   if the project has a grant number Zenodo knows) and raise `version` in `CITATION.cff`.
 2. Repository: https://github.com/HeriTACE/performance-based-ventilation (public since 2026-12-03). Keep
    `out/` committed so an archived release holds a ready-to-use guide.
 3. Live page: https://heritace.github.io/performance-based-ventilation/ (Settings > Pages > Source: GitHub

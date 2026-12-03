@@ -21,7 +21,7 @@ authors:
   #   given-names: "..."
   #   affiliation: "..."
 version: "0.0.1"
-# license: to be decided by the consortium; until then all rights reserved (see LICENSE)
+license: CC-BY-4.0
 keywords:
   - heritage buildings
   - townhouses
