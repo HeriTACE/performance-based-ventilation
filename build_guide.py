@@ -805,7 +805,7 @@ def to_html(root, cfg):
             k = sum(r["status"] == "ok" for r in grp)
             inner += group(base, grp, f"{k} of {len(grp)} meet all criteria" if vis else "all rejected")
             inner += "".join(
-                f'<div class="o" data-p="#d{nid}-{base}" data-st="{r["status"]}" data-f="{f_num(r)}" '
+                f'<div class="o" data-st="{r["status"]}" data-f="{f_num(r)}" '
                 f'data-fgt="{1 if r.get("f1_gt") else 0}" '
                 f'data-hv="{hv_tokens(r["archetype"], r["hv"])}" title="{e(chr(10).join([named(r, cfg)] + [f"{k}: {MARKS[k]}" for k in marks(r)]))}">'
                 f'<i class="dot {r["status"]}"></i><span class="l">{e(short_name(r, grp, cfg))}'

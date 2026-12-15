@@ -41,8 +41,7 @@ front of an option, and the edge of a box, give its status:
 An option with a mark (†, ᵃ, >, ‡) explains it in its tooltip, and its airflow principle under the table in its window.
 
 **Click a box** (archetype, heritage value or envelope) to open its information window: what it represents, its results
-and where to find more. **Click an airflow principle** in a system box, or one of its options, for a window about that
-principle only: how the air moves, how it is laid out in this building, its strong point and point of attention, and the
+and where to find more. **Click an airflow principle** in a system box for a window about that principle only: how the air moves, how it is laid out in this building, its strong point and point of attention, and the
 results of its options. The control strategies and the system behind it are folded below.
 
 ## Using it for your building
