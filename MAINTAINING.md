@@ -70,7 +70,8 @@ limit.
    D3.5 Table B.5 listed HV3.2 under RB1 until it is corrected in Word, so `--write-tsv` would bring it back.
    `[[left_out]]` lists systems that the page does not offer for a heritage value, even when they were simulated (now:
    decentralised units for the Belgian HV2, HV3.2 and HV3.3). Their results stay in the matrix and in `scored_matrix.csv`.
-8. Describe every new archetype, heritage value (per country), envelope and system in `[about.*]`: a short text, facts
+8. Give a new airflow principle a text, and where useful a strong point (`plus`) and point of attention (`minus`) per code,
+   in `[[about.principles]]`: it has its own window. Describe every new archetype, heritage value (per country), envelope and system in `[about.*]`: a short text, facts
    and where to find more. The build prints `no description` for a box without one. Follow D3.5 where deliverables differ.
 9. Open `out/guide.html` in a browser and check the new boxes, then commit and push: the live page rebuilds.
 10. When the guide is final, remove `status` and `status_text` from `guide.toml` (the "In development" banner).

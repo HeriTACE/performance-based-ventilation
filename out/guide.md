@@ -139,8 +139,8 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 **Airflow principles, as simulated with RB3**
 
 - **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet all criteria, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 44.4–62.8 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
@@ -170,7 +170,7 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 **Airflow principles, as simulated with RB3**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 81.1–81.5 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
@@ -226,8 +226,8 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 **Airflow principles**
 
 - **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet all criteria, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 44.4–62.8 kWh/(m²·year).
 
 **Control strategies**
@@ -281,7 +281,7 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 **Airflow principles**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 81.1–81.5 kWh/(m²·year).
 
 **Control strategies**
@@ -380,8 +380,8 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 **Airflow principles, as simulated with RB3**
 
 - **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet all criteria, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet all criteria, 31.5–76.5 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet all criteria, 32.3–55.8 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 44.4–62.8 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
@@ -439,7 +439,7 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 **Airflow principles, as simulated with RB3**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet all criteria, 56.0 kWh/(m²·year).
 - **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet all criteria, 81.1–81.5 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
@@ -534,7 +534,7 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 **Airflow principles**
 
 - **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate). 8 of 8 meet all criteria, 54.9–78.2 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms. In this building: supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 2 of 2 meet all criteria, 55.0–75.6 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 2 of 2 meet all criteria, 55.0–75.6 kWh/(m²·year).
 
 **Control strategies**
 
@@ -576,8 +576,8 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 **Airflow principles**
 
-- **Cascade, bedrooms supplied (V6)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms. In this building: trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 0 of 3 meet all criteria.
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters. In this building: supply only in the entrance hall, by natural supply; exhaust in all rooms, dry and wet. 0 of 1 meet all criteria.
+- **Cascade, bedrooms supplied (V6)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 0 of 3 meet all criteria.
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the entrance hall, by natural supply; exhaust in all rooms, dry and wet. 0 of 1 meet all criteria.
 - **Conventional (V2)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (trickle vents in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate). 0 of 4 meet all criteria.
 
 **Control strategies**

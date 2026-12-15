@@ -38,13 +38,12 @@ front of an option, and the edge of a box, give its status:
 | open, apricot, "fails comfort" | fails thermal comfort with the existing radiators, so it needs extra emitter capacity |
 | grey | rejected, or no option left |
 
-An option with a mark (†, ᵃ, >, ‡) explains it in its tooltip, and its system under the table in its window.
+An option with a mark (†, ᵃ, >, ‡) explains it in its tooltip, and its airflow principle under the table in its window.
 
-**Click a box** to open its information window. It first explains what the box represents: the history and layout of
-the archetype and what was simulated, what a heritage value protects, how an envelope is built up, or how a system works
-with its strong points and points of attention. Then follow the results (limits, lowest-energy and most mould-robust
-options), the airflow principles and control strategies, the design principles that apply, where to find more (D3.5 and
-the other HeriTACE deliverables, with links) and the full table of options with the reason why an option fails.
+**Click a box** (archetype, heritage value or envelope) to open its information window: what it represents, its results
+and where to find more. **Click an airflow principle** in a system box, or one of its options, for a window about that
+principle only: how the air moves, how it is laid out in this building, its strong point and point of attention, and the
+results of its options. The control strategies and the system behind it are folded below.
 
 ## Using it for your building
 

@@ -667,31 +667,45 @@ facts = [
 ]
 more = [["D3.5", "Sec. 7.2.7 and 8.2, drawings in Annex A"]]
 
-# Airflow principles, shown in the information window of a system.
+# Airflow principles: each has its own information window. text: how the air moves, shared by the codes; plus / minus: the
+# strong point and the point of attention per code (D3.5 Sec. 7.2, 7.5.1, 8.1.3, 8.2.3); both optional.
 [[about.principles]]
 codes = ["V1", "V2"]
 text = "Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors."
+plus = { V1 = "the heat recovery warms the incoming air, so comfort is easy to keep with the existing radiators", V2 = "only exhaust ducts are needed" }
+minus = { V1 = "ducts to all rooms; a rear extension is hard to reach from a unit in the attic", V2 = "the air enters cold through the trickle vents: more heat loss and a risk of draught" }
 [[about.principles]]
 codes = ["V4", "V5"]
-text = "Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters."
+text = "Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts."
+plus = { V4 = "one place for the fresh-air supply, and no supply ducts", V5 = "one place for the fresh-air supply, so no supply ducts to the rooms" }
+minus = { V4 = "much cold air enters the hallway: the existing radiators often cannot keep up", V5 = "a high design flow rate, so without demand control it uses much energy" }
 [[about.principles]]
 codes = ["V6", "V8"]
-text = "Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms."
+text = "Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted."
+plus = { V6 = "the same air is used twice, so less fresh air is needed", V8 = "the same air is used twice, so less fresh air is needed" }
+minus = { V6 = "the fresh air enters the bedrooms cold: check the radiators", V8 = "it relies on people being either in the bedrooms or in the living rooms" }
 [[about.principles]]
 codes = ["V7", "V9"]
 text = "The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms."
+minus = { V7 = "the bedrooms get no fresh air directly, and the energy use is high because the air enters cold", V9 = "the bedrooms get no fresh air directly, so the CO₂ requirement is harder to meet" }
 [[about.principles]]
 codes = ["V10", "V11"]
 text = "Small fans in interior walls or doors exchange air between the rooms and the hallway or staircase, where fresh air is supplied. The rooms need few or no supply ducts, but the fans can be heard, especially in bedrooms."
 [[about.principles]]
 codes = ["V12"]
 text = "Exhaust in all rooms at the rear and in the wet rooms; fresh air leaks in through the front façade and crosses the house."
+plus = { V12 = "no openings in the front façade and no supply ducts" }
+minus = { V12 = "it depends on the leaks, the wind and the temperature; without heat recovery the energy use is high" }
 [[about.principles]]
 codes = ["V13"]
 text = "One fan per unit, which switches direction every 70 seconds: the outgoing air warms a storage element, which then warms the incoming air."
 [[about.principles]]
 codes = ["V14"]
 text = "Each unit supplies and extracts at the same time through a heat exchanger, so it recovers more heat than an alternating unit."
+plus = { V14 = "no ducts through the interior; can be installed room by room" }
+minus = { V14 = "an opening in the façade for every unit, and noise in the room" }
 [[about.principles]]
 codes = ["V15"]
 text = "Units with a heat exchanger supply and extract air in the main rooms; separate fans extract air from the wet rooms."
+plus = { V15 = "no supply ducts; can be installed room by room" }
+minus = { V15 = "the wet-room exhaust draws in unheated outdoor air, which takes away part of the heat recovery" }

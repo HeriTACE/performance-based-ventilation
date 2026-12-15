@@ -607,7 +607,6 @@ def row_cells(r, cfg):
 HEAD = ["Option", "Concept", "Control", "Time in CO₂ Category II [% of occupied hours]", "Thermal comfort [% of time]",
         "Humidity, 90th percentile [%]", "Primary energy use [kWh/(m²·year)]", "Junction f needed",
         "Mould, existing junctions", "Why not"]
-DRAWER_COLS = [0, 1, 7, 4, 5, 6, 8, 9, 10]  # status, option, PE, CO2, comfort, RH90, critical f, mould, why not
 
 
 def to_md(root, cfg):
@@ -675,37 +674,71 @@ def to_html(root, cfg):
         st = {r["status"] for r in rows}
         return "none" if not st else "ok" if "ok" in st else "comfort" if "comfort" in st else "no"
 
+    def more_html(n):
+        h = "<ul>"
+        for k, where in n.more:
+            t, url = source(cfg, k)
+            h += "<li>" + (f'<a href="{e(url)}" target="_blank" rel="noopener">{e(t)}</a>' if url else f"<b>{e(t)}</b>") + f": {e(where)}</li>"
+        return h + "</ul>"
+
+    def principle_window(n, key, base, grp):
+        """The information window of one airflow principle in a system box: how it works, its options, and the rest folded."""
+        arch, like = n.ctx["archetype"], n.proxy["envelope"] if n.like else ""
+        about = next((p for p in cfg["about"]["principles"] if base in p["codes"]), {})
+        envn = nm(cfg, "envelopes", n.ctx["envelope"], arch)
+        h = (f'<section class="detail" id="d{key[1:]}"><div class="k">{e(n.short)}</div><h2>{e(nm(cfg, "concepts", base, arch))} ({base})</h2>'
+             f'<p class="hint">{e(cfg["archetypes"].get(arch, arch))}, {e(envn[:1].lower() + envn[1:])} ({e(n.ctx["envelope"])})</p>'
+             f'<p class="about">{e(about.get("text", cfg["concepts"].get(base, base) + "."))}</p><dl>')
+        here = {}  # what each variant does in this building
+        for r in sorted(grp, key=lambda r: r["concept"]):
+            if text := cfg["variant_help"].get(f"{arch} {r['concept']}"):
+                here[pick(cfg["names"]["layouts"], arch, r["concept"], "")] = text
+        facts = [("In this building", "<br>".join(f"<b>{e(k[:1].upper() + k[1:])}</b>: {e(v)}" if k else e(v) for k, v in here.items())),
+                 ("Strong point", e(about.get("plus", {}).get(base, ""))), ("Point of attention", e(about.get("minus", {}).get(base, "")))]
+        h += "".join(f"<div><dt>{k}</dt><dd>{v}</dd></div>" for k, v in facts if v) + "</dl>"
+        st, pes = Counter(r["status"] for r in grp), [r["pe"] for r in grp if r["status"] == "ok"]
+        h += (f"<h3>Results{' with ' + e(like) + ', as an indication' if like else ''}</h3>"
+              + (f'<p class="pr">Not simulated with this envelope. {e(n.why[-1])}</p>' if like else "")
+              + f"<p><b>{st['ok']} of {len(grp)} meet all criteria</b>" + (f", {pe_range(pes)}" if pes else "")
+              + (f"; {st['comfort']} fail{'s' if st['comfort'] == 1 else ''} comfort with the existing radiators" if st["comfort"] else "") + ".</p>"
+              "<table><tr><th>Option</th>" + "".join(f'<th class="n">{t}</th>' for t in (
+                  "Energy<br>[kWh/<wbr>(m²·year)]", "CO₂ Cat. II<br>[% of time]", "Comfort<br>[% of time]", "RH90<br>[%]", "f needed")) + "</tr>")
+        # † is about the existing junctions of the simulated envelope, so it says nothing about another one
+        marked = [m for m in MARKS if m == "f needed" or any(m in marks(r) for r in grp) and not (like and m == "†")]
+        for r in rank(grp):
+            ax = "≈" if r.get("approx") else ""
+            why = "; ".join(t for _, t in r["fails"])
+            h += (f'<tr><td><i class="dot {r["status"]}"></i>{e(short_name(r, grp, cfg))}{" †" if r["dagger"] and not like else ""}{r.get("f_marks", "")} '
+                  f'<small>{e(label(r, cfg))}{"<br>" + e(why) if why else ""}</small></td>'
+                  + "".join(f'<td class="n">{e(v)}</td>' for v in (
+                      fmt_pe(r), f"{ax}{r['co2']:.1f}", "–" if r["comfort"] is None else f"{ax}{r['comfort']:.1f}",
+                      "–" if r["rh90"] is None else f"{r['rh90']:.1f}", fmt_f(r))) + "</tr>")
+        h += "</table>" + "".join(f'<p class="hint small">{e(k)}: {e(MARKS[k])}</p>' for k in marked)
+        h += "".join(f'<p class="hint small">{e(w)}</p>' for _, w in box_notes(grp))
+        h += ("<details><summary>The control strategies</summary><ul>" + "".join(
+              f"<li><b>{e(nm(cfg, 'controls', k))} ({k})</b>: {e(cfg['control_help'].get(k, cfg['controls'].get(k, k)))}.</li>"
+              for k in sorted({r["control"] for r in grp})) + "</ul></details>")
+        h += (f"<details><summary>About this system: {e(n.short[:1].lower() + n.short[1:])}</summary><p>{e(n.text)}</p><dl>"
+              + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in n.facts) + "</dl>" + prin_html(n.principles)
+              + (more_html(n) if n.more else "") + "</details>")
+        details.append(h + "</section>")
+
     def detail(n, nid):
-        """The information window: what the box is, its results, the principles, where to find more, all options."""
+        """The information window of a box: what it is, its results, the design principles, where to find more."""
         h = f'<section class="detail" id="d{nid}"><div class="k">{e(n.kind)}</div><h2>{e(n.title)}</h2>'
         h += f'<p class="about">{e(n.text)}</p>' if n.text else ""
         h += "<dl>" + "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in n.facts) + "</dl>" if n.facts else ""
-        h += "<h3>Results</h3>" + ("" if n.like else f"<p><b>{e(result_line(n))}</b></p>")
+        h += f"<h3>Results</h3><p><b>{e(result_line(n))}</b></p>"
         h += "<ul>" + "".join(f"<li>{e(w)}</li>" for w in n.why) + "</ul>" if n.why else ""
-        for head, items in n.parts:
-            h += f"<h3>{e(head)}</h3><ul>" + "".join(f"<li><b>{e(k)}</b>: {e(v).replace(chr(10), '<br>')}</li>" for k, v in items) + "</ul>"
         h += "<h3>Design principles</h3>" + prin_html(n.principles) if n.principles else ""
-        if n.more:
-            h += "<h3>Where to find more</h3><ul>"
-            for k, where in n.more:
-                t, url = source(cfg, k)
-                h += "<li>" + (f'<a href="{e(url)}" target="_blank" rel="noopener">{e(t)}</a>' if url else f"<b>{e(t)}</b>") + f": {e(where)}</li>"
-            h += "</ul>"
-        if n.table:
-            head = ["Status"] + HEAD
-            h += "<h3>All combinations</h3><table><tr>" + "".join(f"<th>{e(head[i])}</th>" for i in DRAWER_COLS) + "</tr>"
-            for r in n.table:
-                c = [STATUS[r["status"]]] + row_cells(r, cfg)
-                h += (f'<tr><td class="st"><i class="dot {r["status"]}"></i>{e(c[0])}</td>'
-                      + "".join(f"<td>{e(c[i])}</td>" for i in DRAWER_COLS[1:]) + "</tr>")
-            used = {"f needed"} | {k for r in n.table for k in marks(r)}
-            h += "</table>" + "".join(f'<p class="hint">{e(k)}: {e(v)}</p>' for k, v in MARKS.items() if k in used)
+        h += "<h3>Where to find more</h3>" + more_html(n) if n.more else ""
         details.append(h + "</section>")
 
     def place(n, col, y, h, attrs):
         nid = next(ids)
         n.box = (nid, col, y, h)
-        detail(n, nid)
+        if not n.table and not n.like:
+            detail(n, nid)
         st = Counter(r["status"] for r in n.rows)
         head = (f'<div class="k">{e(n.kind)}</div><div class="t">{e(n.short)}</div>'
                 + (f'<div class="s">{e(n.sub)}</div>' if n.sub else "")
@@ -747,27 +780,32 @@ def to_html(root, cfg):
             return (f'<button type="button" class="cmp{" sm" if small else ""}" data-box="{key}" '
                     f'aria-pressed="false">+ compare</button>')
 
+        def group(base, grp, text):  # one airflow principle: its name opens its window, and it can be compared on its own
+            key = f"b{nid}-{base}"
+            principle_window(n, key, base, grp)
+            compare[key] = dict(name=nm(cfg, "concepts", base, n.ctx["archetype"]), sys=n.short, opts=opts(grp), **common)
+            return (f'<div class="g" data-p="#d{key[1:]}" title="{e(cfg["concepts"].get(base, base))}"><a class="l" href="#d{key[1:]}">'
+                    f'{e(nm(cfg, "concepts", base, n.ctx["archetype"]))}</a><span class="gn">{text}</span>{button(key, True)}</div>')
+
         if n.like:  # not simulated with this envelope: comparable with the results of another one, marked as such
-            compare[f"b{nid}"] = dict(name=n.short, sys="", opts=opts(n.proxy["rows"]), **common,
-                                      proxy=n.proxy["envelope"], proxy_note=n.proxy["note"])
-            boxes.append(f'<div class="node open" id="b{nid}" data-d="#d{nid}"{a} style="{style}">'
-                         f'<a class="hd" href="#d{nid}">{head}</a>{button(f"b{nid}", False)}</div>')
+            common |= dict(proxy=n.proxy["envelope"], proxy_note=n.proxy["note"])
+            compare[f"b{nid}"] = dict(name=n.short, sys="", opts=opts(n.proxy["rows"]), **common)
+            inner = "".join(group(base, grp, f"{sum(r['status'] == 'ok' for r in grp)} of {len(grp)} with {n.proxy['envelope']}")
+                            for base, grp in by_principle(n.proxy["rows"]))
+            boxes.append(f'<div class="node open" id="b{nid}"{a} style="{style}">'
+                         f'<div class="hd">{head}</div>{button(f"b{nid}", False)}{inner}</div>')
             return
         compare[f"b{nid}"] = dict(name=n.short, sys="", opts=opts(n.table), **common)
-        inner = (f'<a class="hd" href="#d{nid}">{head}</a>{button(f"b{nid}", False)}'
+        inner = (f'<div class="hd">{head}</div>{button(f"b{nid}", False)}'
                  '<div class="oh"><span class="l">Option</span><span class="c" title="code in D3.5">code</span>'
                  f'<span class="f" title="{e(MARKS["f needed"])}">f needed</span>'
                  '<span class="pe" title="primary energy use [kWh/(m²·year)]">energy</span></div>')
         for base, grp in by_principle(n.table):  # one heading per airflow principle, each comparable on its own
             vis = [r for r in grp if r["status"] != "no"]
             k = sum(r["status"] == "ok" for r in grp)
-            key = f"b{nid}-{base}"
-            compare[key] = dict(name=nm(cfg, "concepts", base, n.ctx["archetype"]), sys=n.short, opts=opts(grp), **common)
-            inner += (f'<div class="g" title="{e(cfg["concepts"].get(base, base))}"><span class="l">'
-                      f'{e(nm(cfg, "concepts", base, n.ctx["archetype"]))}</span><span class="gn">'
-                      f'{f"{k} of {len(grp)} meet all criteria" if vis else "all rejected"}</span>{button(key, True)}</div>')
+            inner += group(base, grp, f"{k} of {len(grp)} meet all criteria" if vis else "all rejected")
             inner += "".join(
-                f'<div class="o" data-st="{r["status"]}" data-f="{f_num(r)}" '
+                f'<div class="o" data-p="#d{nid}-{base}" data-st="{r["status"]}" data-f="{f_num(r)}" '
                 f'data-fgt="{1 if r.get("f1_gt") else 0}" '
                 f'data-hv="{hv_tokens(r["archetype"], r["hv"])}" title="{e(chr(10).join([named(r, cfg)] + [f"{k}: {MARKS[k]}" for k in marks(r)]))}">'
                 f'<i class="dot {r["status"]}"></i><span class="l">{e(short_name(r, grp, cfg))}'
@@ -775,10 +813,10 @@ def to_html(root, cfg):
                 f'{"<span class=fc>fails comfort</span>" if r["status"] == "comfort" else ""}<span class="c">{e(label(r, cfg))}</span>'
                 f'<span class="f">{fmt_f(r)}</span><span class="pe">{e(fmt_pe(r))}</span></div>' for r in vis)
         rej = sum(r["status"] == "no" for r in n.table)
-        inner += (f'<div class="more">{f"+ {rej} rejected (see explanation) · " if rej else ""}'
+        inner += (f'<div class="more">{f"+ {rej} rejected (see the window of the principle) · " if rej else ""}'
                   f'energy: primary energy use [kWh/(m²·year)]</div>')
         inner += "".join(f'<div class="{k}">{e(w)}</div>' for k, w in box_notes(n.table))
-        boxes.append(f'<div class="node {status(n.rows)} sys" id="b{nid}" data-d="#d{nid}"{a} style="{style}">'
+        boxes.append(f'<div class="node {status(n.rows)} sys" id="b{nid}"{a} style="{style}">'
                      f'{inner}</div>')
 
     def box_notes(table):  # one line per footnote mark of the options in a system box, and the comfort note of the case
@@ -806,7 +844,8 @@ def to_html(root, cfg):
             top = y
             for nf in nc.children:
                 h = (HEAD_H + ROW_H * (sum(r["status"] != "no" for r in nf.table) + len(box_notes(nf.table)))
-                     + GROUP_H * len(by_principle(nf.table))) if nf.table else BOX_H
+                     + GROUP_H * len(by_principle(nf.table))) if nf.table else (
+                         BOX_H + GROUP_H * len(by_principle(nf.proxy["rows"])))
                 place(nf, 3, y, h, {"arch": arch, "hv": hv_tokens(arch, nf.ctx["hv"]), "band": bands([nc]),
                                     "fam": nf.ctx["family"]})
                 y += h + VGAP
@@ -868,7 +907,7 @@ def filters_html(root, cfg):
 
 
 INTRO = ("Read from left to right: your building, its heritage value, the envelope, then the ventilation systems that fit. "
-         "Click a box for the explanation.")
+         "Click a box or an airflow principle for the explanation.")
 
 
 def data_uri(name, kind):
