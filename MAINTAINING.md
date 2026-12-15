@@ -30,13 +30,21 @@ optionally the f-value of their critical junction and the system families that a
 
 ## How the script judges a row
 
-- **meets all criteria**: CO₂ Cat. II ≥ `co2_min` and comfort ≥ `comfort_min` (`[criteria]` in `guide.toml`, the same
-  for every case). RH90 and the critical f are reported, not used to exclude.
+- **meets CO₂ and comfort**: CO₂ Cat. II ≥ `co2_min` and comfort ≥ `comfort_min` (`[criteria]` in `guide.toml`, the same
+  for every case). RH90 is reported, not used to exclude.
 - **fails comfort only**: acceptable IAQ, but the existing radiators are too small.
 - **rejected**: CO₂ not met.
+- **mould**, next to these: `mould()` in `build_guide.py`. Not mould-safe when the row has a † or a critical f above 1.00,
+  or when its footnote mark has `unsafe` in `[f_notes]` (Estonia: the bathroom). With the f-value of the reader's
+  weakest junction, that is compared with the critical f. A dashed box gets its verdict from `mould` in `[[not_simulated]]`.
+
+The page applies the same rules in the browser when the reader fills something in: `mould()`, `summary()` and `layout()` in
+`guide_template.html` mirror `mould()`, `count_text()` with `energy_text()`, and the placement in `to_html()`. Change both
+sides together; without any choice, the script must give exactly the text and positions of the static page.
 
 A case with `comfort_checked = false` in `[criteria.cases."<archetype> <envelope>"]` is not checked on comfort; its
-`note` says why. Archetypes in `energy_relative` get the mark ‡ on their energy. Rows without an envelope scenario get the envelope `as built`. Heritage names
+`note` says why. `remarks` there hold what every reader of the case must know, such as a zone that is not counted: they
+show in the boxes, windows and Compare. `[baseline_energy]` gives the energy use without ventilation system. Archetypes in `energy_relative` get the mark ‡ on their energy. Rows without an envelope scenario get the envelope `as built`. Heritage names
 come from `[heritage_by_country.<country>]`, falling back to `[heritage]`. Within a system, options are ranked by
 status, then by energy. The script warns when the `*` marker in the matrix disagrees with the comfort
 limit.

@@ -30,15 +30,20 @@ The page reads from left to right, in four columns:
    compared too: its markers then have a dashed edge, with a note that the actual values will deviate.
 
 Each box leads with a readable name; the D3.5 code (BE-A1, HV3.3, RB3, V1.1 + C4) follows in grey. The symbol in
-front of an option, and the edge of a box, give its status:
+front of an option gives its result for CO₂ and comfort, and for mould:
 
 | Symbol | Meaning |
 |---|---|
-| filled, blue | meets all criteria |
+| filled, blue | meets CO₂ and comfort, mould-safe |
+| half filled, blue | meets CO₂ and comfort, but mould needs attention: the junctions need improving (the † of D3.5), no junction is enough, or mould is not assessed |
 | open, apricot, "fails comfort" | fails thermal comfort with the existing radiators, so it needs extra emitter capacity |
 | grey | rejected, or no option left |
 
-An option with a mark (†, ᵃ, >, ‡) explains it in its tooltip, and its airflow principle under the table in its window.
+The edge of an envelope or system box follows the same colours, with a double line when none of its options is
+mould-safe. Each of these boxes counts its options; a system also gives the lowest energy use and, when that is another
+option, the lowest of the mould-safe ones. The envelope gives the energy use of the same building without ventilation
+system, as a reference. An option with a mark (ᵃ, >, ‡) explains it in its tooltip, and its airflow principle under the
+table in its window.
 
 **Click a box** (archetype, heritage value or envelope) to open its information window: what it represents, its results
 and where to find more. **Click an airflow principle** in a system box for a window about that principle only: how the air moves, how it is laid out in this building, its strong point and point of attention, and the
@@ -48,38 +53,43 @@ results of its options. The control strategies and the system behind it are fold
 
 At the top of the page:
 
-- **Your building**: choose the archetype, heritage value and airtightness that fit your building. Everything
-  off that path fades.
-- **Your constraints**: whether the existing radiators stay or there is spare emitter capacity, and the
-  f-value of your worst junction. Options that do not fit fade and are crossed out; each system box counts what
-  still fits.
+- **Your building**: choose the archetype, heritage value and airtightness that fit your building. Only the boxes on
+  that path stay, closed up below each other; "Show all" brings the rest back.
+- **Your constraints**: whether the existing radiators stay or there is spare emitter capacity (options that need more
+  are crossed out), and the f-value of your weakest junction. That f replaces the junctions of the simulated envelope in
+  the mould verdict of every option, also in the dashed boxes; it does not cross options out, because a junction can be
+  improved. It is compared with the f that the worst zone needs, so the verdict is on the safe side. The f needed has two
+  decimals: up to 0.01 below it, an option is "at the limit".
 - **Possible in the building**: untick the systems that cannot be installed, e.g. when there is no room for ducts.
+
+The choices are kept in the address of the page, so you can save or share a case.
 
 **Compare tab.** "+ compare" on a system, or on one airflow principle inside it, adds it to the Compare tab (up to
 five). There, one chart per measure (energy, time in CO₂ Category II, thermal comfort, humidity, junction f needed)
 shows a row per selection and a marker per option, in the style of the D3.5 figures: the colour gives the control
-strategy, the shape the variant of the concept, and an open marker fails comfort. Options that do not fit your
+strategy, the shape the variant of the concept, an open marker fails comfort, and a ring means that mould needs
+attention. In the energy chart, a bar marks the same building without ventilation system. Options that do not fit your
 constraints fade. On every axis, worse is to the left and better to the right; a dashed line marks the requirement.
 The Estonian energy has its own chart. A summary table and a table of all values follow the charts. Useful comparisons: the same system behind two envelopes (what does more
 airtightness change?), or two airflow principles within one system.
 
 ## How options are judged
 
-An option meets all criteria when:
+An option meets CO₂ and comfort when:
 
 - at least 95 % of the occupied hours are in CO₂ Category II (1 200 ppm, and 950 ppm in the bedrooms during sleep),
   for the most exposed occupant. Options that miss this are not in the matrix;
 - at least 97 % of the hours are comfortable, for the occupant with the lowest value (not checked in the Estonian
   case, see Limitations).
 
-Humidity (RH90) and the junction f needed are reported but do not exclude an option; RH90 above 80 % gets the note
-"high humidity". In Compare, a line at 70 % marks a good reference for RH90; it is not a requirement. Energy is compared only among
-options that meet both criteria. Marks next to values:
+Mould does not exclude an option, because the junctions can be improved, but its verdict stands next to CO₂ and comfort
+everywhere: with the junctions of the simulated envelope, or with the f-value you fill in. Humidity (RH90) is only
+reported; above 80 % it gets the note "high humidity". In Compare, a line at 70 % marks a good reference for RH90; it is
+not a requirement. Options are ranked by energy among those that meet CO₂ and comfort. Marks next to values:
 
 | Mark | Meaning |
 |---|---|
 | > | lower bound: the existing radiators are too small, so the real energy use is higher |
-| † | with the existing junctions, a zone (not necessarily the worst one) is not mould-safe |
 | ‡ | primary energy of the ventilation energy relative to the original state, not the total primary energy of the building (Estonian case) |
 | ≈ | approximate value |
 | ᵃ | a note on how the critical f of that case was derived (Estonia: the bathroom is excluded, see below) |
@@ -94,10 +104,10 @@ look-up tables of the airflow a room needs per f-value.
 
 | Country | Archetype | Envelope | Heritage values | Options | Notes |
 |---|---|---|---|---|---|
-| Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), q50 6.2 (n50 2.01 h⁻¹) | HV3.3 | 27 | 25 meet all criteria; the 2 with decentralised units are not offered on the page (highly valuable façade) |
-| Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), q50 12.8 (n50 4.16 h⁻¹) | HV2, HV3.1 | 4 | only the infiltration-based exhaust was simulated, all 4 meet all criteria; the other systems are possible too (dashed boxes) |
+| Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), q50 6.2 (n50 2.01 h⁻¹) | HV3.3 | 27 | 25 meet CO₂ and comfort, of which 16 mould-safe; the 2 with decentralised units are not offered on the page (highly valuable façade) |
+| Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), q50 12.8 (n50 4.16 h⁻¹) | HV2, HV3.1 | 4 | only the infiltration-based exhaust was simulated, all 4 meet CO₂ and comfort, none is mould-safe; the other systems are possible too (dashed boxes) |
 | Belgium | Middle-class townhouse (BE-A1) | New windows, façade not insulated (RB2), q50 assumed as RB3 | HV3.2 | 0 | not simulated; the central systems with the RB3 results as an indication (dashed boxes) |
-| Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), q50 5.2 (n50 1.41 h⁻¹) | HV2 | 19 | 11 meet all criteria; mechanical exhaust needs extra emitter capacity; high humidity in 11 options; the 1 with decentralised units is not offered on the page (highly valuable façade) |
+| Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), q50 5.2 (n50 1.41 h⁻¹) | HV2 | 19 | 11 meet CO₂ and comfort, of which 10 mould-safe; **comfort in the ground-floor apartment and mould in its basement rooms are not counted**; mechanical exhaust needs extra emitter capacity; high humidity in 11 options; the 1 with decentralised units is not offered on the page (highly valuable façade) |
 | Estonia | Wooden apartment building (EE-A1) | Unrenovated, q50 6 (to be confirmed) | HV1, HV2, HV3 (per concept) | 4 | critical f without the bathroom (kitchen); **the bathroom is not mould-safe in any option**; comfort assumed acceptable (ideal heaters) |
 
 q50 in m³/(h·m²). Heritage values are defined per country: HV2 in Estonia is another scenario than HV2 in Belgium, and the filter
@@ -111,6 +121,11 @@ when their results are ready.
 - **No results does not mean not possible.** D3.5 did not simulate every system with every envelope. For the
   middle-class townhouse with a protected façade (RB1) it only simulated the infiltration-based exhaust, although for
   example central ventilation with heat recovery leaves the front façade untouched.
+- **The ground-floor apartment of the multi-family townhouse is partly left out.** The model gives its bedrooms, in the
+  basement, too little heat. D3.5 therefore does not count this apartment for comfort, nor its basement rooms for mould;
+  the results say nothing about those. The system boxes and explanations repeat this.
+- The dashed boxes show results of another envelope. Their energy use and mould verdict do not hold for the envelope they
+  stand next to; each box says what to expect there.
 - The airtightness bands (airtight below q50 = 9 m³/(h·m²), leaky from 9) are a reading aid: the limit lies between
   the simulated values. The Estonian case has no band until its partners confirm that q50 uses the same area.
 - The Estonian case differs in method. Its thermal comfort is assumed to be acceptable by definition,

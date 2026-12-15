@@ -24,22 +24,31 @@ rh90_high = 80.0        # % RH90; above this, the value gets a note
 # total primary energy of the building: their values get the mark ‡.
 energy_relative = ["EE-A1"]
 
-# Exceptions and remarks per case. Key: "<archetype> <envelope>".
+# Exceptions and remarks per case. Key: "<archetype> <envelope>". note: only in the window of the envelope. remarks: what
+# every reader of the case must know, such as a zone that is not counted; short in the system boxes, the windows of the
+# airflow principles and the Compare tooltips, text in the windows of the envelope and above the Compare charts.
+# warn = true marks it as a warning.
 [criteria.cases."BE-A4 RB2"]
+remarks = [{ warn = true, short = "not counted: comfort in the ground-floor apartment, mould in its basement rooms", text = "The ground-floor apartment, with its bedrooms in the basement, is not counted for thermal comfort, and its basement rooms are not counted for mould. The model gives these rooms too little heat: comfort is insufficient there in every simulation (without ventilation system, 60 % of the time), and the f they need exceeds the range in every combination. The results therefore say nothing about comfort or mould in those rooms (D3.5 Sec. 8.1.1.2 and Chapter 10)." }]
 rh90_note = "high humidity: see Section 8.1 of D3.5 for this archetype; the value comes from the ground-floor apartment, which has its bedrooms in the basement"
 
 [criteria.cases."EE-A1 as built"]
 comfort_checked = false
 note = "The CO₂ limits are the same as in the Belgian cases. All values are for closed internal doors and four persons."
-# Shown with every system of this case: comfort_short in the system box and the Compare tooltip, comfort_note in the
-# explanations and above the Compare charts.
-comfort_short = "thermal comfort: assumed acceptable by definition (ideal heaters)"
-comfort_note = "Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases."
+remarks = [{ short = "thermal comfort: assumed acceptable by definition (ideal heaters)", text = "Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases." }]
+
+# Primary energy use of the same building without ventilation system (windows opened by hand) [kWh/(m²·year)]: D3.5
+# Sec. 7.5.1, 8.2.3 and 8.1.3. The reference for the energy of the systems. Not for energy_relative: there it is in the value.
+[baseline_energy]
+"BE-A1 RB3" = 37
+"BE-A1 RB1" = 74
+"BE-A4 RB2" = 54.5
 
 # ---------------------------------------------------------------- mould
-# Mould status as built comes from the † marker in the matrix (some zone not mould-safe). A designer can
-# give the f-value of their own critical junction with --junction-f; it is then compared with the critical
-# f of the worst zone (class 1).
+# Mould does not exclude an option, but its verdict stands next to CO₂ and comfort everywhere. By default it holds for the
+# junctions of the simulated envelope: the † marker in the matrix says that some zone is not mould-safe. When the reader
+# fills in the f-value of their weakest junction (page, or --junction-f), that is compared with the critical f of the
+# worst zone (class 1) instead. A zone that no junction can help has "unsafe" in [f_notes].
 
 # ---------------------------------------------------------------- codes
 [archetypes]
@@ -211,7 +220,8 @@ reason = "every unit needs an opening in the highly valuable façade"
 
 # Systems that D3.5 did not simulate with an envelope, although they are possible there: shown as a dashed box, with the
 # results of the same building with another envelope (like) as an indication. In Compare they carry those results, marked,
-# with the text compare. Systems that were simulated but miss the CO₂ requirement do not belong here.
+# with the text compare. here: what to expect with this envelope, in a few words, in the box. mould: [few words, sentence],
+# the mould verdict, because the † of another envelope says nothing here. note: in the windows. Systems that were simulated but miss the CO₂ requirement do not belong here.
 # An envelope without any simulation for the archetype also needs hv (the heritage values that lead to it); left_out says
 # which systems are missing and why. It takes over the q50 of like, marked as assumed.
 [[not_simulated]]
@@ -219,8 +229,10 @@ archetype = "BE-A1"
 envelope = "RB1"
 like = "RB3"
 families = ["Central ventilation with heat recovery", "Decentralised ventilation units", "Mechanical exhaust with trickle vents"]
-note = "Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care."
-compare = "Indication: not simulated with this envelope, so these are the results of the same building with the RB3 renovation (new windows, façade insulated inside). The general trends between systems and control strategies should transfer, but the actual values will deviate: with this leakier, uninsulated façade, expect a higher energy use and less margin on comfort. Compare these systems with each other: the difference with a system that was simulated with this envelope also includes the effect of the renovation."
+here = "more energy, less margin on comfort, front junctions too weak against mould"
+mould = ["junctions need improving", "with RB3 this option needs a higher f than the front junctions of this envelope have (f = 0.24–0.40)"]
+note = "Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Mould: the front junctions keep f = 0.24–0.40 here, while every option below needs f = 0.43 or more, so improve them first: ventilation alone cannot make up for an uninsulated front façade (D3.5 Chapter 10). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care."
+compare = "Indication: not simulated with this envelope, so these are the results of the same building with the RB3 renovation (new windows, façade insulated inside). The general trends between systems and control strategies should transfer, but the actual values will deviate: with this leakier, uninsulated façade, expect a higher energy use and less margin on comfort, and improve the front junctions (f = 0.24–0.40) against mould first. Compare these systems with each other: the difference with a system that was simulated with this envelope also includes the effect of the renovation."
 
 [[not_simulated]]
 archetype = "BE-A1"
@@ -228,6 +240,8 @@ envelope = "RB2"
 like = "RB3"
 hv = ["HV3.2"]
 families = ["Central ventilation with heat recovery", "Mechanical exhaust with trickle vents"]
+here = "somewhat more energy, less margin on comfort, mould not assessed"
+mould = ["mould not assessed", "mould is not assessed with this envelope: check the junctions of the uninsulated façade wall"]
 left_out = "Two systems are left out: decentralised units, because each needs an opening in the highly valuable façade, and supply by infiltration, because the new windows make the façade too airtight (with RB3 it keeps CO₂ in Category II for only 51–75 % of the time)."
 note = "The airtightness and the windows are assumed to be the same as with RB3; the front façade wall is not insulated here. Expect a somewhat higher energy use and less margin on comfort than with RB3, so check the capacity of the radiators. The mould results of RB3 do not apply to the uninsulated wall: check its junctions. HV3.2 also protects parts of the interior, so duct routes need care."
 compare = "Indication: this envelope was not simulated for this archetype, so these are the results of the same building with the RB3 renovation, which has the same new windows but also insulates the front façade on the inside. The trends between systems and control strategies should transfer; expect a somewhat higher energy use and less margin on comfort, and check the junctions of the uninsulated wall for mould."
@@ -315,10 +329,11 @@ text = "Leaky envelope: infiltration supplies part of the fresh air. In the midd
 [q50_unconfirmed]
 "EE-A1" = "The partners still have to confirm that this value uses the same area as the Belgian cases (outer walls, roofs, doors and windows), so it is not placed in an airtightness band yet."
 
-# Footnote marks in the critical f column: how the value was derived for that case. label: a few words shown next to
-# the mould status; warning: shown in the system boxes of the case; text: shown in the explanation of the case.
+# Footnote marks in the critical f column: how the value was derived for that case. warning: shown in the system boxes of
+# the case; text: shown in the explanation of the case; unsafe: only when a zone outside the critical f is never mould-safe,
+# a few words that then give the mould verdict of every option with the mark.
 [f_notes."ᵃ"]
-label = "bathroom excluded"
+unsafe = "bathroom not mould-safe"
 warning = "the bathroom (an interior room) is not mould-safe in any option"
 text = "The critical f excludes the bathroom: it is that of the kitchen, on the exterior wall. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, which no junction reaches, so improving the junctions cannot solve it."
 
@@ -330,7 +345,7 @@ text = "The critical f excludes the bathroom: it is that of the kitchen, on the 
 
 [[principle]]
 family = "Central ventilation with heat recovery"
-text = "In every archetype studied, central ventilation with heat recovery has combinations that meet all requirements; in the multi-family townhouse only systems with heat recovery do. Not every airflow principle works everywhere: there, the central hall, active overflow and cascade reversed (bedrooms extracted) miss the CO₂ target, so they are not listed."
+text = "In every archetype studied, central ventilation with heat recovery has combinations that meet the CO₂ and comfort requirements; in the multi-family townhouse only systems with heat recovery do. Not every airflow principle works everywhere: there, the central hall, active overflow and cascade reversed (bedrooms extracted) miss the CO₂ target, so they are not listed."
 source = "D3.5 Sec. 7.5.1, 8.1.3, 8.1.4"
 
 [[principle]]
