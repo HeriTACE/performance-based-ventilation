@@ -9,24 +9,32 @@ subtitle = "Selection and comparison tool · heriTACE"
 status = "In development"
 status_text = "Work in progress on deliverable D3.5: the results and recommendations may still change."
 
-# ---------------------------------------------------------------- criteria
-# A combination is acceptable when it meets all three; limits per archetype and envelope
-# scenario (the baseline values of D3.5). Key: "<archetype> <envelope>".
-[criteria]
-co2_min = 95.0          # % of occupied hours in CO2 Category II (same for all cases)
+# Funding statement in the footer: word for word from D7.2 (p. 5, Article 17.2 of the grant agreement), plus the number.
+funding = "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement n°101138672."
 
-[criteria.baseline."BE-A1 RB3"]
-comfort_min = 97.1      # % comfortable hours, worst occupant (D3.5 Sec. 2.2.5)
-rh90_max = 65.8
-[criteria.baseline."BE-A1 RB1"]
-comfort_min = 98.3      # RB1 baseline (D3.5 MCT RB1 section)
-rh90_max = 66.0
-[criteria.baseline."BE-A4 RB2"]
-comfort_min = 97.2      # upper apartments; ground-floor apartment excluded (D3.5 MFT section)
-rh90_max = 93.4
-# A case without comfort_min or rh90_max is not checked on that criterion; note says why.
-[criteria.baseline."EE-A1 as built"]
-note = "CO₂ Category II limits per room type: 950 ppm in bedrooms and 1 200 ppm in the other rooms (outdoor 400 ppm), for the most exposed occupant of a stochastic profile with four persons (IDA ICE 5.2, Estonian TRY 1990–2020). Thermal comfort is not a criterion here: the model uses ideal heaters, so comfort with the existing radiators is not assessed. RH90 is not yet available."
+# ---------------------------------------------------------------- criteria
+# The same two requirements for every case (D3.5 Annex B). RH90, RH10 and the critical f are reported, not used to
+# exclude a combination.
+[criteria]
+co2_min = 95.0          # % of occupied hours in CO2 Category II
+comfort_min = 97.0      # % comfortable hours, occupant with the lowest value
+rh90_good = 70.0        # % RH90; good reference, a line in the Compare chart, not a requirement
+rh90_high = 80.0        # % RH90; above this, the value gets a note
+# Archetypes whose energy is the primary energy of the ventilation energy relative to the original state, not the
+# total primary energy of the building: their values get the mark ‡.
+energy_relative = ["EE-A1"]
+
+# Exceptions and remarks per case. Key: "<archetype> <envelope>".
+[criteria.cases."BE-A4 RB2"]
+rh90_note = "high humidity: see Section 8.1 of D3.5 for this archetype; the value comes from the ground-floor apartment, which has its bedrooms in the basement"
+
+[criteria.cases."EE-A1 as built"]
+comfort_checked = false
+note = "The CO₂ limits are the same as in the Belgian cases. All values are for closed internal doors and four persons."
+# Shown with every system of this case: comfort_short in the system box and the Compare tooltip, comfort_note in the
+# explanations and above the Compare charts.
+comfort_short = "thermal comfort: assumed acceptable by definition (ideal heaters)"
+comfort_note = "Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases."
 
 # ---------------------------------------------------------------- mould
 # Mould status as built comes from the † marker in the matrix (some zone not mould-safe). A designer can
@@ -61,7 +69,7 @@ note = "CO₂ Category II limits per room type: 950 ppm in bedrooms and 1 200 pp
 "HV3.3" = "Highly valuable façade with low valuable interior"
 "HV4" = "Building without heritage value"
 
-# The codes are shared, but the scenario behind a code is defined per country (D3.5 Table 4.2). Codes not listed
+# The codes are shared, but the scenario behind a code is defined per country (D3.5 Table B.2). Codes not listed
 # for a country fall back to [heritage] above (the Belgian definitions).
 [heritage_by_country.EE]
 "HV0" = "Highly valuable building as a whole"
@@ -77,67 +85,152 @@ note = "CO₂ Category II limits per room type: 950 ppm in bedrooms and 1 200 pp
 "HV3" = "Valuable building already object of renovation"
 "HV4" = "Building without heritage value"
 
+# The same code can mean something else in another country (RB1 in Belgium and Italy): in [envelopes] and in every
+# [names.*] table, a key "<archetype> <code>" or "<country> <code>" goes before "<code>".
 [envelopes]
 "RB1" = "Light renovation: original window frames kept, front façade not insulated"
 "RB2" = "Renovation baseline of the multi-family townhouse: front façade not insulated"
 "RB3" = "Renovation with new wooden windows matching the original and the front façade insulated on the inside"
 "as built" = "Unrenovated: the original envelope (rows without an envelope scenario in the matrix)"
+"BE-A1 RB2" = "Renovation with new wooden windows matching the original; front façade not insulated"
+"IT-A1 RB1" = "Light renovation: new windows, front and rear façade not insulated"   # BS1_RB of D2.1
 
-[concepts]                # airflow principle; the system family (heat recovery or extract) is named separately
-"V1" = "Conventional: supply in the dry rooms, extract in the wet rooms"
-"V2" = "Conventional: trickle vents in the dry rooms, extract in the wet rooms"
+[concepts]                # airflow principle; the system family (heat recovery or exhaust) is named separately
+"V1" = "Conventional: supply in the dry rooms, exhaust in the wet rooms"
+"V2" = "Conventional: trickle vents in the dry rooms, exhaust in the wet rooms"
 "V3" = "No mechanical ventilation"
-"V4" = "Hall supply"
-"V5" = "Hall supply"
-"V6" = "Cascade, supply in bedrooms"
-"V7" = "Cascade, exhaust in bedrooms"
-"V8" = "Cascade, supply in bedrooms"
-"V9" = "Cascade, exhaust in bedrooms"
-"V10" = "Active overflow"
-"V11" = "Active overflow"
-"V12" = "Infiltration based: extract only, fresh air through the leaky front façade"
-"V13" = "Decentralised variant 1: push-pull units"
-"V14" = "Decentralised variant 2: units with simultaneous supply and exhaust"
-"V15" = "Room-based units with heat recovery, plus mechanical extract in the wet rooms"
-
-# Variant details, optional. Key: "<archetype> <concept with variant>".
-[variants]
-"BE-A1 V1.3" = "second heat-recovery unit on the roof of the rear extension (office, WC, kitchen)"
-"BE-A4 V1.2" = "changing rooms switched from supply to exhaust (lower nominal flow)"
-"BE-A1 V12.1" = "exhaust along the entire back façade"
+"V4" = "Central hall: supply only in the central hallway"
+"V5" = "Central hall: supply only in the central hallway"
+"V6" = "Cascade: bedrooms supplied"
+"V7" = "Cascade reversed: bedrooms extracted"
+"V8" = "Cascade: bedrooms supplied"
+"V9" = "Cascade reversed: bedrooms extracted"
+"V10" = "Active overflow: transfer fans between the bedrooms and the hallway"
+"V11" = "Active overflow: transfer fans between the bedrooms and the hallway"
+"V12" = "Infiltration: exhaust only, fresh air through the leaky front façade"
+"V13" = "Decentralised: alternating units"
+"V14" = "Decentralised: simultaneous supply and exhaust"
+"V15" = "Room-based units with heat recovery, plus mechanical exhaust in the wet rooms"
 
 [windows]
 "T" = "windows closed in winter"
 "F" = "windows opened in winter"
 
 [controls]
-"C1" = "Constant flow (continuous, 100 % design flow)"
-"C2" = "Central demand control (MaxRHCO2)"
-"C3" = "Two-zone demand control (Duco 2-zone)"
-"C4" = "Room-level demand control (Local, VAV per room)"
-"C5" = "Wet-room demand control of exhaust (units at constant flow; WC by CO₂, bathroom by RH)"
+"C1" = "Continuous (constant flow, 100 % design flow)"
+"C2" = "Max RH / CO₂ (central demand control)"
+"C3" = "2-zone control (two-zone demand control)"
+"C4" = "Local control (room-level demand control)"
+"C5" = "Wet-room demand control of exhaust"
+
+# How a control strategy works (D3.5 Table B.4); shown in the explanation of a system.
+[control_help]
+"C1" = "every supply and exhaust point runs at its design flow rate all the time"
+"C2" = "one flow fraction for the whole dwelling, set by the most critical sensor: CO₂ in each dry room, or one RH sensor in the common exhaust duct"
+"C3" = "living rooms and sleeping rooms form two zones; the zone with the higher CO₂ runs at its design flow rate, the other at 30 %"
+"C4" = "every room follows its own sensor, CO₂ in the dry rooms and hallways and RH in the wet rooms; with heat recovery, the difference between supply and exhaust is added to the side that falls short"
+"C5" = "supply and room units run at constant flow; the WC exhaust follows CO₂ and the bathroom exhaust RH"
+
+# The same in a few words, shown when hovering over a point in Compare.
+[control_short]
+"C1" = "every room at its design flow rate, all the time"
+"C2" = "one flow for the whole dwelling, set by the most critical CO₂ or RH sensor"
+"C3" = "living and sleeping zone: the one with the higher CO₂ at its design flow rate, the other at 30 %"
+"C4" = "every room follows its own CO₂ or RH sensor"
+"C5" = "constant flow, except the WC exhaust (follows CO₂) and the bathroom exhaust (follows RH)"
+
+# What a variant does, shown in the explanations and when hovering over a point in Compare (D3.5 Tables 7-2, 8-2 and 8-4).
+# Key: "<archetype> <concept with variant>"; not listed = the text of [concepts].
+[variant_help]
+"BE-A1 V1.1" = "supply in the dry rooms, exhaust in the wet rooms"
+"BE-A1 V1.2" = "as the standard layout, but the office is an exhaust room, which lowers the design flow rate"
+"BE-A1 V1.3" = "as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)"
+"BE-A1 V4" = "supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet"
+"BE-A1 V5" = "supply only in the hallway, by a fan; exhaust in all rooms, dry and wet"
+"BE-A1 V7" = "supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms"
+"BE-A1 V8" = "supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms"
+"BE-A1 V9" = "supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms"
+"BE-A1 V12.1" = "exhaust in all rooms along the back façade; fresh air leaks in through the front façade"
+"BE-A1 V14" = "room units that supply and exhaust at the same time, with heat recovery"
+"BE-A4 V1.1" = "supply in the dry rooms, exhaust in the wet rooms"
+"BE-A4 V1.2" = "as the standard layout, but the office is an exhaust room, which lowers the design flow rate"
+"BE-A4 V2.1" = "trickle vents in the dry rooms, exhaust in the wet rooms"
+"BE-A4 V2.2" = "as the standard layout, but the office is an exhaust room, which lowers the design flow rate"
+"BE-A4 V4" = "supply only in the entrance hall, by natural supply; exhaust in all rooms, dry and wet"
+"BE-A4 V6" = "trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout"
+"BE-A4 V8" = "supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout"
+"BE-A4 V14" = "one unit with heat recovery per living room, and a local extract fan per wet room"
+"EE-A1 V1" = "one unit for the flat, supply in the living room and bedrooms, exhaust in the kitchen, bathroom and WC"
+"EE-A1 V2" = "air inlet valves in the living room and bedrooms, exhaust in the kitchen, bathroom and WC"
+"IT-A1 V1.1" = "one unit for the whole building, supply in the dry rooms, exhaust in the wet rooms"
+"IT-A1 V1.2" = "a unit in every apartment, supply in the dry rooms, exhaust in the wet rooms"
+"IT-A1 V2" = "exhaust in the wet rooms; fresh air through leaks and opened windows"
+"IT-A1 V11" = "fresh air into the staircase, fans move it into the dry rooms; exhaust in the wet rooms; one unit with heat recovery in the attic"
+"IT-A1 V15" = "room units with heat recovery in the dry rooms, exhaust in the wet rooms"
+"EE-A1 V15" = "room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC"
 
 # System families: the first technical choice a designer makes. Order = order in the guide.
-# name is shown first; code (optional) is the abbreviation, shown second.
+# name is shown first; code (optional) is the abbreviation, shown second. facade: a few words on what the system does to
+# the façade, shown in its box; impact: the same in full, shown in its explanation.
 [[families]]
 name = "Central ventilation with heat recovery"
 code = "MVHR"
 codes = ["V1", "V5", "V8", "V9", "V11"]
-needs = "a central unit and supply and extract ducts to the rooms"
+needs = "a central unit and supply and exhaust ducts to the rooms"
+facade = "front façade untouched"
+impact = "It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1)."
 [[families]]
 name = "Decentralised ventilation units"
 codes = ["V13", "V14", "V15"]
-needs = "a façade opening per room unit, no ducts"
+needs = "a façade opening per room unit, no supply ducts"
+facade = "an opening in the façade per unit"
+impact = "Every unit needs an opening in the façade with a grille outside, which weighs heavily on a protected façade. In return it avoids ducts through the interior (D3.5 Sec. 7.2.6)."
 [[families]]
-name = "Mechanical extract with trickle vents"
+name = "Mechanical exhaust with trickle vents"
 code = "MEV"
 codes = ["V2", "V4", "V6", "V7", "V10"]
-needs = "extract ducts and trickle vents (supply openings) in the façade or hall"
+needs = "exhaust ducts, and trickle vents as supply openings in the façade or the hallway"
+facade = "trickle vents in the façade or windows"
+impact = "The trickle vents need openings in the façade or the windows. Vents built into existing roller shutter boxes avoid cutting the brickwork or the window frames, so they can also suit a higher heritage value (D3.5 Sec. 7.2.2)."
 [[families]]
-name = "Mechanical extract, supply by infiltration"
+name = "Mechanical exhaust, supply by infiltration"
 code = "MEV, infiltration based"
 codes = ["V12"]
-needs = "extract ducts at the back only; no supply openings in the front façade"
+needs = "exhaust ducts in the rooms at the rear and the wet rooms"
+facade = "front façade untouched"
+impact = "It leaves the front façade as it is, without supply openings, and relies on its leaks for fresh air (D3.5 Sec. 7.2.7)."
+
+# Systems left out for a heritage value, although they may have been simulated: their results stay in the matrix and in
+# scored_matrix.csv, but the page does not offer them for that heritage value and says why. The Estonian partners already
+# list their room units only for HV3.
+[[left_out]]
+country = "BE"
+hv = ["HV2", "HV3.2", "HV3.3"]
+family = "Decentralised ventilation units"
+reason = "every unit needs an opening in the highly valuable façade"
+
+# Systems that D3.5 did not simulate with an envelope, although they are possible there: shown as a dashed box, with the
+# results of the same building with another envelope (like) as an indication. In Compare they carry those results, marked,
+# with the text compare. Systems that were simulated but miss the CO₂ requirement do not belong here.
+# An envelope without any simulation for the archetype also needs hv (the heritage values that lead to it); left_out says
+# which systems are missing and why. It takes over the q50 of like, marked as assumed.
+[[not_simulated]]
+archetype = "BE-A1"
+envelope = "RB1"
+like = "RB3"
+families = ["Central ventilation with heat recovery", "Decentralised ventilation units", "Mechanical exhaust with trickle vents"]
+note = "Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care."
+compare = "Indication: not simulated with this envelope, so these are the results of the same building with the RB3 renovation (new windows, façade insulated inside). The general trends between systems and control strategies should transfer, but the actual values will deviate: with this leakier, uninsulated façade, expect a higher energy use and less margin on comfort. Compare these systems with each other: the difference with a system that was simulated with this envelope also includes the effect of the renovation."
+
+[[not_simulated]]
+archetype = "BE-A1"
+envelope = "RB2"
+like = "RB3"
+hv = ["HV3.2"]
+families = ["Central ventilation with heat recovery", "Mechanical exhaust with trickle vents"]
+left_out = "Two systems are left out: decentralised units, because each needs an opening in the highly valuable façade, and supply by infiltration, because the new windows make the façade too airtight (with RB3 it keeps CO₂ in Category II for only 51–75 % of the time)."
+note = "The airtightness and the windows are assumed to be the same as with RB3; the front façade wall is not insulated here. Expect a somewhat higher energy use and less margin on comfort than with RB3, so check the capacity of the radiators. The mould results of RB3 do not apply to the uninsulated wall: check its junctions. HV3.2 also protects parts of the interior, so duct routes need care."
+compare = "Indication: this envelope was not simulated for this archetype, so these are the results of the same building with the RB3 renovation, which has the same new windows but also insulates the front façade on the inside. The trends between systems and control strategies should transfer; expect a somewhat higher energy use and less margin on comfort, and check the junctions of the uninsulated wall for mould."
 
 # ---------------------------------------------------------------- readable names
 # Shown first in the guide; the codes (V1.1, C4, RB3 ...) are shown second.
@@ -146,56 +239,81 @@ needs = "extract ducts at the back only; no supply openings in the front façade
 "RB2" = "Front façade not insulated"
 "RB3" = "New windows, façade insulated inside"
 "as built" = "Unrenovated"
+"BE-A1 RB2" = "New windows, façade not insulated"
+"IT-A1 RB1" = "New windows, façades not insulated"
 
 [names.concepts]          # per base concept, within its system family
 "V1" = "Conventional"
 "V2" = "Conventional"
 "V3" = "No mechanical ventilation"
-"V4" = "Hall supply"
-"V5" = "Hall supply"
-"V6" = "Cascade, supply in bedrooms"
-"V7" = "Cascade, exhaust in bedrooms"
-"V8" = "Cascade, supply in bedrooms"
-"V9" = "Cascade, exhaust in bedrooms"
+"V4" = "Central hall"
+"V5" = "Central hall"
+"V6" = "Cascade, bedrooms supplied"
+"V7" = "Cascade reversed, bedrooms extracted"
+"V8" = "Cascade, bedrooms supplied"
+"V9" = "Cascade reversed, bedrooms extracted"
 "V10" = "Active overflow"
 "V11" = "Active overflow"
-"V12" = "Exhaust along the back façade"
-"V13" = "Push-pull units"
-"V14" = "Supply-and-exhaust units"
-"V15" = "Room units, extract in wet rooms"
+"V12" = "Infiltration, exhaust along the whole rear"
+"V13" = "Alternating units"
+"V14" = "Simultaneous supply and exhaust"
+"V15" = "Room units, exhaust in the wet rooms"
+
+# Names of the variants with a suffix (D3.5 Sec. 7.2), shown after the concept; the others have theirs in [names.concepts].
+[names.layouts]
+"V1.1" = "standard layout"
+"V1.2" = "office as exhaust room"
+"V1.3" = "second unit for the rear extension"
+"V2.1" = "standard layout"
+"V2.2" = "office as exhaust room"
+"IT-A1 V1.1" = "one unit for the building"      # proposed codes for variants 1A and 1B of D3.5 Table 4 (Italy)
+"IT-A1 V1.2" = "one unit per apartment"
 
 [names.controls]
-"C1" = "constant flow"
-"C2" = "central control"
-"C3" = "two-zone control"
-"C4" = "room control"
-"C5" = "wet-room control"
+"C1" = "Continuous"
+"C2" = "Max RH / CO₂"
+"C3" = "2-zone control"
+"C4" = "Local control"
+"C5" = "Wet-room demand"
+
+# Variant number of a concept without a suffix (V1.2 is variant 2 by itself): marker shape in the Compare charts,
+# circle 1, square 2, triangle 3, diamond 4, as in the D3.5 figures. Not listed = 1.
+[variant_of]
+"V7" = 2
+"V9" = 2
+"V14" = 2
 
 [names.windows]
 "T" = "windows closed"
 "F" = "windows open in winter"
 
 # ---------------------------------------------------------------- airtightness
-# Bands of n50 after renovation, shown on each envelope box and used by the Airtightness filter.
-# min is inclusive, max exclusive. The simulated cases have n50 = 1.41, 2.01 and 4.16 h⁻¹, so the limit
-# between the bands is judgement, not a simulation result.
+# q50: average leakage airflow at 50 Pa per m² of outer walls, roofs, doors and windows [m³/(h·m²)]; party walls and
+# surfaces in contact with the ground are not counted. The bands are shown on the envelope boxes and used by the
+# Airtightness filter; min is inclusive, max exclusive. The simulated cases have 5.2, 6.2 and 12.8, so the limit of 9
+# is judgement, not a simulation result.
 [[airtightness]]
-max = 3.0
+max = 9.0
 name = "airtight"
-label = "airtight (n50 < 3 h⁻¹)"
+label = "airtight (q50 < 9 m³/(h·m²))"
 text = "Airtight envelope: the fresh-air supply must be organised, by mechanical supply or trickle vents."
 [[airtightness]]
-min = 3.0
+min = 9.0
 name = "leaky"
-label = "leaky (n50 ≥ 3 h⁻¹)"
-text = "Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical extract with supply by infiltration possible."
+label = "leaky (q50 ≥ 9 m³/(h·m²))"
+text = "Leaky envelope: infiltration supplies part of the fresh air. In the middle-class townhouse this makes mechanical exhaust with supply by infiltration possible."
 
-# Archetypes whose airtightness column holds another measure than n50. Their envelope shows that measure and is
-# not placed in an airtightness band.
-[airtightness_measure."EE-A1"]
-name = "qE50"
-unit = "m³/(h·m²)"
-note = "Airtightness is given as qE50, the air leakage rate at 50 Pa per square metre of envelope area, not as n50. It cannot be converted without the envelope area and volume of the building, so it is not placed in an airtightness band."
+# Extra information per case: the same airtightness as n50 (air changes per hour at 50 Pa). When one envelope was
+# simulated with several values of q50, add the q50 to the key: "<archetype> <envelope> <q50>".
+[n50]
+"BE-A1 RB3" = 2.01
+"BE-A1 RB1" = 4.16
+"BE-A4 RB2" = 1.41
+"IT-A1 RB1" = 3.0
+
+# Archetypes whose q50 is still to be confirmed: shown, but not placed in a band. Remove the entry once confirmed.
+[q50_unconfirmed]
+"EE-A1" = "The partners still have to confirm that this value uses the same area as the Belgian cases (outer walls, roofs, doors and windows), so it is not placed in an airtightness band yet."
 
 # Footnote marks in the critical f column: how the value was derived for that case. label: a few words shown next to
 # the mould status; warning: shown in the system boxes of the case; text: shown in the explanation of the case.
@@ -206,83 +324,374 @@ text = "The critical f excludes the bathroom: it is that of the kitchen, on the 
 
 # ---------------------------------------------------------------- principles
 # Hand-written knowledge, shown at the most specific node it matches.
-# Match keys (all optional, combined with AND): archetype, hv, envelope, family, concept, control.
+# Match keys (at least one, combined with AND): archetype, hv, envelope, family, concept, control.
 # 'concept' matches the base code (V1) or the full code (V1.3). Keep 'source' so every statement
 # stays traceable.
 
 [[principle]]
-text = "Indoor air quality comes first: a combination is only acceptable with at least 95 % of the occupied hours in CO₂ Category II. Energy use is compared only among acceptable combinations."
-source = "D3.5 Sec. 2.2.5"
-
-[[principle]]
-text = "Comfort failures (*) come from the capacity of the existing radiators, not from the ventilation concept itself. Their primary energy use is a lower bound. They become options again with extra heat emission (D3.8)."
-source = "D3.5 Sec. 2.2.3"
-
-[[principle]]
-text = "Room-level demand control (C4) gives the lowest energy use, followed by two-zone control (C3), central demand control (C2) and continuous flow (C1). Continuous flow is a fallback when a demand-controlled variant fails."
-source = "D3.5 MFT key findings; Sec. 2.6"
-
-[[principle]]
 family = "Central ventilation with heat recovery"
-text = "Central ventilation with heat recovery meets all criteria in all archetypes studied so far. Heat recovery with windows closed in winter keeps the heating demand low; the drier indoor air (low 10th-percentile humidity) is not expected to cause complaints."
-source = "D3.5 Sec. 2.6, 3.1"
+text = "In every archetype studied, central ventilation with heat recovery has combinations that meet all requirements; in the multi-family townhouse only systems with heat recovery do. Not every airflow principle works everywhere: there, the central hall, active overflow and cascade reversed (bedrooms extracted) miss the CO₂ target, so they are not listed."
+source = "D3.5 Sec. 7.5.1, 8.1.3, 8.1.4"
 
 [[principle]]
-family = "Mechanical extract with trickle vents"
-text = "Natural supply through trickle vents raises the ventilation heat loss. With the existing radiators, comfort often drops below the baseline: in all mechanical-extract concepts of the multi-family townhouse and with hall supply in the middle-class townhouse. Check the emitter capacity before choosing mechanical extract."
-source = "D3.5 Sec. 2.2.3; MFT key findings"
+family = "Mechanical exhaust with trickle vents"
+text = "Natural supply through trickle vents raises the ventilation heat loss. In the Belgian cases, comfort with the existing radiators then often stays below 97 %: in all these concepts in the multi-family townhouse, and with the central hall in the middle-class townhouse unless it has Local control. Check the emitter capacity before choosing mechanical exhaust."
+source = "D3.5 Sec. 7.4.3, 7.5.1, 8.1.4"
 
 [[principle]]
-family = "Mechanical extract, supply by infiltration"
-text = "Uses the leaky front façade as the fresh-air supply, so no supply openings are needed in the façade of high heritage value. It works only with a leaky front façade (light renovation, RB1), and only in its first variant, with exhaust along the entire back façade."
-source = "D3.5 MCT RB1 key findings"
-
-[[principle]]
-family = "Mechanical extract, supply by infiltration"
-control = "C4"
-text = "With local control the CO₂ criterion is missed (69–73 %), but IAQ is 17–21 percentage points better than the baseline at a similar or lower energy use: an option when energy is the priority."
-source = "D3.5 MCT RB1 results"
+family = "Mechanical exhaust, supply by infiltration"
+text = "Uses the leaky front façade as the fresh-air supply, so no supply openings are needed in a façade of high heritage value. It works only with a leaky front façade (light renovation, RB1) and with exhaust along the whole rear, with Continuous or Max RH / CO₂ control. With Local control it misses the CO₂ target (69–73 %), so it is not listed, although it still improves on the baseline by 17–21 percentage points at a similar or lower energy use."
+source = "D3.5 Sec. 8.2.3, 8.2.4"
 
 [[principle]]
 archetype = "BE-A4"
-text = "Dry rooms, bedrooms in particular, need supply air; extraction belongs in the wet rooms. Cascade with exhaust in the bedrooms fails on CO₂ in the multi-family townhouse."
-source = "D3.5 MFT key findings"
+text = "Dry rooms, bedrooms in particular, need supply air; exhaust belongs in the wet rooms. Cascade reversed, which extracts from the bedrooms, misses the CO₂ target in the multi-family townhouse."
+source = "D3.5 Sec. 8.1.4"
 
 [[principle]]
 archetype = "BE-A1"
 envelope = "RB3"
 text = "Mould: the bathroom junction (heritage detail of the front façade, f = 0.557) becomes mould-safe with f ≥ 0.61 or with post-ventilation in the bathroom."
-source = "D3.5 Table 4.5 note †"
+source = "D3.5 Table B.5 note †"
 
 [[principle]]
 archetype = "BE-A1"
 hv = "HV3.3"
 text = "A façade of high value with an interior of low value allows the renovation with new windows (RB3: front façade insulated on the inside, new windows matching the original) and ducts through the interior."
-source = "D3.5 Table 4.2; to be refined"
+source = "D3.5 Table B.2; to be refined"
 
 [[principle]]
 archetype = "BE-A1"
 envelope = "RB1"
-text = "When the windows or the interior must be kept, the front façade stays leaky and uninsulated (light renovation, RB1). Its junctions keep their existing f-values (0.24–0.40) and are not mould-safe in any combination studied."
-source = "D3.5 Table 4.5 notes †, RB1"
+text = "When the original windows must be kept, the front façade stays leaky and uninsulated (light renovation, RB1). Its front rooms keep their existing junctions (f = 0.24–0.40), which are not mould-safe in any combination listed."
+source = "D3.5 Table B.5 note †"
 
 [[principle]]
 archetype = "EE-A1"
-text = "In the cold climate, heat recovery decides the energy cost of adequate ventilation: the heat need rises by 33 % with mechanical extract, but by only 5.4 % with a flat unit with heat recovery. Room-based units lose most of their advantage when the WC and bathroom exhaust draws in unheated outdoor air; that exhaust should be demand controlled or pass a heat exchanger."
-source = "D3.5 Estonia key findings"
+text = "Compared with the original state, the heat need of the building rises by 33 % with mechanical exhaust, 27 % with room units and Continuous control, 14 % with room units and wet-room demand control, and 5.4 % with a flat unit with heat recovery (internal doors open). Room units lose most of their advantage because the WC and bathroom exhaust draws in unheated outdoor air; demand control of that exhaust halves the increase."
+source = "D3.5 Sec. 8.4.4"
 
 [[principle]]
 archetype = "EE-A1"
-text = "Room-level demand control is not automatically the best option: with closed doors it fails the CO₂ target with a control range of 800 → 1 000 ppm, so its set points must suit the bedroom limit of 950 ppm. It is not listed for that reason."
-source = "D3.5 Estonia key findings"
+text = "Local control of the flat unit gives the lowest ventilation energy, but with closed internal doors it misses the CO₂ target at a control range of 800 → 1 000 ppm, so it is not listed. Its set points must suit the bedroom limit of 950 ppm."
+source = "D3.5 Sec. 8.4.4, Chapter 11"
 
 [[principle]]
 archetype = "EE-A1"
-text = "Energy here (‡) is the primary energy of the ventilation energy relative to the original state: the heat need of the concept minus that of the original ventilation, plus fan electricity, per heated floor area, with the building gas boiler (efficiency about 0.97) and the Estonian weighting factors (natural gas 1.0, electricity 2.0). It is not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage value is given per concept, because the concepts need different façade interventions."
-source = "D3.5 Table 4.5 note ‡"
+text = "Energy here (‡) is the primary energy of the ventilation energy relative to the original state: the heat need of the concept minus that of the original ventilation, plus fan electricity, per heated floor area, with closed internal doors, the building gas boiler (about 1.03 kWh of primary energy per kWh of heat) and the Estonian weighting factors (natural gas 1.0, electricity 2.0). It is not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage values are given per concept."
+source = "D3.5 Annex B.2, notes on Estonia"
 
 [[principle]]
 archetype = "EE-A1"
 envelope = "as built"
-text = "Mould: the critical f of this case excludes the bathroom. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall (f = 0.8 in this wooden archetype): 0.60 / 0.85 / > 1.00 / 0.61 for mechanical extract / room units at constant flow / room units with wet-room control / flat unit. At f = 0.8 the kitchen passes with mechanical extract and with the flat unit, and fails with the room units (†). Class 3 (mineral finishes) is ≤ 0.20 in all rooms."
-source = "D3.5 Table 4.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed"
+text = "Mould: the critical f of this case excludes the bathroom. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, so improving the junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall (f = 0.8 in this wooden archetype): 0.60 / 0.85 / > 1.00 / 0.61 for mechanical exhaust / room units, Continuous / room units, wet-room demand / flat unit. At f = 0.8 the kitchen passes with mechanical exhaust and with the flat unit, and fails with the room units (†). Class 3 (mineral finishes) is ≤ 0.20 in all rooms."
+source = "D3.5 Table B.5 note ᵃ: UGent, MGIpy (discrete method, Cmat 0.25, 5 years) from the hourly IDA ICE results of TalTech, doors inside the flat closed"
+
+# ---------------------------------------------------------------- descriptions (the information window of a box)
+# What a box represents. text: a short description; facts: [label, value] lines; more: [source, where] lines, with the
+# source from [sources]. Where deliverables differ, D3.5 is followed. Keys can be "<archetype> <code>",
+# "<country> <code>" or "<code>", the most specific one is used. The build warns when a box has no description.
+[sources]
+"D3.5" = { title = "Performance-based ventilation for heritage buildings" }   # add url once published
+"D2.1" = { title = "Building envelope characteristics", url = "https://doi.org/10.5281/zenodo.15656117" }
+"D3.1" = { title = "HVAC concepts for heritage buildings", url = "https://doi.org/10.5281/zenodo.15365094" }
+"D3.2" = { title = "Comfort and IAQ in heritage townhouses", url = "https://doi.org/10.5281/zenodo.16320305" }
+"D3.3" = { title = "Baseline BES models", url = "https://doi.org/10.5281/zenodo.17865616" }
+"D5.1" = { title = "Case-study selection at building and neighbourhood levels", url = "https://doi.org/10.5281/zenodo.15365503" }
+"D5.2" = { title = "Cultural heritage analysis and value assessment", url = "https://doi.org/10.5281/zenodo.15656262" }
+"D5.4" = { title = "Baseline scenarios", url = "https://doi.org/10.5281/zenodo.15656309" }
+
+[about.archetypes."BE-A1"]
+text = "The single-family house of the 19th-century middle class, and the most common historic townhouse in Ghent and the rest of Belgium. It stands on a narrow, deep plot between its neighbours, with load-bearing masonry walls and timber floors. The main rooms lie one behind the other in the wide bay, from street to garden; the hall and stairs take the narrow bay. The decorated street façade showed the status of the family, the rear façade is plain."
+facts = [
+  ["Typical size", "about 6 m wide, three (sometimes two) storeys above a partly sunken basement; the ground floor (bel étage) lies up to 1.8 m above the street"],
+  ["Simulated building", "three heated floors between an unheated basement and attic, with a rear extension (veranda, kitchen, office); 160 m²"],
+  ["Occupants", "a family of five"],
+  ["Heating", "gas boiler with the existing radiators, supply at most 75 °C"],
+  ["For ventilation", "unused chimneys can hide ducts in the main house; the rear extension is hard to reach from a unit in the attic"],
+  ["Model", "checked against on-site measurements; weather of Uccle, Belgium"],
+]
+more = [
+  ["D3.5", "Sec. 7.1 with the floor plan (Fig. 7-2), Annex D for all model assumptions"],
+  ["D5.1", "Sec. 2.3.1: history, façade, floor plans, later changes and variants"],
+  ["D5.4", "Sec. 3.2 and 3.4: the Belgian archetypes and their state before renovation"],
+  ["D3.3", "the model and its comparison with measurements"],
+]
+
+[about.archetypes."BE-A4"]
+text = "A townhouse built for several families, with one apartment per floor. From the street it resembles a middle-class townhouse, on the same narrow, deep plot and with a similar façade, but every floor repeats the living rooms, kitchen and sanitary rooms. It was built for the lower middle class, mostly in large cities such as Brussels and Antwerp; it is rare in Ghent."
+facts = [
+  ["Typical size", "about 6 m wide, four or five storeys of 3 to 4 m high"],
+  ["Simulated building", "four apartments: the first on the ground floor and basement (bedrooms and bathroom in the basement), the others on the first, second and third floor; one common hallway, unheated attic; 350 m²"],
+  ["Occupants", "eight: three, two, one and two per apartment"],
+  ["Heating", "a gas boiler per apartment with the existing radiators, supply at most 75 °C"],
+  ["For ventilation", "the doors between living room, dining room and kitchen stand open, so they share their air; the bedrooms in the basement have the highest humidity"],
+]
+more = [
+  ["D3.5", "Sec. 8.1 with the floor plan (Fig. 8-1), Annex D for all model assumptions"],
+  ["D5.1", "Sec. 2.3.3: history, façade, floor plans and variants"],
+  ["D5.4", "Sec. 3.2 and 3.4: the Belgian archetypes and their state before renovation"],
+]
+
+[about.archetypes."EE-A1"]
+text = "A timber apartment building from the historic districts of Estonian towns, built as rental housing. Two types are typical for Tallinn: the ‘Lender’ type (late 19th and early 20th century, log walls, for workers) and the ‘Tallinn’ type (1920s and 1930s, with a central brick stairwell, for the upper working and middle class). Both stand on a limestone plinth and have timber boarding; the ‘Tallinn’ type can also be plastered."
+facts = [
+  ["Simulated building", "unrenovated, three storeys and six flats, unheated basement and staircase; 401.7 m² heated"],
+  ["Flat assessed", "south-facing, on the ground floor, 76.8 m²; the hall with WC and the bathroom have no windows"],
+  ["Occupants", "four in the flat"],
+  ["Heating", "ideal heaters at 21 °C, so the capacity of the radiators is not assessed"],
+  ["For ventilation", "a cold climate, so the question is how much heat good air quality costs; every flat is a separate dwelling, so each has its own system"],
+]
+more = [
+  ["D3.5", "Sec. 8.4, with the flat and its systems in Fig. 8-6"],
+  ["D5.1", "Sec. 4.3.1 (‘Lender’ type) and 4.3.2 (‘Tallinn’ type): history, façades and floor plans"],
+  ["D5.4", "Sec. 5.2 and 5.4: the Estonian archetypes and their state before renovation"],
+]
+
+[about.archetypes."IT-A1"]
+text = "A 17th- to 19th-century townhouse in the historic centre of Mantova. It resembles the medieval Gothic lot, long and narrow with a courtyard at the back, but it is wider and has a more regular façade. The first floor was the noble floor, with higher ceilings, where guests were received; service rooms were on the ground floor."
+facts = [
+  ["Typical size", "three or four storeys, including a mezzanine and the basement"],
+  ["Simulated building", "a ground floor and two upper floors with one apartment each, a common staircase, and an unheated basement and attic"],
+  ["Occupants", "three on the ground floor, four on each upper floor"],
+  ["For ventilation", "the common staircase links the floors; the results are also considered representative for the Gothic lot"],
+]
+more = [
+  ["D3.5", "Sec. 8.3, with the model, floor plans and systems"],
+  ["D5.1", "Sec. 5.3.3: history, façade and floor plans"],
+  ["D5.4", "Sec. 6.2 and 6.4: the Italian archetypes and their state before renovation"],
+]
+
+# Heritage value scenarios, per country; the sources are the same for all scenarios of a country.
+[about.heritage_more]
+"BE" = [["D5.4", "Sec. 3.3 and Fig. 10: the Belgian scenarios, with what is allowed per building part"], ["D5.2", "how the heritage value of a building is assessed, with examples"], ["D3.5", "Table B.2: the scenarios per country"]]
+"EE" = [["D5.4", "Sec. 5.3 and Fig. 34: the Estonian scenarios, with what is allowed per building part"], ["D5.2", "how the heritage value of a building is assessed, with examples"], ["D3.5", "Table B.2: the scenarios per country"]]
+"IT" = [["D5.4", "Sec. 6.3 and Fig. 44: the Italian scenarios, with what is allowed per building part"], ["D5.2", "how the heritage value of a building is assessed, with examples"], ["D3.5", "Table B.2: the scenarios per country"]]
+
+[about.heritage."BE HV1"]
+text = "A townhouse that kept most of its original character, on the outside and inside. The front façade, its windows and the richly decorated rooms must all be preserved, so only small interventions fit."
+facts = [
+  ["Front façade", "highly valuable, to be preserved"],
+  ["Front windows", "highly valuable, cannot be replaced"],
+  ["Rear façade", "low value, but some windows matter for the rooms behind them"],
+  ["Interior", "valuable on the ground and first floor (walls, ceilings, fireplaces, panelling): only small interventions; less valuable above"],
+  ["Typical for", "private mansions and middle-class townhouses, often in a protected cityscape"],
+]
+
+[about.heritage."BE HV2"]
+text = "The most common situation for Belgian townhouses: a highly valuable street façade and typical valuable elements in the main rooms. The façade must be preserved; its windows can be improved or adapted as long as their appearance stays."
+facts = [
+  ["Front façade", "highly valuable, to be preserved"],
+  ["Front windows", "interventions with a medium impact are possible"],
+  ["Rear façade", "low value, including its windows"],
+  ["Interior", "valuable elements on the ground and first floor (fireplaces, mantelpieces, moulded ceilings): only small interventions; less valuable above"],
+  ["Typical for", "all four Belgian archetypes; most buildings in the Flemish built heritage inventory"],
+]
+
+[about.heritage."BE HV3.1"]
+text = "A simple street façade, for example plain plaster without ornaments, but with valuable original windows and interior elements. The façade itself can be changed; the windows and the main rooms need care."
+facts = [
+  ["Front façade", "less valuable, interventions are possible"],
+  ["Front windows", "valuable: only small interventions"],
+  ["Rear façade", "low value, including its windows"],
+  ["Interior", "valuable elements in the main rooms: only small interventions; less valuable from the second floor up"],
+  ["Typical for", "modest houses, and middle-class townhouses with a simple or thoroughly renovated façade"],
+]
+
+[about.heritage."BE HV3.2"]
+text = "A highly valuable street façade whose windows have lost their value: they are too damaged to keep, or were already replaced by windows with another material, layout or detailing. A common situation."
+facts = [
+  ["Front façade", "highly valuable, cannot be changed"],
+  ["Front windows", "low value: they can be replaced by new ones that match the original design"],
+  ["Rear façade", "low value, including its windows"],
+  ["Interior", "some elements are still valuable and must be kept, as in HV2"],
+  ["Typical for", "middle-class townhouses and modest houses"],
+]
+
+[about.heritage."BE HV3.3"]
+text = "A highly valuable street façade in front of an interior that lost its original elements over time. Inside, larger interventions are possible, such as insulating the front façade on the inside or running ducts through the rooms."
+facts = [
+  ["Front façade", "highly valuable on the outside"],
+  ["Front windows", "valuable: new ones must match the original design"],
+  ["Rear façade", "low value, including its windows"],
+  ["Interior", "low value: larger interventions are possible"],
+  ["Typical for", "middle-class townhouses and modest houses, which often changed most on the inside"],
+]
+
+[about.heritage."EE HV1"]
+text = "A building with a highly valuable façade that still has many of its original windows. Both must be preserved, and the interior is valuable too. The least common situation today: few buildings kept their original façade decoration."
+facts = [
+  ["Façade", "highly valuable, to be preserved, including the visible roofing"],
+  ["Windows", "original outer frames are restored; the inner glazing can become double or triple; windows replaced earlier become copies of the original"],
+  ["Interior", "highly valuable"],
+  ["Typical for", "well-preserved buildings in the protected historic districts"],
+]
+
+[about.heritage."EE HV2"]
+text = "A building with a highly valuable façade, but with windows that are too damaged to keep or were already replaced by others. Replacing windows is often the first thing owners do, without consulting a specialist."
+facts = [
+  ["Façade", "highly valuable, cannot be changed, including the visible roofing"],
+  ["Windows", "low value: they can be replaced by new ones that match the original design"],
+  ["Interior", "may hold valuable elements; the owner decides whether they are kept"],
+  ["Typical for", "all Estonian archetypes"],
+]
+
+[about.heritage."EE HV3"]
+text = "A building with a simple or worn façade, with parts that were repaired or replaced in different ways, and windows that are mostly no longer original. Larger changes are possible, for example to the energy efficiency of the walls."
+facts = [
+  ["Façade", "less valuable: interventions are possible, but the volume, structure and characteristic appearance must stay"],
+  ["Windows", "low value, often already replaced"],
+  ["Interior", "may hold valuable elements; the owner decides whether they are kept"],
+  ["Typical for", "about half of the buildings, with façades and windows in a poor condition"],
+]
+
+[about.heritage."IT HV1"]
+text = "A building with valuable façades and original windows and shutters, and with typical interior elements that saw only small changes. Both the outside and the inside should be preserved."
+facts = [
+  ["Front façade", "valuable, to be preserved, including the visible roofing"],
+  ["Front windows", "cannot be replaced; windows that were replaced earlier can become better copies of the original"],
+  ["Rear façade", "low value; better glazing in the original frames is possible"],
+  ["Interior", "to be preserved, only small changes; more is possible in the staircase, basement and attic when they have no decoration"],
+  ["Typical for", "buildings under strict protection rules, also listed ones"],
+]
+
+[about.heritage."IT HV2"]
+text = "A building whose street façade is still valuable, while other parts were changed or repaired in different ways. Common in areas that protect the outside of buildings but are less strict on courtyards and rear façades."
+facts = [
+  ["Front façade", "the original decoration is usually kept; damaged plaster can be replaced by a similar one"],
+  ["Rear façade", "low value: interventions with a medium impact are possible"],
+  ["Roof", "visible roofing is valuable; interventions from the inside can be accepted"],
+  ["Interior", "partly changed; the owner decides what is kept"],
+  ["Typical for", "areas with a valuable townscape"],
+]
+
+[about.heritage."IT HV3"]
+text = "A building that is not listed and was already renovated, for example with a newer plaster façade without ornaments. Interventions with a high impact are possible."
+facts = [
+  ["Front façade", "already changed: high-impact interventions are possible"],
+  ["Windows", "can be replaced by better ones that suit the building"],
+  ["Interior", "often changed strongly in the past; the owner decides what is kept"],
+]
+
+# Envelopes. The airtightness line is added by the script, from the matrix, [n50] and [[airtightness]].
+[about.envelopes."BE-A1 RB3"]
+text = "The most thorough of the three Belgian renovation baselines: the whole house is insulated, with new windows everywhere. The street side keeps its appearance, because the front façade is insulated on the inside and its new wooden windows match the original design."
+facts = [
+  ["Front façade", "masonry insulated on the inside, U = 0.34–0.37 W/(m²·K)"],
+  ["Front windows", "new wooden windows with high-performance double glazing, U = 1.2 W/(m²·K)"],
+  ["Rear façade, roofs", "insulated, U = 0.19–0.24 W/(m²·K); new windows at the rear"],
+  ["Leakage per façade", "the front stays leakier than the rear: v50 = 9.6 against 2.7 m³/(h·m²)"],
+]
+more = [["D3.5", "Sec. 7.4 and Annex D.1 (Table D.1)"], ["D2.1", "Chapter 4, renovation baseline BS3_RB: build-ups and U-values"], ["D5.4", "Sec. 3.5.2 and Fig. 16: the Belgian renovation baselines side by side"]]
+
+[about.envelopes."BE-A1 RB1"]
+text = "The lightest of the three Belgian renovation baselines: the street side stays as it is. The original window frames are restored and get thin double glazing, and the front façade is not insulated. The rear, the roofs and the floor above the basement are insulated as in the other baselines."
+facts = [
+  ["Front façade", "original masonry, not insulated, U = 1.2–1.5 W/(m²·K)"],
+  ["Front windows", "original frames with thin double glazing, U = 1.9 W/(m²·K)"],
+  ["Rear façade, roofs", "insulated, U = 0.19–0.24 W/(m²·K); new windows at the rear"],
+  ["Leakage per façade", "most air leaks through the front: v50 = 28.5 against 2.7 m³/(h·m²) at the rear"],
+]
+more = [["D3.5", "Sec. 8.2 and Annex D.1 (Table D.1)"], ["D2.1", "Chapter 4, renovation baseline BS1_RB: build-ups and U-values"], ["D5.4", "Sec. 3.5.2 and Fig. 16: the Belgian renovation baselines side by side"]]
+
+[about.envelopes."BE-A1 RB2"]
+text = "The middle one of the three Belgian renovation baselines: the front windows are replaced by new ones that match the original design, but the front façade wall is not insulated, so its outside and the valuable interior stay as they are. The rear and the roofs are insulated. It suits a valuable façade whose windows have lost their value."
+facts = [
+  ["Front façade", "original masonry, not insulated"],
+  ["Front windows", "new wooden windows with high-performance double glazing"],
+  ["Rear façade, roofs", "insulated, with new windows at the rear"],
+  ["For ventilation", "trickle vents can be built into the new windows; parts of the interior are protected, so duct routes need care"],
+]
+more = [["D5.4", "Sec. 3.5.2 and Fig. 16: the Belgian renovation baselines side by side, and the heritage values they suit"], ["D2.1", "Chapter 4, renovation baseline BS2_RB: build-ups, U-values and airtightness"], ["D3.5", "Sec. 7.4 and 7.5: the results with RB3, used here as an indication"]]
+
+[about.envelopes."BE-A4 RB2"]
+text = "The middle one of the three Belgian renovation baselines: all windows are new, the front ones made to match the original design, but the front façade wall is not insulated, so the wall keeps its value on both sides. The rear and the roofs are insulated."
+facts = [
+  ["Front façade", "original masonry, not insulated, U = 1.2–1.5 W/(m²·K)"],
+  ["Front windows", "new wooden frames with double glazing, U = 1.2 W/(m²·K)"],
+  ["Rear façade, roofs", "insulated, U = 0.19–0.24 W/(m²·K); new windows at the rear"],
+  ["Floor above the basement", "not insulated, because the bedrooms of the first apartment are in the basement"],
+  ["Leakage per façade", "the front stays leakier than the rear: v50 = 9.3 against 2.2 m³/(h·m²)"],
+]
+more = [["D3.5", "Sec. 8.1 and Annex D.1 (Table D.1)"], ["D2.1", "Chapter 4, renovation baseline BS2_RB: build-ups and U-values"], ["D5.4", "Sec. 3.5.2 and Fig. 16: the Belgian renovation baselines side by side"]]
+
+[about.envelopes."EE-A1 as built"]
+text = "The original envelope, without renovation: timber walls, the original type of double-frame windows with single panes, and no added insulation. The ventilation systems were simulated in the building as it is."
+facts = [
+  ["Walls, roof", "U = 0.75 W/(m²·K)"],
+  ["Windows", "U = 2.90 W/(m²·K)"],
+  ["Floor above the basement", "U = 0.99 W/(m²·K)"],
+  ["Original ventilation", "no fans: air enters through leaks and opened windows"],
+]
+more = [["D3.5", "Sec. 8.4"], ["D2.1", "Chapter 6: measured U-values and airtightness of Estonian wooden apartment buildings"], ["D5.4", "Sec. 5.4.2 (before renovation, BS1_PB) and 5.5.2 (renovation baselines)"]]
+
+[about.envelopes."IT-A1 RB1"]
+text = "A light renovation: the windows are replaced by wooden double-glazed ones, and the ceiling of the basement and the floor of the attic are insulated. The walls, front and rear, are not insulated."
+facts = [
+  ["Walls", "original masonry, not insulated, front and rear"],
+  ["Windows", "new wooden windows with double glazing"],
+  ["Basement ceiling, attic floor", "insulated"],
+]
+more = [["D3.5", "Sec. 8.3"], ["D2.1", "Chapter 7, renovation baseline BS1_RB: build-ups and U-values"], ["D5.4", "Sec. 6.5.2 and Fig. 50: the Italian renovation baselines side by side"]]
+
+# System families; "Needs" and "Effect on the façade" are added by the script from [[families]].
+[about.families."Central ventilation with heat recovery"]
+text = "One fan supplies fresh air and another extracts stale air. Both airstreams pass through a heat recovery unit, where the outgoing air warms the incoming air. The unit distributes the air through ducts."
+facts = [
+  ["Strong points", "saves heating energy, and the incoming air is not cold, so comfort is easier to keep with the existing radiators"],
+  ["Points of attention", "ducts for supply and exhaust need a route through the interior, for example unused chimneys; a rear extension is hard to reach from the attic"],
+]
+more = [["D3.5", "Sec. 7.2.1 and 7.2.3 to 7.2.5, drawings of all variants in Annex A"], ["D3.1", "how the HVAC concepts work in heritage buildings"]]
+
+[about.families."Decentralised ventilation units"]
+text = "Small units in the rooms bring in fresh air and extract stale air through the façade, each with its own heat recovery. The wet rooms have a separate exhaust. There is no central unit and there are no supply ducts."
+facts = [
+  ["Strong points", "no ducts through the interior; can be installed room by room"],
+  ["Points of attention", "noise in the room, especially a bedroom; the wet-room exhaust draws in unheated outdoor air through leaks, which takes away part of the heat recovery"],
+]
+more = [["D3.5", "Sec. 7.2.6; Sec. 8.4 for the Estonian room units"], ["D3.1", "how the HVAC concepts work in heritage buildings"]]
+
+[about.families."Mechanical exhaust with trickle vents"]
+text = "Fans extract stale air and create a slight underpressure in the building. Fresh outdoor air then enters through small adjustable openings, the trickle vents. There is no heat recovery."
+facts = [
+  ["Strong points", "simpler than heat recovery: one set of fans and only exhaust ducts"],
+  ["Points of attention", "the air enters cold: more heat loss, a risk of draught, and often more than the existing radiators can heat; less suitable in colder climates"],
+]
+more = [["D3.5", "Sec. 7.2.2 and the exhaust variants of 7.2.3 to 7.2.5, drawings in Annex A"], ["D3.1", "how the HVAC concepts work in heritage buildings"]]
+
+[about.families."Mechanical exhaust, supply by infiltration"]
+text = "Fans extract air at the rear of the building and in the wet rooms. The underpressure draws fresh air in through the leaks of the old front façade, mainly around the original windows. The leaks that are normally a drawback become the fresh-air supply."
+facts = [
+  ["Strong points", "no openings in the front façade and no supply ducts, so a low impact on the heritage value"],
+  ["Points of attention", "the supply depends on the leaks, the wind and the temperature; no heat recovery, so the energy use is high; with a more airtight front façade it misses the CO₂ requirement"],
+]
+more = [["D3.5", "Sec. 7.2.7 and 8.2, drawings in Annex A"]]
+
+# Airflow principles, shown in the information window of a system.
+[[about.principles]]
+codes = ["V1", "V2"]
+text = "Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors."
+[[about.principles]]
+codes = ["V4", "V5"]
+text = "Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. The design flow rate is high, so demand control matters."
+[[about.principles]]
+codes = ["V6", "V8"]
+text = "Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. This uses the fact that people are either in the bedrooms or in the living rooms."
+[[about.principles]]
+codes = ["V7", "V9"]
+text = "The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms."
+[[about.principles]]
+codes = ["V10", "V11"]
+text = "Small fans in interior walls or doors exchange air between the rooms and the hallway or staircase, where fresh air is supplied. The rooms need few or no supply ducts, but the fans can be heard, especially in bedrooms."
+[[about.principles]]
+codes = ["V12"]
+text = "Exhaust in all rooms at the rear and in the wet rooms; fresh air leaks in through the front façade and crosses the house."
+[[about.principles]]
+codes = ["V13"]
+text = "One fan per unit, which switches direction every 70 seconds: the outgoing air warms a storage element, which then warms the incoming air."
+[[about.principles]]
+codes = ["V14"]
+text = "Each unit supplies and extracts at the same time through a heat exchanger, so it recovers more heat than an alternating unit."
+[[about.principles]]
+codes = ["V15"]
+text = "Units with a heat exchanger supply and extract air in the main rooms; separate fans extract air from the wet rooms."

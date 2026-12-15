@@ -1,3 +1,5 @@
+<img src="assets/heritace-logo.png" alt="HeriTACE" height="60">&emsp;<img src="assets/eu-funded.png" alt="Funded by the European Union" height="52">
+
 # Performance-based ventilation for heritage buildings: selection and comparison tool
 
 **Open the tool: https://heritace.github.io/performance-based-ventilation/**
@@ -15,26 +17,34 @@ The page reads from left to right, in four columns:
 2. **Heritage value**: what has to be preserved (façade, windows, interior). It decides how far the envelope
    can be renovated, so it leads to an envelope.
 3. **Envelope and airtightness**: the renovated (or original) envelope that was simulated, with its airtightness
-   (n50, and whether that counts as airtight or leaky; the Estonian results give qE50 instead). When several heritage values lead to the same envelope, their
-   lines cross into one box. Reading this column top to bottom shows what more effort in airtightness means for
+   q50: the average leakage airflow at 50 Pa per m² of outer walls, roofs, doors and windows [m³/(h·m²)], and
+   whether that counts as airtight or leaky. When several heritage values lead to the same envelope, their lines
+   cross into one box. Reading this column top to bottom shows what more effort in airtightness means for
    the ventilation.
 4. **System and options**: per ventilation system (central with heat recovery, decentralised units, mechanical
-   extract ...), its options grouped by airflow principle (conventional, hall supply, cascade ...). Each option
+   exhaust ...), its options grouped by airflow principle (conventional, central hall, cascade ...). Each option
    is a combination of concept and control strategy, with the junction temperature factor it needs to be
-   mould-safe and its energy use. The best principle and the best option come first.
+   mould-safe and its energy use. The best principle and the best option come first. Each system also says what it
+   does to the façade. A **dashed box** is a system that is possible there but was not simulated with that envelope: it
+   has no results of its own, only those of the same building with another envelope as an indication. It can be
+   compared too: its markers then have a dashed edge, with a note that the actual values will deviate.
 
-Each box leads with a readable name; the D3.5 code (BE-A1, HV3.3, RB3, V1.1 + C4) follows in grey. The colour of
-a box or dot gives its status:
+Each box leads with a readable name; the D3.5 code (BE-A1, HV3.3, RB3, V1.1 + C4) follows in grey. The symbol in
+front of an option, and the edge of a box, give its status:
 
-| Colour | Meaning |
+| Symbol | Meaning |
 |---|---|
-| green | meets all criteria |
-| amber | fails thermal comfort with the existing radiators, so it needs extra emitter capacity |
-| red | no acceptable option (or the option is rejected) |
+| filled, blue | meets all criteria |
+| open, apricot, "fails comfort" | fails thermal comfort with the existing radiators, so it needs extra emitter capacity |
+| grey | rejected, or no option left |
 
-**Click a box** to open its explanation: the limits that apply, the lowest-energy and most mould-robust options,
-how the control strategy affects energy, the design principles that apply, and the full table of options with
-all values and the reason why an option fails.
+An option with a mark (†, ᵃ, >, ‡) explains it in its tooltip, and its system under the table in its window.
+
+**Click a box** to open its information window. It first explains what the box represents: the history and layout of
+the archetype and what was simulated, what a heritage value protects, how an envelope is built up, or how a system works
+with its strong points and points of attention. Then follow the results (limits, lowest-energy and most mould-robust
+options), the airflow principles and control strategies, the design principles that apply, where to find more (D3.5 and
+the other HeriTACE deliverables, with links) and the full table of options with the reason why an option fails.
 
 ## Using it for your building
 
@@ -49,20 +59,24 @@ At the top of the page:
 
 **Compare tab.** "+ compare" on a system, or on one airflow principle inside it, adds it to the Compare tab (up to
 five). There, one chart per measure (energy, time in CO₂ Category II, thermal comfort, humidity, junction f needed)
-shows a row per selection and a dot per option. On every axis, worse is to the left and better to the right. A
-dashed line marks the limit of each case; filled dots fit your constraints, open dots do not. A summary table and
-a table of all values follow the charts. Useful comparisons: the same system behind two envelopes (what does more
+shows a row per selection and a marker per option, in the style of the D3.5 figures: the colour gives the control
+strategy, the shape the variant of the concept, and an open marker fails comfort. Options that do not fit your
+constraints fade. On every axis, worse is to the left and better to the right; a dashed line marks the requirement.
+The Estonian energy has its own chart. A summary table and a table of all values follow the charts. Useful comparisons: the same system behind two envelopes (what does more
 airtightness change?), or two airflow principles within one system.
 
 ## How options are judged
 
-An option meets all criteria when, compared with the baseline of its own case:
+An option meets all criteria when:
 
-- at least 95 % of the occupied hours are in CO₂ Category II (indoor air quality comes first);
-- thermal comfort for the worst occupant is not lower than in the baseline;
-- the 90th percentile of the relative humidity is not higher than in the baseline.
+- at least 95 % of the occupied hours are in CO₂ Category II (1 200 ppm, and 950 ppm in the bedrooms during sleep),
+  for the most exposed occupant. Options that miss this are not in the matrix;
+- at least 97 % of the hours are comfortable, for the occupant with the lowest value (not checked in the Estonian
+  case, see Limitations).
 
-Energy is compared only among options that meet these criteria. Marks next to values:
+Humidity (RH90) and the junction f needed are reported but do not exclude an option; RH90 above 80 % gets the note
+"high humidity". In Compare, a line at 70 % marks a good reference for RH90; it is not a requirement. Energy is compared only among
+options that meet both criteria. Marks next to values:
 
 | Mark | Meaning |
 |---|---|
@@ -75,35 +89,42 @@ Energy is compared only among options that meet these criteria. Marks next to va
 | – | not yet available |
 
 The junction f needed is the critical temperature factor (class 1, very sensitive surfaces, worst zone): the
-lowest f of a thermal bridge that keeps it free of mould growth with that option.
+lowest f of a thermal bridge that keeps it free of mould growth with that option. D3.5 Annex E gives design charts and
+look-up tables of the airflow a room needs per f-value.
 
 ## Cases included
 
 | Country | Archetype | Envelope | Heritage values | Options | Notes |
 |---|---|---|---|---|---|
-| Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), n50 2.01 h⁻¹ | HV3.3 | 27 | 24 meet all criteria |
-| Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), n50 4.16 h⁻¹ | HV2, HV3.1, HV3.2 | 6 | infiltration-based extract only; 3 meet all criteria |
-| Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), n50 1.41 h⁻¹ | HV2 | 19 | 11 meet all criteria; mechanical extract needs extra emitter capacity |
-| Estonia | Wooden apartment building (EE-A1) | Unrenovated, qE50 6 m³/(h·m²) | HV1, HV2, HV3 (per concept) | 4 | critical f without the bathroom (kitchen); **the bathroom is not mould-safe in any option**; humidity not yet available; comfort not assessed (ideal heaters) |
+| Belgium | Middle-class townhouse (BE-A1) | New windows, façade insulated inside (RB3), q50 6.2 (n50 2.01 h⁻¹) | HV3.3 | 27 | 25 meet all criteria; the 2 with decentralised units are not offered on the page (highly valuable façade) |
+| Belgium | Middle-class townhouse (BE-A1) | Original windows kept, façade not insulated (RB1), q50 12.8 (n50 4.16 h⁻¹) | HV2, HV3.1 | 4 | only the infiltration-based exhaust was simulated, all 4 meet all criteria; the other systems are possible too (dashed boxes) |
+| Belgium | Middle-class townhouse (BE-A1) | New windows, façade not insulated (RB2), q50 assumed as RB3 | HV3.2 | 0 | not simulated; the central systems with the RB3 results as an indication (dashed boxes) |
+| Belgium | Multi-family townhouse (BE-A4) | Front façade not insulated (RB2), q50 5.2 (n50 1.41 h⁻¹) | HV2 | 19 | 11 meet all criteria; mechanical exhaust needs extra emitter capacity; high humidity in 11 options; the 1 with decentralised units is not offered on the page (highly valuable façade) |
+| Estonia | Wooden apartment building (EE-A1) | Unrenovated, q50 6 (to be confirmed) | HV1, HV2, HV3 (per concept) | 4 | critical f without the bathroom (kitchen); **the bathroom is not mould-safe in any option**; comfort assumed acceptable (ideal heaters) |
 
-Heritage values are defined per country: HV2 in Estonia is another scenario than HV2 in Belgium, and the filter
-lists them per country. Italian cases are not yet included.
+q50 in m³/(h·m²). Heritage values are defined per country: HV2 in Estonia is another scenario than HV2 in Belgium, and the filter
+lists them per country. Italian cases are not yet included; they will be added
+when their results are ready.
 
 ## Limitations
 
 - The results hold for the simulated archetypes, envelopes and climates. Transferring them to another building is
   a matter of judgement; the design principles in the explanations help with that.
-- The airtightness bands (airtight below 3 h⁻¹, leaky above) are a reading aid: the limit lies between the
-  simulated values. They apply to n50 only. The Estonian results give qE50, the air leakage rate per square metre
-  of envelope area, which cannot be converted to n50 without the envelope area and volume of the building.
-- The Estonian case differs in method: CO₂ limits per room type (950 ppm in bedrooms, 1 200 ppm elsewhere), ideal
-  heaters (so comfort is not assessed), and energy as the primary energy of the ventilation energy relative to the
-  original state, with Estonian weighting factors. Do not compare its energy with the Belgian cases.
+- **No results does not mean not possible.** D3.5 did not simulate every system with every envelope. For the
+  middle-class townhouse with a protected façade (RB1) it only simulated the infiltration-based exhaust, although for
+  example central ventilation with heat recovery leaves the front façade untouched.
+- The airtightness bands (airtight below q50 = 9 m³/(h·m²), leaky from 9) are a reading aid: the limit lies between
+  the simulated values. The Estonian case has no band until its partners confirm that q50 uses the same area.
+- The Estonian case differs in method. Its thermal comfort is assumed to be acceptable by definition,
+  because the model uses ideal heaters. The values (94–96 %) are only reported: they use another comfort indicator
+  (class II of EN 16798-1). Its energy is the primary energy
+  of the ventilation energy relative to the original state, with Estonian weighting factors. Do not compare its
+  comfort or energy with the Belgian cases.
 - **Mould in the Estonian case: the bathroom is excluded from the critical f.** It is an interior room and is not
   mould-safe in any option: because of humidity peaks it needs f > 1.00, which no junction reaches, so better
   junctions cannot solve it. The critical f shown is that of the kitchen, on the exterior wall. Every Estonian
   option carries the mark ᵃ, and its system boxes and explanation repeat the warning.
-- Options marked > or amber were simulated with the existing radiators; their comfort and energy with adapted
+- Options marked > or "fails comfort" were simulated with the existing radiators; their comfort and energy with adapted
   heat emission are treated in D3.8.
 
 ## Offline use and other formats
@@ -121,6 +142,10 @@ represents all versions and always resolves to the latest one. Each release also
 
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), see `LICENSE`: you may share and adapt
 it for any purpose, with credit to the authors and a link to the licence.
+
+## Funding
+
+Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement n°101138672.
 
 ## Source and updates
 

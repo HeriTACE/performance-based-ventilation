@@ -1,8 +1,8 @@
 """Dump an Excel workbook to JSON and print the cells that match a pattern (values and formulas).
 
-Used to find the airtightness data behind the n50 values in the matrix. In the Belgian workbooks
+Used to find V50 behind the airtightness in the matrix (q50 = V50 / A since 15 December 2026, see MAINTAINING.md). In the Belgian workbooks
 (MiddleClassTownhouse.xlsx, MultiFamilyTownhouse.xlsx) the sheet "Airtightness 2.0 " (note the trailing space)
-gives V50 per envelope scenario. The matrix uses n50 = V50 / V, with V the heated volume of the simulation model
+gives V50 per envelope scenario. The extra n50 values in guide.toml are V50 / V, with V the heated volume of the simulation model
 (the sum of the zone volumes, sim.V_tot in IDEAS), not the volume in the workbook:
   MCT_BS1_RB 4.16 h⁻¹ and MCT_BS3_RB 2.01 h⁻¹ (V = 837.5 m³); MFT_BS2_RB 1.41 h⁻¹ (V = 1350.75 m³).
 

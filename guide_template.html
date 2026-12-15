@@ -8,28 +8,44 @@
      and the comparison data. Box positions are computed in Python, so the guide shows without JavaScript; the
      script below adds the inputs (fading options that do not fit), the drawer, the filters and the Compare tab. -->
 <style>
-:root{--bg:#f7f6f3;--fg:#1d1d1b;--muted:#6b6b66;--line:#cfcdc6;--card:#fff;--ok:#2f7d4f;--warn:#b0701c;--no:#a33a3a;--note:#efede6;--sel:#2c5a8c;
-  --s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--fg:#ecebe6;--muted:#a3a29c;--line:#45443f;--card:#22211f;--ok:#6cc08f;--warn:#e0a85a;--no:#e38a8a;--note:#2b2a26;--sel:#7fb0e6;
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}}
-:root[data-theme="dark"]{--bg:#161615;--fg:#ecebe6;--muted:#a3a29c;--line:#45443f;--card:#22211f;--ok:#6cc08f;--warn:#e0a85a;--no:#e38a8a;--note:#2b2a26;--sel:#7fb0e6;
-  --s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181}
+/* HeriTACE palette (D7.2): royal #3E47F0, havelock #6A70E2, orchid #D378C3, coral #EF8E8A, apricot #FFB866; greys as in
+   the D3.5 figures. --c1..--c5: one colour per control strategy C1..C5, the same as in D3.5.
+   --good (not in D7.2): the good side of a requirement or reference in the Compare charts. */
+:root{--bg:#fff;--fg:#303638;--muted:#565C5F;--line:rgba(139,144,147,.5);--strong:#565C5F;--card:#fff;--note:#EEEEEF;--good:#DDF3E1;--tint:#C9CCF7;
+  --ok:#3E47F0;--warn:#FFB866;--no:#8B9093;--sel:#3E47F0;--c1:#EF8E8A;--c2:#FFB866;--c3:#D378C3;--c4:#3E47F0;--c5:#6A70E2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E2224;--fg:#EEEEEF;--muted:#B9BDBF;--line:rgba(139,144,147,.55);--strong:#C3C7C9;--card:#272C2E;--note:#303638;--good:#214232;--tint:#3B4080;--ok:#9CA1F7;--warn:#FFB866;--no:#8B9093;--sel:#9CA1F7;--c4:#8288F5;--c5:#B4B8FA}}
+:root[data-theme="dark"]{--bg:#1E2224;--fg:#EEEEEF;--muted:#B9BDBF;--line:rgba(139,144,147,.55);--strong:#C3C7C9;--card:#272C2E;--note:#303638;--good:#214232;--tint:#3B4080;--ok:#9CA1F7;--warn:#FFB866;--no:#8B9093;--sel:#9CA1F7;--c4:#8288F5;--c5:#B4B8FA}
+/* logos stay unmodified: in the dark theme they stand on white */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) :is(.logo,.eu){background:#fff;border-radius:6px;padding:6px 10px}}
+:root[data-theme="dark"] :is(.logo,.eu){background:#fff;border-radius:6px;padding:6px 10px}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(__POPPINS__) format("woff2")}
+@font-face{font-family:"Nunito Sans";font-weight:400 700;font-display:swap;src:url(__NUNITO__) format("woff2")}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;margin:0}
+body{background:var(--bg);color:var(--fg);font:14px/1.45 "Nunito Sans","Open Sans",system-ui,sans-serif;margin:0}
+h1,h2,h3{font-family:"Poppins","Montserrat",system-ui,sans-serif;font-weight:600}
+.brand{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-bottom:16px}
+.brand img,footer img{display:block;max-width:100%}
+.logo{height:60px}.eu{height:52px}  /* the emblem at least as prominent as the logo (D7.2) */
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px;max-width:1600px;margin:auto;padding:16px;border-top:1px solid var(--line);font-size:.85em;color:var(--muted)}
+footer p{flex:1 1 320px;max-width:900px;margin:0}
 header{padding:20px 16px 8px;max-width:1600px;margin:auto}
 h1{font-size:1.35rem;margin:0 0 .3rem}
 .status{display:inline-block;margin:.1rem 0 .5rem;padding:.3rem .7rem;border:1px solid var(--warn);border-left-width:5px;border-radius:6px;background:var(--note);font-size:.9em}
 .status b{color:var(--fg)}
 .subtitle{margin:-.2rem 0 .5rem;color:var(--muted);font-size:1rem}
-.legend{color:var(--muted);font-size:.85em;margin:.2rem 0 .6rem;max-width:1000px}
-.keys{display:flex;gap:14px;flex-wrap:wrap;font-size:.85em;color:var(--muted);margin-bottom:.6rem}
+.lead{font-size:1.1rem;margin:.3rem 0 .7rem;max-width:75ch}
+.keys{display:flex;gap:6px 20px;flex-wrap:wrap;margin:12px 0 6px}
 .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle;flex:none}
-.dot.ok{background:var(--ok)}.dot.comfort{background:var(--warn)}.dot.no{background:var(--no)}
+.dot.ok{background:var(--ok)}
+.dot.comfort{border:2px solid var(--warn);box-shadow:0 0 0 1px var(--strong)}
+.dot.no{background:var(--no)}
 .filters{display:none;border-top:1px solid var(--line);padding:6px 0;font-size:.9em}
 .js .filters{display:block}
 .filters .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;padding:3px 0}
 .filters b{min-width:150px;font-weight:600}
-.filters label{white-space:nowrap}
+.filters label{max-width:100%}.filters select{max-width:min(100%,560px)}#ff label{display:inline-block;margin-right:8px}
+:focus-visible{outline:2px solid var(--sel);outline-offset:1px}
+input[type=checkbox]{accent-color:var(--sel)}
 select,input[type=number]{font:inherit;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:5px;padding:2px 6px;max-width:100%}
 input[type=number]{width:6em}
 .pr{background:var(--note);border-radius:6px;padding:.4rem .65rem;margin:.3rem 0;font-size:.9em}
@@ -44,64 +60,77 @@ main{max-width:1600px;margin:auto;padding:0 16px 24px}
 .ch{position:absolute;top:0;font-size:.75em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
 .graph{position:relative}
 .graph svg{position:absolute;left:0;top:0;pointer-events:none}
-.graph path{fill:none;stroke:var(--line);stroke-width:2;transition:opacity .15s}
+.graph path{fill:none;stroke:var(--line);stroke-width:1.5;transition:opacity .15s}
+.graph path.open{stroke-dasharray:5 4}
 .graph path.dim{opacity:.12}
+.box{display:inline-block;width:16px;height:10px;border:1.5px dashed var(--strong);border-radius:3px;margin-right:5px;vertical-align:-1px}
 .node{position:absolute;display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--no);border-radius:7px;padding:7px 10px;overflow:hidden;transition:opacity .15s}
 .node.ok{border-left-color:var(--ok)}.node.comfort{border-left-color:var(--warn)}
-.node:hover{box-shadow:0 1px 6px rgba(0,0,0,.12)}
+.node:is(.open,.none){border:1.5px dashed var(--strong)}  /* possible, not simulated with this envelope */
+.node:hover{border-color:var(--sel)}
 .node.sel{outline:2px solid var(--sel);outline-offset:1px}
-.node.picked{outline:2px solid var(--fg);outline-offset:1px}
-.node .g.picked{background:var(--note)}
+.node.picked{outline:2px solid var(--sel);outline-offset:1px}
+.node .g.picked{background:var(--tint)}
 .node.dim{opacity:.15}
-.node.sys{cursor:pointer}
+.node:is(.sys,.open){cursor:pointer}
 .node .hd{display:block;color:inherit;text-decoration:none}
 .node .k{font-size:.7em;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .node .t{font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.node.sys .t{-webkit-line-clamp:1;padding-right:92px}
+.node:is(.sys,.open) .t{-webkit-line-clamp:1;padding-right:92px}
 .node .s{font-size:.78em;color:var(--muted);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .node .b{font-size:.78em;color:var(--muted);margin-top:1px}
 .node .o,.node .oh{display:flex;align-items:center;gap:8px;font-size:.84em;height:19px;white-space:nowrap}
 .node .oh{font-size:.7em;color:var(--muted);text-transform:uppercase;letter-spacing:.03em;height:16px;margin-top:3px;padding-left:14px}
 .node .o .l,.node .oh .l{flex:1;overflow:hidden;text-overflow:ellipsis}
 .node .o .c,.node .oh .c{width:7.2em;color:var(--muted);font-size:.86em;overflow:hidden;text-overflow:ellipsis}
-.node .oh .c{font-size:1em}
 .node .o .f,.node .oh .f{width:4.4em;text-align:right}
 .node .o .pe,.node .oh .pe{width:3.8em;text-align:right}
+/* header cells as wide as the cells below them, at their smaller font size */
+.node .oh .c{font-size:1em;width:7.4em}.node .oh .f{width:5.6em;white-space:nowrap}.node .oh .pe{width:4.6em}
 .node .o .f,.node .o .pe{font-variant-numeric:tabular-nums;color:var(--muted)}
 .node .g{display:flex;align-items:baseline;gap:8px;height:19px;margin-top:2px;font-size:.8em;font-weight:600;white-space:nowrap;border-top:1px solid var(--line);padding-top:2px}
 .node .g .l{flex:1;overflow:hidden;text-overflow:ellipsis}
 .node .g .gn{font-weight:400;color:var(--muted);font-size:.92em}
 .node .o{padding-left:10px}
-.node .o.off{opacity:.3}
+.node .o .fc{color:var(--muted);font-size:.86em}
+.node .o.off{opacity:.35}
 .node .o.off .l{text-decoration:line-through}
-.node .warn{font-size:.78em;margin-top:2px;padding-left:6px;border-left:3px solid var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node :is(.warn,.info){font-size:.78em;margin-top:2px;padding-left:6px;border-left:3px solid var(--warn);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.node .info{border-color:var(--line)}
 .node .more{font-size:.74em;color:var(--muted);margin-top:2px}
 .cmp{display:none;position:absolute;top:6px;right:8px;font:inherit;font-size:.78em;width:96px;padding:2px 0;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;z-index:2}
 .js .cmp{display:block}
 .cmp.sm{position:static;width:84px;font-size:.92em;font-weight:400;padding:0;margin-left:4px}
-.cmp[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.cmp[aria-pressed="true"]{background:var(--sel);color:var(--card);border-color:var(--sel)}
 .cmp:disabled{opacity:.4;cursor:default}
 aside{position:fixed;top:0;right:0;height:100vh;width:min(760px,100vw);overflow:auto;background:var(--card);border-left:1px solid var(--line);box-shadow:-4px 0 18px rgba(0,0,0,.15);padding:14px 16px;transform:translateX(105%);transition:transform .2s;z-index:5}
 aside.open{transform:none}
 .x{float:right;font:inherit;font-size:1.2rem;background:none;border:0;color:var(--muted);cursor:pointer}
 h2{font-size:1.05rem;margin:0 0 .4rem}
 h3{font-size:.95rem;margin:1rem 0 .2rem}
-.detail ul{padding-left:1.1rem;margin:.3rem 0 .6rem}
+:is(.detail,aside) ul{padding-left:1.1rem;margin:.3rem 0 .6rem}
 .hint{color:var(--muted)}
+:is(.detail,aside) .k{font-size:.75em;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600}
+:is(.detail,aside) .about{font-size:1.05em;margin:.2rem 0 .8rem;max-width:68ch}
+:is(.detail,aside) a{color:var(--sel)}
+:is(.detail,aside) li{margin:.2rem 0}
+dl{margin:0;border-top:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:2px 14px;padding:.3rem 0;border-bottom:1px solid var(--line)}
+dt{color:var(--muted)}dd{margin:0}
+@media (max-width:480px){dl div{grid-template-columns:1fr}}
 table{border-collapse:collapse;font-size:.8em;margin:.4rem 0;width:100%}
 th,td{border-bottom:1px solid var(--line);padding:.25rem .35rem;text-align:left;vertical-align:top}
 th{color:var(--muted);font-weight:500}
 td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-td.st{white-space:nowrap;font-weight:600}.st.ok{color:var(--ok)}.st.comfort{color:var(--warn)}.st.no{color:var(--no)}
+td.st{font-weight:600}
 #details{border-top:1px solid var(--line);margin-top:16px}
 #details .detail{padding:10px 0;border-bottom:1px solid var(--line)}
 .js #details{display:none}
-#compare{display:none;padding-top:12px;max-width:1200px}
+#compare{overflow-x:auto;display:none;padding-top:12px;max-width:1200px}
 .mode-compare #guide{display:none}.mode-compare #compare{display:block}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin:.3rem 0 .8rem}
 .chip{display:flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--card);border-radius:14px;padding:2px 4px 2px 10px;font-size:.85em}
 .chip button{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;font-size:1.1em;padding:0 4px}
-.sw{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
 .panel{margin:0 0 18px}
 .panel .ttl{font-weight:600}
 .panel .ttl small{font-weight:400;color:var(--muted)}
@@ -109,31 +138,32 @@ td.st{white-space:nowrap;font-weight:600}.st.ok{color:var(--ok)}.st.comfort{colo
 .panel text{fill:var(--muted);font-size:11px}
 .panel text.lab{fill:var(--fg);font-size:12px}
 .panel text.sub{fill:var(--muted);font-size:10.5px}
-.panel .grid{stroke:var(--line);stroke-width:1}
-.panel .lim{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3}
-.panel .you{stroke:var(--sel);stroke-width:2}
+.panel .grid{stroke:var(--line);stroke-width:.75}
+.panel .met,.ckeys .met{fill:var(--good)}
+.lim{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3}
+.you{stroke:var(--sel);stroke-width:2}
 .panel .hit{fill:transparent;cursor:default}
 .panel .hit:focus{outline:none}
-.panel .hit:focus+circle,.panel .hit:hover+circle{stroke:var(--fg)}
+.mk{stroke:var(--strong);stroke-width:1}.mk.in{fill:var(--card)}
+.proxy .mk:not(.in){stroke-dasharray:2 1.6;stroke-width:1.6;fill-opacity:.45}  /* results of another envelope */
+.note{background:var(--note);border-left:4px solid var(--strong);border-radius:6px;padding:.4rem .65rem;margin:0 0 .8rem;font-size:.9em;max-width:900px}
+.panel .out{opacity:.25}
+.panel .hit:focus+g,.panel .hit:hover+g{opacity:1}.panel .hit:focus+g .mk,.panel .hit:hover+g .mk{stroke:var(--fg);stroke-width:2}
+.ckeys svg{vertical-align:-2px}
 .ckeys{display:flex;gap:16px;flex-wrap:wrap;font-size:.85em;color:var(--muted);margin:.2rem 0 1rem;align-items:center}
 .tip{position:fixed;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 8px;font-size:.82em;box-shadow:0 2px 10px rgba(0,0,0,.18);max-width:320px;z-index:9;display:none}
-.tip b{font-weight:600}.tip .m{color:var(--muted)}
+.tip b{font-weight:600}.tip .m{color:var(--muted)}.tip .h{display:block;margin:4px 0;padding:4px 0;border:solid var(--line);border-width:1px 0}
 .empty{color:var(--muted);padding:24px 0}
 </style>
 </head>
 <body>
 <header>
+  <div class="brand"><img class="logo" src="__LOGO__" alt="HeriTACE"><img class="eu" src="__EMBLEM__" alt="Funded by the European Union"></div>
   <h1>__TITLE__</h1>
   __SUBTITLE__
   __STATUS__
-  <p class="legend">__LEGEND__</p>
-  <div class="keys">
-    <span><i class="dot ok"></i>meets all criteria</span>
-    <span><i class="dot comfort"></i>needs extra emitter capacity (fails comfort with the existing radiators)</span>
-    <span><i class="dot no"></i>no acceptable option</span>
-    <span>__INTRO__</span>
-  </div>
-  __PRINCIPLES__
+  <p class="lead">__INTRO__</p>
+  __WARNINGS__
   <div class="filters">__FILTERS__</div>
   <div class="tabs" role="tablist">
     <button type="button" role="tab" id="tg" aria-selected="true">Guide</button>
@@ -142,11 +172,18 @@ td.st{white-space:nowrap;font-weight:600}.st.ok{color:var(--ok)}.st.comfort{colo
 </header>
 <main>
   <div id="guide">
+    <div class="keys">
+      <span><i class="dot ok"></i>meets all criteria (CO₂ and comfort)</span>
+      <span><i class="dot comfort"></i>fails comfort: needs larger radiators</span>
+      <span><i class="dot no"></i>rejected, or no option left</span>
+      <span><i class="box"></i>possible, but not simulated</span>
+    </div>
     <div class="chart">__GRAPH__</div>
     <div id="details"><h2>Explanation per box</h2>__DETAILS__</div>
   </div>
   <section id="compare" aria-label="Compare systems"></section>
 </main>
+<footer><img class="eu" src="__EMBLEM__" alt="Funded by the European Union"><p>__FUNDING__</p></footer>
 <aside id="panel"></aside>
 <div class="tip" id="tip"></div>
 <script id="cmpdata" type="application/json">/*__COMPARE__*/{}</script>
@@ -168,6 +205,7 @@ document.querySelectorAll(".graph .node").forEach(a => a.addEventListener("click
   selected = a; a.classList.add("sel");
   panel.innerHTML = '<button class="x" title="close">×</button>' + document.querySelector(a.dataset.d || a.getAttribute("href")).innerHTML;
   panel.querySelector(".x").onclick = close;
+  panel.scrollTop = 0;
   panel.classList.add("open");
 }));
 document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
@@ -177,13 +215,20 @@ function constraints() {
   const fj = parseFloat($("fj").value);
   return {em: $("fe").value, fj: isNaN(fj) ? null : fj, hv: $("fh").value};
 }
-// does an option fit the designer's constraints? returns [fits, reason]
+// what the designer's own answers rule out; null when nothing does
+function blocked(o, c) {
+  if (c.hv && !o.hv.includes(c.hv)) return "not possible with the chosen heritage value";
+  if (o.st === "comfort" && c.em === "existing") return "needs extra emitter capacity";
+  if (c.fj !== null && o.f !== null && (o.f > c.fj || (o.fgt && o.f >= c.fj)))
+    return o.fgt ? `needs f > ${o.f.toFixed(2)}, which no junction reaches` : `needs junction f ≥ ${o.f.toFixed(2)}`;
+  return null;
+}
+// does an option meet the criteria and fit the constraints? returns [fits, reason]
 function fits(o, c) {
   if (o.st === "no") return [false, "rejected: " + o.why];
-  if (c.hv && !o.hv.includes(c.hv)) return [false, "not possible with the chosen heritage value"];
-  if (o.st === "comfort" && c.em !== "spare") return [false, c.em === "existing" ? "needs extra emitter capacity" : "fails comfort with the existing radiators"];
-  if (c.fj !== null && o.f !== null && (o.f > c.fj || (o.fgt && o.f >= c.fj)))
-    return [false, o.fgt ? `needs f > ${o.f.toFixed(2)}, which no junction reaches` : `needs junction f ≥ ${o.f.toFixed(3)}`];
+  const b = blocked(o, c);
+  if (b) return [false, b];
+  if (o.st === "comfort" && c.em !== "spare") return [false, "fails comfort with the existing radiators"];
   const ok = o.st === "comfort" ? "fits with extra emitter capacity" : "meets all criteria";
   return [true, o.f === null ? ok + "; critical f not yet available, so mould safety is not assessed" : ok];
 }
@@ -221,18 +266,12 @@ $("fj").oninput = update;
 $("ff").onchange = update;
 
 // ---------------------------------------------------------------- selection for the comparison
-// a selection is a system or one airflow principle within it; colour follows the selection: it keeps its slot
-// until it is removed; at most five selections
-const MAXSEL = 5, slots = {};
+// a selection is a system or one airflow principle within it: one labelled row per chart, at most five
+const MAXSEL = 5;
 let picked = [];
 function setPicked(id, on) {
-  if (on && !picked.includes(id) && picked.length < MAXSEL) {
-    const used = new Set(Object.values(slots));
-    slots[id] = [1, 2, 3, 4, 5].find(s => !used.has(s));
-    picked.push(id);
-  } else if (!on) {
-    picked = picked.filter(x => x !== id); delete slots[id];
-  }
+  if (on && !picked.includes(id) && picked.length < MAXSEL) picked.push(id);
+  else if (!on) picked = picked.filter(x => x !== id);
   document.querySelectorAll(".cmp").forEach(b => {
     const p = picked.includes(b.dataset.box);
     b.setAttribute("aria-pressed", p); b.textContent = p ? "✓ comparing" : "+ compare";
@@ -255,17 +294,37 @@ $("tc").onclick = () => showTab(true);
 
 // ---------------------------------------------------------------- the comparison: one strip chart per measure
 const METRICS = [
-  {k: "pe", t: "Primary energy", u: "kWh/m²·year", better: "lower"},
+  {k: "pe", t: "Primary energy use", u: "kWh/(m²·year)", better: "lower"},
   {k: "co2", t: "Time in CO₂ Category II", u: "% of occupied hours", better: "higher", lim: "co2"},
-  {k: "comfort", t: "Thermal comfort, worst occupant", u: "% of time", better: "higher", lim: "comfort"},
-  {k: "rh90", t: "Humidity, 90th percentile", u: "% relative humidity", better: "lower", lim: "rh90"},
+  {k: "comfort", t: "Thermal comfort, occupant with the lowest value", u: "% of time", better: "higher", lim: "comfort"},
+  {k: "rh90", t: "Humidity, 90th percentile (reported only)", u: "% relative humidity", better: "lower", lim: "rh90", ref: true},
   {k: "f", t: "Junction temperature factor needed to be mould-safe", u: "f, class 1, worst zone", better: "lower", you: true},
 ];
+// The Estonian energy is only the ventilation energy relative to the original state (‡): it gets its own chart, so it is
+// never ranked against the total primary energy of the other cases.
+const VENT = {...METRICS[0], t: "Primary energy of the ventilation energy, relative to the original state (‡)"};
+function charts(sel) {
+  const vent = s => s.opts.every(o => o.vent);
+  return METRICS.flatMap(m => m.k !== "pe" ? [[m, sel]] : [[m, sel.filter(s => !vent(s))], [VENT, sel.filter(vent)]])
+    .filter(([, rows]) => rows.length);
+}
+// marker shape = variant of the concept (circle 1, square 2, triangle 3, diamond 4), colour = control strategy,
+// open = thermal comfort below the requirement
+const SHAPES = [
+  (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`,
+  (x, y, r) => `M${x - r * .9} ${y - r * .9}h${r * 1.8}v${r * 1.8}h${-r * 1.8}z`,
+  (x, y, r) => `M${x} ${y - r * 1.15}L${x + r * 1.1} ${y + r * .8}H${x - r * 1.1}z`,
+  (x, y, r) => `M${x} ${y - r * 1.2}L${x + r * 1.2} ${y}L${x} ${y + r * 1.2}L${x - r * 1.2} ${y}z`,
+];
+const marker = (variant, colour, open, x, y) => `<path class="mk" d="${SHAPES[variant - 1](x, y, 5.5)}" fill="${colour}"/>` +
+  (open ? `<path class="mk in" d="${SHAPES[variant - 1](x, y, 2.6)}"/>` : "");
+const colourOf = o => o.st === "no" ? "var(--no)" : `var(--c${o.ctrl.slice(1)})`;
+const keyMark = (variant, colour, open) => `<svg width="15" height="15">${marker(variant, colour, open, 7.5, 7.5)}</svg> `;
 const fmt = (k, v) => v === null || v === undefined ? "–" : k === "f" ? v.toFixed(3) : v.toFixed(1);
 // a value as in the matrix: > lower bound, ≈ approximate, ‡ primary energy of the ventilation energy only
 const val = (m, o) => m.k === "f" && o.fgt ? `> ${o.f.toFixed(2)}` :
   (m.k === "pe" && o.lower ? ">" : "") + ((m.k === "co2" || m.k === "comfort") && o.approx ? "≈" : "") +
-  fmt(m.k, o[m.k]) + (m.k === "pe" && o.vent ? " ‡" : "");
+  fmt(m.k, o[m.k]) + (m.k === "pe" && o.vent ? " ‡" : "") + (m.k === "rh90" && o.rhhigh ? " (high humidity)" : "");
 const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
 function niceTicks(lo, hi, n) {
   const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
@@ -281,47 +340,54 @@ function renderCompare() {
       'on a principle heading), for example the same principle behind two envelopes, to see what more airtightness changes.</p>';
     return;
   }
-  const sel = picked.map(id => ({id, slot: slots[id], ...CMP[id]}));
+  const sel = picked.map(id => ({id, ...CMP[id]}));
   const what = s => s.sys ? `${s.name} (${s.sys})` : s.name;  // a principle names its system
+  const ind = s => s.proxy ? ` (indication: results with ${s.proxy})` : "";
   let h = '<div class="chips">' + sel.map(s =>
-    `<span class="chip"><i class="sw" style="background:var(--s${s.slot})"></i>${esc(what(s))} · ${esc(s.case)}` +
+    `<span class="chip">${esc(what(s))} · ${esc(s.case + ind(s))}` +
     `<button type="button" data-rm="${s.id}" title="remove" aria-label="remove ${esc(what(s))}">×</button></span>`).join("") + "</div>";
-  h += '<div class="ckeys"><span><svg width="12" height="12"><circle cx="6" cy="6" r="5" fill="var(--muted)"/></svg> fits your constraints</span>' +
-    '<span><svg width="12" height="12"><circle cx="6" cy="6" r="4" fill="none" stroke="var(--muted)" stroke-width="2"/></svg> does not fit (rejected, comfort, or junction f)</span>' +
-    '<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" class="lim" stroke="var(--fg)" stroke-dasharray="3 3"/></svg> limit of that case</span>' +
-    (c.fj !== null ? `<span><svg width="18" height="12"><line x1="9" y1="0" x2="9" y2="12" stroke="var(--sel)" stroke-width="2"/></svg> your junction f (${c.fj})</span>` : "") +
-    '<span>&lt; the real value lies further left: primary energy is a lower bound (existing radiators too small), ' +
-      'or the f needed is more than 1.00 (no junction reaches it)</span>' +
-    (sel.some(s => s.opts.some(o => o.vent)) ? '<span>‡ primary energy of the ventilation energy relative to the original ' +
-      'state (Estonian case): not the total primary energy of the building, so compare it within that case only</span>' : "") +
-    [...new Set(sel.flatMap(s => s.opts.flatMap(o => o.notes)))].map(t => `<span>${esc(t)}</span>`).join("") +
-    '<span>every axis: worse to the left, better to the right</span></div>';
-  h += METRICS.map((m, i) => `<div class="panel"><div class="ttl">${m.t} <small>${m.u} · ${m.better} is better, so better lies to the right</small></div><div id="p${i}"></div></div>`).join("");
+  h += [...new Set([...sel.filter(s => s.proxy).map(s => `${s.case_code}: ${s.proxy_note}`),
+    ...sel.filter(s => s.comfort_note).map(s => `${s.case}: ${s.comfort_note}`)])].map(t => `<p class="note">${esc(t)}</p>`).join("");
+  const all = sel.flatMap(s => s.opts), uniq = f => [...new Map(all.map(o => [f(o), o])).entries()].sort();
+  const line = cls => `<svg width="12" height="14"><line x1="6" y1="0" x2="6" y2="14" class="${cls}"/></svg> `;
+  const keys = uniq(o => o.ctrl).map(([, o]) => keyMark(1, `var(--c${o.ctrl.slice(1)})`) + esc(o.control));
+  const variants = uniq(o => o.variant).map(([v]) => v);  // the shape key names what each shape stands for in this selection
+  if (variants.length > 1) keys.push(...variants.map(v => keyMark(v, "var(--card)") +
+    [...new Set(all.filter(o => o.variant === v).map(o => esc(o.concept)))].join(" / ")));
+  if (all.some(o => o.st === "comfort")) keys.push(keyMark(1, "var(--no)", true) + "open: fails comfort, below the requirement");
+  if (sel.some(s => s.proxy)) keys.push(`<svg width="15" height="15"><g class="proxy">${marker(1, "var(--no)", false, 7.5, 7.5)}</g></svg> dashed, lighter: indication, results with another envelope`);
+  keys.push("faded: does not fit your constraints", line("lim") + `requirement; for humidity a good reference (${sel[0].limits.rh90} %), not a requirement`, '<svg width="16" height="12"><rect class="met" width="16" height="12" rx="2"/></svg> green area: requirement met, or humidity better than the reference');
+  if (c.fj !== null) keys.push(line("you") + `your junction f (${c.fj})`);
+  if (all.some(o => o.lower || o.fgt)) keys.push("‹ the real value lies further left: energy is a lower bound (existing radiators too small), or no junction reaches the f needed");
+  keys.push(...[...new Set(all.flatMap(o => o.notes))].map(esc), "every axis: worse to the left, better to the right");
+  h += '<div class="ckeys">' + keys.map(k => `<span>${k}</span>`).join("") + "</div>";
+  const list = charts(sel);
+  h += list.map(([m], i) => `<div class="panel"><div class="ttl">${m.t} [${m.u}] <small>${m.better} is better</small></div><div id="p${i}"></div></div>`).join("");
   // summary table and the full table: every value in the charts is also readable here
-  h += "<h3>Summary</h3><table><tr><th>Selection</th><th>Case</th><th>Fit your constraints</th><th>Lowest primary energy that fits</th>" +
+  h += "<h3>Summary</h3><table><tr><th>Selection</th><th>Case</th><th>Fit your constraints</th><th>Lowest primary energy use that fits [kWh/(m²·year)]</th>" +
     "<th>Junction f needed, lowest among those that fit</th><th>Need extra emitter capacity</th></tr>";
   sel.forEach(s => {
     const ok = s.opts.filter(o => fits(o, c)[0]);
     const best = ok.slice().sort((a, b) => a.pe - b.pe)[0];
-    h += `<tr><td><i class="sw" style="background:var(--s${s.slot})"></i> ${esc(what(s))}</td><td>${esc(s.case)}</td>` +
+    h += `<tr><td>${esc(what(s))}</td><td>${esc(s.case + ind(s))}</td>` +
       `<td class="n">${ok.length} of ${s.opts.length}</td><td>${best ? `${esc(best.name)} (${esc(best.code)}): ${esc(val(METRICS[0], best))}` : "none"}</td>` +
       `<td class="n">${(() => { const k = ok.filter(o => o.f !== null).sort((a, b) => a.f - b.f || a.fgt - b.fgt);
         return k.length ? val(METRICS[4], k[0]) : ok.length ? "not yet available" : "–"; })()}</td>` +
       `<td class="n">${s.opts.filter(o => o.st === "comfort").length}</td></tr>`;
   });
   h += "</table><h3>All options</h3><table><tr><th>Selection</th><th>Option</th><th>Code</th><th>Your constraints</th>" +
-    METRICS.map(m => `<th>${m.t}</th>`).join("") + "</tr>";
+    METRICS.map(m => `<th>${m.t} [${m.u}]</th>`).join("") + "</tr>";
   sel.forEach(s => s.opts.forEach(o => {
     const [ok, why] = fits(o, c);
-    h += `<tr><td>${esc(what(s))} · ${esc(s.case_code)}</td><td>${esc(o.name)}</td><td>${esc(o.code)}</td><td>${ok ? "fits" : "does not fit"}: ${esc(why)}</td>` +
+    h += `<tr><td>${esc(what(s))} · ${esc(s.case_code + ind(s))}</td><td>${esc(o.name)}</td><td>${esc(o.code)}</td><td>${ok ? "fits" : "does not fit"}: ${esc(why)}</td>` +
       METRICS.map(m => `<td class="n">${esc(val(m, o))}</td>`).join("") + "</tr>";
   }));
   root.innerHTML = h + "</table>";
   root.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => setPicked(b.dataset.rm, false));
-  METRICS.forEach((m, i) => drawPanel($("p" + i), m, sel, c));
+  list.forEach(([m, rows], i) => drawPanel($("p" + i), m, rows, c));
 }
 function drawPanel(el, m, sel, c) {
-  const W = Math.max(520, el.clientWidth), L = 300, R = 24, RH = 36, top = 6, H = top + RH * sel.length + 26;
+  const W = Math.max(520, el.clientWidth), L = 300, R = 24, RH = 40, top = 6, H = top + RH * sel.length + 26;
   const vals = sel.flatMap(s => s.opts.map(o => o[m.k])).filter(v => v !== null && v !== undefined)
     .concat(m.lim ? sel.map(s => s.limits[m.lim]).filter(v => v != null) : [])
     .concat(m.you && c.fj !== null ? [c.fj] : []);
@@ -331,32 +397,32 @@ function drawPanel(el, m, sel, c) {
   // better to the right: axes where lower is better run from high (left) to low (right)
   const flip = m.better === "lower", x = v => L + (flip ? hi - v : v - lo) / (hi - lo) * (W - L - R);
   let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(m.t)} per option, one row per system">`;
+  sel.forEach((sy, r) => {  // the good side of the line, per row: a case without a requirement (Estonian comfort) has none
+    const v = sy.limits[m.lim];
+    if (m.lim && v != null) s += `<rect class="met" x="${x(v)}" y="${top + RH * r}" width="${W - R - x(v)}" height="${RH}"/>`;
+  });
   niceTicks(lo, hi, 6).forEach(t => {
     s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + RH * sel.length}"/>` +
       `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${m.k === "f" ? t.toFixed(2) : t}</text>`;
   });
   sel.forEach((sy, r) => {
     const cy = top + RH * r + RH / 2;
-    s += `<circle cx="10" cy="${cy}" r="5" fill="var(--s${sy.slot})"/>` +
-      `<text class="lab" x="22" y="${cy - 2}">${esc(cut(sy.name, 40))}</text>` +
-      `<text class="sub" x="22" y="${cy + 11}">${esc(cut((m.k === "pe" && sy.opts.every(o => o.vent) ? "‡ ventilation energy · " : "") +
-        sy.case_code + " · " + (sy.sys ? sy.sys + " · " : "") + sy.case, 52))}</text>`;
+    s += `<text class="lab" x="0" y="${cy - 2}">${esc(cut(sy.name, 40))}</text>` +
+      `<text class="sub" x="0" y="${cy + 11}">${esc(cut(sy.case_code + (sy.proxy ? ` · indication, results with ${sy.proxy}` : "") + " · " + (sy.sys ? sy.sys + " · " : "") + sy.case, 52))}</text>`;
     if (sy.opts.every(o => o[m.k] === null || o[m.k] === undefined))
       s += `<text x="${L + 4}" y="${cy + 4}">not yet available</text>`;
     if (m.lim && sy.limits[m.lim] != null)
-      s += `<line class="lim" x1="${x(sy.limits[m.lim])}" x2="${x(sy.limits[m.lim])}" y1="${cy - RH / 2 + 3}" y2="${cy + RH / 2 - 3}"><title>limit of this case: ${sy.limits[m.lim]}</title></line>`;
+      s += `<line class="lim" x1="${x(sy.limits[m.lim])}" x2="${x(sy.limits[m.lim])}" y1="${cy - RH / 2 + 3}" y2="${cy + RH / 2 - 3}"><title>${m.ref ? "good reference, not a requirement" : "limit of this case"}: ${sy.limits[m.lim]} %</title></line>`;
     // options with the same value are spread a little vertically so none hides another
     const seen = {};
     sy.opts.forEach((o, j) => {
       if (o[m.k] === null || o[m.k] === undefined) return;
       const v = o[m.k], key = v.toFixed(m.k === "f" ? 3 : 1), n = seen[key] = (seen[key] || 0) + 1;
-      const dy = n === 1 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 5, [ok] = fits(o, c);
-      const col = `var(--s${sy.slot})`;
-      s += `<circle class="hit" tabindex="0" cx="${x(v)}" cy="${cy + dy}" r="12" data-s="${sy.id}" data-o="${j}" data-m="${m.k}"/>` +
-        (ok ? `<circle cx="${x(v)}" cy="${cy + dy}" r="5" fill="${col}" stroke="var(--card)" stroke-width="2"/>`
-            : `<circle cx="${x(v)}" cy="${cy + dy}" r="4" fill="var(--card)" stroke="${col}" stroke-width="2"/>`);
-      if ((m.k === "pe" && o.lower) || (m.k === "f" && o.fgt))
-        s += `<path d="M${x(v) - 7} ${cy + dy - 3} l-4 3 l4 3" fill="none" stroke="${col}" stroke-width="1.5"/>`;  // the real value lies further left
+      const dy = n === 1 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 5;
+      s += `<circle class="hit" tabindex="0" cx="${x(v)}" cy="${cy + dy}" r="12" data-s="${sy.id}" data-o="${j}"/>` +
+        `<g class="${(blocked(o, c) ? "out " : "") + (sy.proxy ? "proxy" : "")}">${marker(o.variant, colourOf(o), o.st === "comfort", x(v), cy + dy)}` +
+        ((m.k === "pe" && o.lower) || (m.k === "f" && o.fgt) ?  // the real value lies further left
+          `<path d="M${x(v) - 9} ${cy + dy - 3} l-4 3 l4 3" fill="none" stroke="var(--fg)" stroke-width="1.5"/>` : "") + "</g>";
     });
   });
   if (m.you && c.fj !== null)
@@ -366,17 +432,21 @@ function drawPanel(el, m, sel, c) {
     const show = ev => {
       const sy = CMP[dot.dataset.s], o = sy.opts[+dot.dataset.o], [ok, why] = fits(o, constraints());
       const tip = $("tip");
-      tip.innerHTML = `<b>${esc(o.name)}</b> <span class="m">${esc(o.code)}</span><br>${esc(sy.sys ? `${sy.name} (${sy.sys})` : sy.name)} · ${esc(sy.case)}<br>` +
+      // the row label already gives the system and the building; the name always comes before the code
+      const head = [o.concept, o.win].filter(Boolean).join(", ");
+      tip.innerHTML = `<b>${esc(head)}</b> <span class="m">${esc(o.code)}</span>` +
+        `<span class="h"><b>Layout:</b> ${esc(o.vhelp)}<br><b>${esc(o.control)}:</b> ${esc(o.chelp)}</span>` +
         `${esc(m.t)}: <b>${m.k === "pe" && o.lower ? "at least " : ""}${esc(val(m, o))}</b> ${esc(m.u)}` +
         (m.k === "pe" && o.vent ? '<br><span class="m">‡ primary energy of the ventilation energy relative to the original state, not the total primary energy of the building</span>' : "") +
         ((m.k === "co2" || m.k === "comfort") && o.approx ? '<br><span class="m">≈ approximate value</span>' : "") +
+        (m.k === "comfort" && sy.comfort_short ? `<br><span class="m">${esc(sy.comfort_short)}</span>` : "") +
         (m.k === "f" && o.fgt ? '<br><span class="m">more than 1.00: no junction can make this zone mould-safe</span>' : "") +
         (m.k === "f" && o.notes.length ? `<br><span class="m">${esc(o.notes.join("; "))}</span>` : "") +
         `<br><span class="m">${ok ? "fits" : "does not fit"}: ${esc(why)}</span>`;
       const r = dot.getBoundingClientRect();
       tip.style.display = "block";
       tip.style.left = Math.min(innerWidth - tip.offsetWidth - 8, r.right + 6) + "px";
-      tip.style.top = Math.max(8, r.top - tip.offsetHeight - 4) + "px";
+      tip.style.top = (r.top - tip.offsetHeight - 4 >= 8 ? r.top - tip.offsetHeight - 4 : r.bottom + 4) + "px";
     };
     const hide = () => { $("tip").style.display = "none"; };
     dot.addEventListener("mouseenter", show); dot.addEventListener("focus", show);
