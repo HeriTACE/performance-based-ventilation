@@ -117,13 +117,13 @@ The most thorough of the three Belgian renovation baselines: the whole house is 
 - **Without ventilation system**: 37 kWh/(m²·year) of primary energy, with windows opened by hand; this misses the CO₂ requirement
 - 23 of 25 combinations meet CO₂ and comfort, 2 need extra emitter capacity.
 - Requirements: CO₂ Cat. II ≥ 95 % and comfort ≥ 97 % of the occupied hours.
-- Humidity (RH90, reported only): 61.3–65.8 %, above 80 % in 0 of 25 combinations.
-- Lowest energy: Conventional, second unit for the rear extension, Local control (V1.3 + C4), 31.0 kWh/(m²·year), Central ventilation with heat recovery.
+- Humidity (RH90, reported only): 61–66 %, above 80 % in 0 of 25 combinations.
+- Lowest energy: 31 kWh/(m²·year) with Conventional, second unit for the rear extension, Local control (V1.3 + C4); Conventional, standard layout, Local control (V1.1 + C4); Conventional, office as exhaust room, Local control (V1.2 + C4); Central hall, Local control (V5 + C4).
 - Mould, with the junctions of this envelope: 15 of the 23 combinations that meet CO₂ and comfort are mould-safe in every zone that was assessed.
-- Lowest energy of the mould-safe ones: Conventional, second unit for the rear extension, 2-zone control (V1.3 + C3), 40.1 kWh/(m²·year).
-- Least demanding for the junctions: Central hall, Continuous (V5 + C1) (needs f ≥ 0.46, 76.5 kWh/(m²·year)).
+- Lowest energy of the mould-safe ones: 40 kWh/(m²·year) with Conventional, second unit for the rear extension, 2-zone control (V1.3 + C3).
+- Least demanding for the junctions: Central hall, Continuous (V5 + C1) (needs f ≥ 0.46, 77 kWh/(m²·year)).
 - To lower the f a room needs: D3.5 Annex E gives design charts and look-up tables of the airflow per f-value and room type (full data set on Zenodo, DOI to come).
-- Control strategy: Local control (C4) is cheapest in 5 of 7 concepts, Continuous (C1) is cheapest in 1 of 7 concepts, Max RH / CO₂ (C2) is cheapest in 1 of 7 concepts.
+- Control strategy: lowest energy with Local control (C4) in 6 of 7 concepts, Continuous (C1) in 1 of 7 concepts, Max RH / CO₂ (C2) in 1 of 7 concepts (a tie counts for both).
 - Decentralised ventilation units were simulated with this envelope too (combinations that meet CO₂ and comfort: 2 of 2), but they are left out here: every unit needs an opening in the highly valuable façade.
 
 **Where to find more**
@@ -143,14 +143,14 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 - **Needs**: a central unit and supply and exhaust ducts to the rooms
 - **Effect on the façade**: It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1).
 - 20 of 20 combinations meet CO₂ and comfort.
-- Primary energy of those: 31.0–76.5 kWh/(m²·year).
+- Primary energy of those: 31–77 kWh/(m²·year).
 
 **Airflow principles**
 
-- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 7 mould-safe, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 2 mould-safe, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 2 mould-safe, 32.3–55.8 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 2 mould-safe, 44.4–62.8 kWh/(m²·year).
+- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 7 mould-safe, 31–64 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 2 mould-safe, 31–77 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 2 mould-safe, 32–56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 2 mould-safe, 44–63 kWh/(m²·year).
 
 **Control strategies**
 
@@ -168,26 +168,26 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Conventional, second unit for the rear extension, Local control (V1.3 + C4) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Local control (room-level demand control) | 99.2 | 98.9 | 61.6 | 31.0 | 0.56 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Conventional, standard layout, Local control (V1.1 + C4) | supply in the dry rooms, exhaust in the wet rooms | Local control (room-level demand control) | 99.3 | 98.5 | 61.8 | 31.2 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Local control (V1.2 + C4) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Local control (room-level demand control) | 98.3 | 98.6 | 61.9 | 31.3 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Central hall, Local control (V5 + C4) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 97.7 | 98.4 | 62.4 | 31.5 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Cascade, bedrooms supplied, Local control (V8 + C4) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Local control (room-level demand control) | 97.0 | 98.8 | 61.8 | 32.3 | 0.60 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Conventional, second unit for the rear extension, 2-zone control (V1.3 + C3) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | 2-zone control (two-zone demand control) | 99.8 | 98.8 | 61.5 | 40.1 | 0.56 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, second unit for the rear extension, Max RH / CO₂ (V1.3 + C2) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Max RH / CO₂ (central demand control) | 99.7 | 98.9 | 61.3 | 40.2 | 0.58 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Cascade, bedrooms supplied, Max RH / CO₂ (V8 + C2) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Max RH / CO₂ (central demand control) | 98.2 | 99.2 | 61.7 | 40.5 | 0.54 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, 2-zone control (V1.2 + C3) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | 2-zone control (two-zone demand control) | 97.4 | 99.0 | 61.5 | 41.0 | 0.54 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, 2-zone control (V1.1 + C3) | supply in the dry rooms, exhaust in the wet rooms | 2-zone control (two-zone demand control) | 99.3 | 98.9 | 61.4 | 41.8 | 0.54 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Max RH / CO₂ (V1.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 98.6 | 99.1 | 61.5 | 42.2 | 0.56 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, Max RH / CO₂ (V1.1 + C2) | supply in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 99.5 | 98.9 | 61.5 | 42.6 | 0.57 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Max RH / CO₂ (V9 + C2) | supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms | Max RH / CO₂ (central demand control) | 98.8 | 98.8 | 61.8 | 44.4 | 0.55 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Central hall, Max RH / CO₂ (V5 + C2) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Max RH / CO₂ (central demand control) | 98.9 | 98.6 | 62.1 | 50.9 | 0.53 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Cascade, bedrooms supplied, Continuous (V8 + C1) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Continuous (constant flow, 100 % design flow) | 98.6 | 99.2 | 61.8 | 55.8 | 0.48 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Continuous (V1.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 98.9 | 98.9 | 61.7 | 58.5 | 0.50 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, Continuous (V1.1 + C1) | supply in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 99.6 | 98.7 | 61.8 | 61.2 | 0.49 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Continuous (V9 + C1) | supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms | Continuous (constant flow, 100 % design flow) | 99.0 | 98.6 | 61.9 | 62.8 | 0.47 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, second unit for the rear extension, Continuous (V1.3 + C1) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Continuous (constant flow, 100 % design flow) | 100.0 | 98.7 | 62.0 | 63.7 | 0.49 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Central hall, Continuous (V5 + C1) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Continuous (constant flow, 100 % design flow) | 99.0 | 98.4 | 62.3 | 76.5 | 0.46 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, second unit for the rear extension, Local control (V1.3 + C4) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Local control (room-level demand control) | 99 | 99 | 62 | 31 | 0.56 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Conventional, standard layout, Local control (V1.1 + C4) | supply in the dry rooms, exhaust in the wet rooms | Local control (room-level demand control) | 99 | 98 | 62 | 31 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Local control (V1.2 + C4) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Local control (room-level demand control) | 98 | 99 | 62 | 31 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Central hall, Local control (V5 + C4) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 98 | 98 | 62 | 31 | 0.59 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Cascade, bedrooms supplied, Local control (V8 + C4) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Local control (room-level demand control) | 97 | 99 | 62 | 32 | 0.60 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Conventional, second unit for the rear extension, 2-zone control (V1.3 + C3) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | 2-zone control (two-zone demand control) | 100 | 99 | 61 | 40 | 0.56 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, second unit for the rear extension, Max RH / CO₂ (V1.3 + C2) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Max RH / CO₂ (central demand control) | 100 | 99 | 62 | 40 | 0.58 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, 2-zone control (V1.2 + C3) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | 2-zone control (two-zone demand control) | 97 | 99 | 61 | 41 | 0.54 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade, bedrooms supplied, Max RH / CO₂ (V8 + C2) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Max RH / CO₂ (central demand control) | 98 | 99 | 62 | 41 | 0.54 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, 2-zone control (V1.1 + C3) | supply in the dry rooms, exhaust in the wet rooms | 2-zone control (two-zone demand control) | 99 | 99 | 61 | 42 | 0.54 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Max RH / CO₂ (V1.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 99 | 99 | 62 | 42 | 0.56 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, Max RH / CO₂ (V1.1 + C2) | supply in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 99 | 99 | 61 | 43 | 0.57 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Max RH / CO₂ (V9 + C2) | supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms | Max RH / CO₂ (central demand control) | 99 | 99 | 62 | 44 | 0.55 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Central hall, Max RH / CO₂ (V5 + C2) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Max RH / CO₂ (central demand control) | 99 | 99 | 62 | 51 | 0.53 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade, bedrooms supplied, Continuous (V8 + C1) | supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms | Continuous (constant flow, 100 % design flow) | 99 | 99 | 62 | 56 | 0.48 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Continuous (V1.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 99 | 99 | 62 | 58 | 0.50 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, Continuous (V1.1 + C1) | supply in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 100 | 99 | 62 | 61 | 0.49 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Continuous (V9 + C1) | supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms | Continuous (constant flow, 100 % design flow) | 99 | 99 | 62 | 63 | 0.47 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, second unit for the rear extension, Continuous (V1.3 + C1) | as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen) | Continuous (constant flow, 100 % design flow) | 100 | 99 | 62 | 64 | 0.49 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Central hall, Continuous (V5 + C1) | supply only in the hallway, by a fan; exhaust in all rooms, dry and wet | Continuous (constant flow, 100 % design flow) | 99 | 98 | 62 | 77 | 0.46 | mould-safe with the junctions of this envelope | – |
 
 #### Mechanical exhaust with trickle vents: Middle-class townhouse, new windows, façade insulated inside (RB3), q50 = 6.2 m³/(h·m²)
 
@@ -198,13 +198,13 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 - **Needs**: exhaust ducts, and trickle vents as supply openings in the façade or the hallway
 - **Effect on the façade**: The trickle vents need openings in the façade or the windows. Vents built into existing roller shutter boxes avoid cutting the brickwork or the window frames, so they can also suit a higher heritage value (D3.5 Sec. 7.2.2).
 - 3 of 5 combinations meet CO₂ and comfort, 2 need extra emitter capacity.
-- Primary energy of those: 56.0–81.5 kWh/(m²·year).
+- Primary energy of those: 56–81 kWh/(m²·year).
 - Failures: comfort in 2.
 
 **Airflow principles**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort, none mould-safe; 2 fail comfort, 56.0 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 2 mould-safe, 81.1–81.5 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort, none mould-safe; 2 fail comfort, 56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 2 mould-safe, 81 kWh/(m²·year).
 
 **Control strategies**
 
@@ -221,11 +221,11 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Central hall, Local control (V4 + C4) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 97.8 | 97.0 | 65.0 | 56.0 | 0.57 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Continuous (V7 + C1) | supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms | Continuous (constant flow, 100 % design flow) | 96.7 | 99.2 | 63.9 | 81.1 | 0.46 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Local control (V7 + C4) | supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms | Local control (room-level demand control) | 98.3 | 98.4 | 65.1 | 81.5 | 0.56 | mould-safe with the junctions of this envelope | – |
-| fails comfort only (existing radiators) | Central hall, Max RH / CO₂ (V4 + C2) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Max RH / CO₂ (central demand control) | 98.6 | 96.4 | 65.5 | >75.6 | 0.54 | mould-safe with the junctions of this envelope | comfort 96.4 % < 97 % |
-| fails comfort only (existing radiators) | Central hall, Continuous (V4 + C1) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Continuous (constant flow, 100 % design flow) | 98.8 | 95.8 | 65.8 | >96.5 | 0.46 | mould-safe with the junctions of this envelope | comfort 95.8 % < 97 % |
+| meets CO₂ and comfort | Central hall, Local control (V4 + C4) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 98 | 97 | 65 | 56 | 0.57 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Continuous (V7 + C1) | supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms | Continuous (constant flow, 100 % design flow) | 97 | 99 | 64 | 81 | 0.46 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade reversed, bedrooms extracted, Local control (V7 + C4) | supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms | Local control (room-level demand control) | 98 | 98 | 65 | 81 | 0.56 | mould-safe with the junctions of this envelope | – |
+| fails comfort only (existing radiators) | Central hall, Max RH / CO₂ (V4 + C2) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Max RH / CO₂ (central demand control) | 99 | 96 | 66 | >76 | 0.54 | mould-safe with the junctions of this envelope | comfort 96 % < 97 % |
+| fails comfort only (existing radiators) | Central hall, Continuous (V4 + C1) | supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet | Continuous (constant flow, 100 % design flow) | 99 | 96 | 66 | >96 | 0.46 | mould-safe with the junctions of this envelope | comfort 96 % < 97 % |
 
 ### New windows, façade not insulated (RB2), q50 ≈ 6.2 m³/(h·m²)
 
@@ -255,15 +255,15 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 - **Needs**: a central unit and supply and exhaust ducts to the rooms
 - **Effect on the façade**: It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1).
 - Possible, but not simulated with this envelope in D3.5, so there are no results for it here.
-- Indication, the same building with RB3: 20 of 20 meet CO₂ and comfort, 31.0–76.5 kWh/(m²·year) (new windows, façade insulated inside).
+- Indication, the same building with RB3: 20 of 20 meet CO₂ and comfort, 31–77 kWh/(m²·year) (new windows, façade insulated inside).
 - The airtightness and the windows are assumed to be the same as with RB3; the front façade wall is not insulated here. Expect a somewhat higher energy use and less margin on comfort than with RB3, so check the capacity of the radiators. The mould results of RB3 do not apply to the uninsulated wall: check its junctions. HV3.2 also protects parts of the interior, so duct routes need care.
 
 **Airflow principles, as simulated with RB3**
 
-- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 32.3–55.8 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 44.4–62.8 kWh/(m²·year).
+- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 31–64 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 31–77 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 32–56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 44–63 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
 
@@ -287,13 +287,13 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 - **Needs**: exhaust ducts, and trickle vents as supply openings in the façade or the hallway
 - **Effect on the façade**: The trickle vents need openings in the façade or the windows. Vents built into existing roller shutter boxes avoid cutting the brickwork or the window frames, so they can also suit a higher heritage value (D3.5 Sec. 7.2.2).
 - Possible, but not simulated with this envelope in D3.5, so there are no results for it here.
-- Indication, the same building with RB3: 3 of 5 meet CO₂ and comfort; 2 fail comfort, 56.0–81.5 kWh/(m²·year) (new windows, façade insulated inside).
+- Indication, the same building with RB3: 3 of 5 meet CO₂ and comfort; 2 fail comfort, 56–81 kWh/(m²·year) (new windows, façade insulated inside).
 - The airtightness and the windows are assumed to be the same as with RB3; the front façade wall is not insulated here. Expect a somewhat higher energy use and less margin on comfort than with RB3, so check the capacity of the radiators. The mould results of RB3 do not apply to the uninsulated wall: check its junctions. HV3.2 also protects parts of the interior, so duct routes need care.
 
 **Airflow principles, as simulated with RB3**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort; 2 fail comfort, 56.0 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 81.1–81.5 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort; 2 fail comfort, 56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 81 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
 
@@ -320,12 +320,12 @@ The lightest of the three Belgian renovation baselines: the street side stays as
 - 4 of 4 combinations meet CO₂ and comfort.
 - D3.5 simulated only “Mechanical exhaust, supply by infiltration” with this envelope. The other systems are not excluded: they are shown with a dashed edge, with the results of RB3 as an indication. Decentralised ventilation units are shown only for HV3.1: every unit needs an opening in the highly valuable façade of the other heritage values.
 - Requirements: CO₂ Cat. II ≥ 95 % and comfort ≥ 97 % of the occupied hours.
-- Humidity (RH90, reported only): 65.3–65.7 %, above 80 % in 0 of 4 combinations.
-- Lowest energy: Infiltration, exhaust along the whole rear, Max RH / CO₂, windows closed (V12.1 (T) + C2), 93.6 kWh/(m²·year), Mechanical exhaust, supply by infiltration.
+- Humidity (RH90, reported only): 65–66 %, above 80 % in 0 of 4 combinations.
+- Lowest energy: 94 kWh/(m²·year) with Infiltration, exhaust along the whole rear, Max RH / CO₂, windows closed (V12.1 (T) + C2).
 - Mould, with the junctions of this envelope: none of the 4 combinations that meet CO₂ and comfort is mould-safe in every zone that was assessed; improve the junctions first.
-- Least demanding for the junctions: Infiltration, exhaust along the whole rear, Continuous, windows open in winter (V12.1 (F) + C1) (needs f ≥ 0.43, 118.1 kWh/(m²·year)).
+- Least demanding for the junctions: Infiltration, exhaust along the whole rear, Continuous, windows open in winter (V12.1 (F) + C1) (needs f ≥ 0.43, 118 kWh/(m²·year)).
 - To lower the f a room needs: D3.5 Annex E gives design charts and look-up tables of the airflow per f-value and room type (full data set on Zenodo, DOI to come).
-- Control strategy: Max RH / CO₂ (C2) is cheapest in 2 of 2 concepts.
+- Control strategy: lowest energy with Max RH / CO₂ (C2) in 2 of 2 concepts.
 
 **Where to find more**
 
@@ -344,11 +344,11 @@ Fans extract air at the rear of the building and in the wet rooms. The underpres
 - **Needs**: exhaust ducts in the rooms at the rear and the wet rooms
 - **Effect on the façade**: It leaves the front façade as it is, without supply openings, and relies on its leaks for fresh air (D3.5 Sec. 7.2.7).
 - 4 of 4 combinations meet CO₂ and comfort.
-- Primary energy of those: 93.6–118.1 kWh/(m²·year).
+- Primary energy of those: 94–118 kWh/(m²·year).
 
 **Airflow principles**
 
-- **Infiltration, exhaust along the whole rear (V12)**: Exhaust in all rooms at the rear and in the wet rooms; fresh air leaks in through the front façade and crosses the house. In this building: exhaust in all rooms along the back façade; fresh air leaks in through the front façade. 4 of 4 meet CO₂ and comfort, none mould-safe, 93.6–118.1 kWh/(m²·year).
+- **Infiltration, exhaust along the whole rear (V12)**: Exhaust in all rooms at the rear and in the wet rooms; fresh air leaks in through the front façade and crosses the house. In this building: exhaust in all rooms along the back façade; fresh air leaks in through the front façade. 4 of 4 meet CO₂ and comfort, none mould-safe, 94–118 kWh/(m²·year).
 
 **Control strategies**
 
@@ -363,10 +363,10 @@ Fans extract air at the rear of the building and in the wet rooms. The underpres
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Max RH / CO₂, windows closed (V12.1 (T) + C2) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows closed in winter | Max RH / CO₂ (central demand control) | 98.8 | 98.7 | 65.3 | 93.6 | 0.49 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Max RH / CO₂, windows open in winter (V12.1 (F) + C2) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows opened in winter | Max RH / CO₂ (central demand control) | 98.7 | 98.5 | 65.3 | 99.9 | 0.48 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Continuous, windows closed (V12.1 (T) + C1) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows closed in winter | Continuous (constant flow, 100 % design flow) | 99.0 | 98.3 | 65.7 | 110.4 | 0.46 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Continuous, windows open in winter (V12.1 (F) + C1) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows opened in winter | Continuous (constant flow, 100 % design flow) | 99.0 | 97.9 | 65.7 | 118.1 | 0.43 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Max RH / CO₂, windows closed (V12.1 (T) + C2) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows closed in winter | Max RH / CO₂ (central demand control) | 99 | 99 | 65 | 94 | 0.49 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Max RH / CO₂, windows open in winter (V12.1 (F) + C2) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows opened in winter | Max RH / CO₂ (central demand control) | 99 | 98 | 65 | 100 | 0.48 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Continuous, windows closed (V12.1 (T) + C1) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows closed in winter | Continuous (constant flow, 100 % design flow) | 99 | 98 | 66 | 110 | 0.46 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Infiltration, exhaust along the whole rear, Continuous, windows open in winter (V12.1 (F) + C1) | exhaust in all rooms along the back façade; fresh air leaks in through the front façade; windows opened in winter | Continuous (constant flow, 100 % design flow) | 99 | 98 | 66 | 118 | 0.43 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
 
 #### Central ventilation with heat recovery: Middle-class townhouse, original windows kept, façade not insulated (RB1), q50 = 12.8 m³/(h·m²)
 
@@ -377,15 +377,15 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 - **Needs**: a central unit and supply and exhaust ducts to the rooms
 - **Effect on the façade**: It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1).
 - Possible, but not simulated with this envelope in D3.5, so there are no results for it here.
-- Indication, the same building with RB3: 20 of 20 meet CO₂ and comfort, 31.0–76.5 kWh/(m²·year) (new windows, façade insulated inside).
+- Indication, the same building with RB3: 20 of 20 meet CO₂ and comfort, 31–77 kWh/(m²·year) (new windows, façade insulated inside).
 - Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Mould: the front junctions keep f = 0.24–0.40 here, while every option below needs f = 0.43 or more, so improve them first: ventilation alone cannot make up for an uninsulated front façade (D3.5 Chapter 10). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care.
 
 **Airflow principles, as simulated with RB3**
 
-- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 31.0–63.7 kWh/(m²·year).
-- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 31.5–76.5 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 32.3–55.8 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 44.4–62.8 kWh/(m²·year).
+- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate); second unit for the rear extension (as the standard layout, with a second unit on the roof of the rear extension (office, WC, kitchen)). 12 of 12 meet CO₂ and comfort, 31–64 kWh/(m²·year).
+- **Central hall (V5)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, by a fan; exhaust in all rooms, dry and wet. 3 of 3 meet CO₂ and comfort, 31–77 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and the office; exhaust in the other dry rooms and the wet rooms. 3 of 3 meet CO₂ and comfort, 32–56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V9)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 44–63 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
 
@@ -410,12 +410,12 @@ Small units in the rooms bring in fresh air and extract stale air through the fa
 - **Effect on the façade**: Every unit needs an opening in the façade with a grille outside, which weighs heavily on a protected façade. In return it avoids ducts through the interior (D3.5 Sec. 7.2.6).
 - Only for HV3.1. Left out for HV2: every unit needs an opening in the highly valuable façade.
 - Possible, but not simulated with this envelope in D3.5, so there are no results for it here.
-- Indication, the same building with RB3: 2 of 2 meet CO₂ and comfort, 33.2–80.8 kWh/(m²·year) (new windows, façade insulated inside).
+- Indication, the same building with RB3: 2 of 2 meet CO₂ and comfort, 33–81 kWh/(m²·year) (new windows, façade insulated inside).
 - Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Mould: the front junctions keep f = 0.24–0.40 here, while every option below needs f = 0.43 or more, so improve them first: ventilation alone cannot make up for an uninsulated front façade (D3.5 Chapter 10). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care.
 
 **Airflow principles, as simulated with RB3**
 
-- **Simultaneous supply and exhaust (V14)**: Each unit supplies and extracts at the same time through a heat exchanger, so it recovers more heat than an alternating unit. In this building: room units that supply and exhaust at the same time, with heat recovery. 2 of 2 meet CO₂ and comfort, 33.2–80.8 kWh/(m²·year).
+- **Simultaneous supply and exhaust (V14)**: Each unit supplies and extracts at the same time through a heat exchanger, so it recovers more heat than an alternating unit. In this building: room units that supply and exhaust at the same time, with heat recovery. 2 of 2 meet CO₂ and comfort, 33–81 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
 
@@ -437,13 +437,13 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 - **Needs**: exhaust ducts, and trickle vents as supply openings in the façade or the hallway
 - **Effect on the façade**: The trickle vents need openings in the façade or the windows. Vents built into existing roller shutter boxes avoid cutting the brickwork or the window frames, so they can also suit a higher heritage value (D3.5 Sec. 7.2.2).
 - Possible, but not simulated with this envelope in D3.5, so there are no results for it here.
-- Indication, the same building with RB3: 3 of 5 meet CO₂ and comfort; 2 fail comfort, 56.0–81.5 kWh/(m²·year) (new windows, façade insulated inside).
+- Indication, the same building with RB3: 3 of 5 meet CO₂ and comfort; 2 fail comfort, 56–81 kWh/(m²·year) (new windows, façade insulated inside).
 - Expect a higher energy use with this envelope: without ventilation system, the building uses 74 kWh/(m²·year) here against 37 with the RB3 renovation (D3.5 Sec. 7.5.1, 8.2.3). Mould: the front junctions keep f = 0.24–0.40 here, while every option below needs f = 0.43 or more, so improve them first: ventilation alone cannot make up for an uninsulated front façade (D3.5 Chapter 10). Check the capacity of the radiators. HV2 and HV3.1 also protect parts of the interior, so duct routes need care.
 
 **Airflow principles, as simulated with RB3**
 
-- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort; 2 fail comfort, 56.0 kWh/(m²·year).
-- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 81.1–81.5 kWh/(m²·year).
+- **Central hall (V4)**: Fresh air enters only in the central hallway. Every room has an exhaust and draws its fresh air from the hallway. Unused chimney flues can serve as exhaust ducts. In this building: supply only in the hallway, through trickle vents; exhaust in all rooms, dry and wet. 1 of 3 meet CO₂ and comfort; 2 fail comfort, 56 kWh/(m²·year).
+- **Cascade reversed, bedrooms extracted (V7)**: The cascade the other way round: fresh air enters the living room, office and hallways and is extracted from the bedrooms and wet rooms. In this building: supply in the salon, office and upper hallways, through trickle vents; exhaust in the bedrooms and wet rooms. 2 of 2 meet CO₂ and comfort, 81 kWh/(m²·year).
 
 **Control strategies, as simulated with RB3**
 
@@ -487,7 +487,7 @@ The most common situation for Belgian townhouses: a highly valuable street faça
 - **Typical for**: all four Belgian archetypes; most buildings in the Flemish built heritage inventory
 - 10 of 18 combinations meet CO₂ and comfort, 8 need extra emitter capacity.
 - Leads to the envelope Front façade not insulated (RB2), q50 = 5.2 m³/(h·m²).
-- Decentralised ventilation units were simulated with this envelope too (combinations that meet CO₂ and comfort: 1 of 1), but they are left out here: every unit needs an opening in the highly valuable façade.
+- Decentralised ventilation units were simulated with this envelope too (combinations that meet CO₂ and comfort: 2 of 2), but they are left out here: every unit needs an opening in the highly valuable façade.
 
 **Where to find more**
 
@@ -506,17 +506,18 @@ The middle one of the three Belgian renovation baselines: all windows are new, t
 - **Floor above the basement**: not insulated, because the bedrooms of the first apartment are in the basement
 - **Leakage per façade**: the front stays leakier than the rear: v50 = 9.3 against 2.2 m³/(h·m²)
 - **Airtightness**: q50 = 5.2 m³/(h·m²), n50 = 1.41 h⁻¹. Airtight envelope: the fresh-air supply must be organised, by mechanical supply or trickle vents.
-- **Without ventilation system**: 54.5 kWh/(m²·year) of primary energy, with windows opened by hand; this misses the CO₂ requirement
+- **Without ventilation system**: 55 kWh/(m²·year) of primary energy, with windows opened by hand; this misses the CO₂ requirement
 - 10 of 18 combinations meet CO₂ and comfort, 8 need extra emitter capacity.
 - Requirements: CO₂ Cat. II ≥ 95 % and comfort ≥ 97 % of the occupied hours.
 - The ground-floor apartment, with its bedrooms in the basement, is not counted for thermal comfort, and its basement rooms are not counted for mould. The model gives these rooms too little heat: comfort is insufficient there in every simulation (without ventilation system, 60 % of the time), and the f they need exceeds the range in every combination. The results therefore say nothing about comfort or mould in those rooms (D3.5 Sec. 8.1.1.2 and Chapter 10).
-- Humidity (RH90, reported only): 76.9–83.1 %, above 80 % in 11 of 18 combinations (high humidity: see Section 8.1 of D3.5 for this archetype; the value comes from the ground-floor apartment, which has its bedrooms in the basement).
-- Lowest energy: Conventional, standard layout, Local control (V1.1 + C4), 54.9 kWh/(m²·year), Central ventilation with heat recovery.
+- Humidity (RH90, reported only): 77–83 %, above 80 % in 6 of 18 combinations (high humidity: see Section 8.1 of D3.5 for this archetype; the value comes from the ground-floor apartment, which has its bedrooms in the basement).
+- Lowest energy: 55 kWh/(m²·year) with Conventional, standard layout, Local control (V1.1 + C4); Conventional, office as exhaust room, Local control (V1.2 + C4); Cascade, bedrooms supplied, Local control (V8 + C4).
 - Mould, with the junctions of this envelope: 9 of the 10 combinations that meet CO₂ and comfort are mould-safe in every zone that was assessed.
-- Least demanding for the junctions: Conventional, standard layout, Continuous (V1.1 + C1) (needs f ≥ 0.38, 78.2 kWh/(m²·year)).
+- Lowest energy of the mould-safe ones: 55 kWh/(m²·year) with Conventional, standard layout, Local control (V1.1 + C4); Conventional, office as exhaust room, Local control (V1.2 + C4).
+- Least demanding for the junctions: Conventional, office as exhaust room, Continuous (V1.2 + C1) (needs f ≥ 0.38, 76 kWh/(m²·year)).
 - To lower the f a room needs: D3.5 Annex E gives design charts and look-up tables of the airflow per f-value and room type (full data set on Zenodo, DOI to come).
-- Control strategy: Local control (C4) is cheapest in 3 of 3 concepts.
-- Decentralised ventilation units were simulated with this envelope too (combinations that meet CO₂ and comfort: 1 of 1), but they are left out here: every unit needs an opening in the highly valuable façade.
+- Control strategy: lowest energy with Local control (C4) in 3 of 3 concepts.
+- Decentralised ventilation units were simulated with this envelope too (combinations that meet CO₂ and comfort: 2 of 2), but they are left out here: every unit needs an opening in the highly valuable façade.
 
 **Where to find more**
 
@@ -534,13 +535,13 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 - **Needs**: a central unit and supply and exhaust ducts to the rooms
 - **Effect on the façade**: It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1).
 - 10 of 10 combinations meet CO₂ and comfort.
-- Primary energy of those: 54.9–78.2 kWh/(m²·year).
+- Primary energy of those: 55–78 kWh/(m²·year).
 - The ground-floor apartment, with its bedrooms in the basement, is not counted for thermal comfort, and its basement rooms are not counted for mould. The model gives these rooms too little heat: comfort is insufficient there in every simulation (without ventilation system, 60 % of the time), and the f they need exceeds the range in every combination. The results therefore say nothing about comfort or mould in those rooms (D3.5 Sec. 8.1.1.2 and Chapter 10).
 
 **Airflow principles**
 
-- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate). 8 of 8 meet CO₂ and comfort, 8 mould-safe, 54.9–78.2 kWh/(m²·year).
-- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 2 of 2 meet CO₂ and comfort, 1 mould-safe, 55.0–75.6 kWh/(m²·year).
+- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: standard layout (supply in the dry rooms, exhaust in the wet rooms); office as exhaust room (as the standard layout, but the office is an exhaust room, which lowers the design flow rate). 8 of 8 meet CO₂ and comfort, 8 mould-safe, 55–78 kWh/(m²·year).
+- **Cascade, bedrooms supplied (V8)**: Fresh air first passes the bedrooms and then, through the hallway, the living rooms, where it is extracted. In this building: supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout. 2 of 2 meet CO₂ and comfort, 1 mould-safe, 55–76 kWh/(m²·year).
 
 **Control strategies**
 
@@ -558,16 +559,16 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Conventional, standard layout, Local control (V1.1 + C4) | supply in the dry rooms, exhaust in the wet rooms | Local control (room-level demand control) | 98.5 | 99.2 | 83.1 (high humidity) | 54.9 | 0.52 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Cascade, bedrooms supplied, Local control (V8 + C4) | supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Local control (room-level demand control) | 98.3 | 99.3 | 79.6 | 55.0 | 0.53 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Local control (V1.2 + C4) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Local control (room-level demand control) | 98.5 | 99.2 | 82.6 (high humidity) | 55.2 | 0.52 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, 2-zone control (V1.1 + C3) | supply in the dry rooms, exhaust in the wet rooms | 2-zone control (two-zone demand control) | 98.8 | 99.3 | 80.9 (high humidity) | 61.1 | 0.45 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, 2-zone control (V1.2 + C3) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | 2-zone control (two-zone demand control) | 98.8 | 99.2 | 80.7 (high humidity) | 61.5 | 0.45 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Max RH / CO₂ (V1.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 98.3 | 99.2 | 80.4 (high humidity) | 64.8 | 0.43 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, Max RH / CO₂ (V1.1 + C2) | supply in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 98.3 | 99.2 | 80.6 (high humidity) | 65.7 | 0.43 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Cascade, bedrooms supplied, Continuous (V8 + C1) | supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Continuous (constant flow, 100 % design flow) | 98.6 | 99.5 | 76.9 | 75.6 | 0.39 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, office as exhaust room, Continuous (V1.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 98.9 | 99.3 | 79.9 | 76.4 | 0.38 | mould-safe with the junctions of this envelope | – |
-| meets CO₂ and comfort | Conventional, standard layout, Continuous (V1.1 + C1) | supply in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 98.9 | 99.2 | 80.1 (high humidity) | 78.2 | 0.38 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, Local control (V1.1 + C4) | supply in the dry rooms, exhaust in the wet rooms | Local control (room-level demand control) | 99 | 99 | 83 (high humidity) | 55 | 0.52 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Local control (V1.2 + C4) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Local control (room-level demand control) | 98 | 99 | 83 (high humidity) | 55 | 0.52 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade, bedrooms supplied, Local control (V8 + C4) | supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Local control (room-level demand control) | 98 | 99 | 80 | 55 | 0.53 | with the junctions of this envelope, at least one zone is not mould-safe († in D3.5) | – |
+| meets CO₂ and comfort | Conventional, standard layout, 2-zone control (V1.1 + C3) | supply in the dry rooms, exhaust in the wet rooms | 2-zone control (two-zone demand control) | 99 | 99 | 81 (high humidity) | 61 | 0.45 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, 2-zone control (V1.2 + C3) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | 2-zone control (two-zone demand control) | 99 | 99 | 81 (high humidity) | 62 | 0.45 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Max RH / CO₂ (V1.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 98 | 99 | 80 | 65 | 0.43 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, Max RH / CO₂ (V1.1 + C2) | supply in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 98 | 99 | 81 (high humidity) | 66 | 0.43 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, office as exhaust room, Continuous (V1.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 99 | 99 | 80 | 76 | 0.38 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Cascade, bedrooms supplied, Continuous (V8 + C1) | supply in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Continuous (constant flow, 100 % design flow) | 99 | 99 | 77 | 76 | 0.39 | mould-safe with the junctions of this envelope | – |
+| meets CO₂ and comfort | Conventional, standard layout, Continuous (V1.1 + C1) | supply in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 99 | 99 | 80 | 78 | 0.38 | mould-safe with the junctions of this envelope | – |
 
 #### Mechanical exhaust with trickle vents: Multi-family townhouse, front façade not insulated (RB2), q50 = 5.2 m³/(h·m²)
 
@@ -602,14 +603,14 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Local control (V6 + C4) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Local control (room-level demand control) | 99.3 | 95.7 | 80.2 (high humidity) | >80.8 | 0.47 | mould-safe with the junctions of this envelope | comfort 95.7 % < 97 % |
-| fails comfort only (existing radiators) | Central hall, Local control (V4 + C4) | supply only in the entrance hall, by natural supply; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 97.1 | 95.0 | 83.0 (high humidity) | >88.2 | 0.61 | mould-safe with the junctions of this envelope | comfort 95.0 % < 97 % |
-| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Max RH / CO₂ (V6 + C2) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Max RH / CO₂ (central demand control) | 98.9 | 95.0 | 79.8 | >89.9 | 0.41 | mould-safe with the junctions of this envelope | comfort 95.0 % < 97 % |
-| fails comfort only (existing radiators) | Conventional, office as exhaust room, Max RH / CO₂ (V2.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 95.9 | 95.2 | 80.4 (high humidity) | >94.9 | 0.40 | mould-safe with the junctions of this envelope | comfort 95.2 % < 97 % |
-| fails comfort only (existing radiators) | Conventional, standard layout, Max RH / CO₂ (V2.1 + C2) | trickle vents in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 96.2 | 95.2 | 80.3 (high humidity) | >95.7 | 0.40 | mould-safe with the junctions of this envelope | comfort 95.2 % < 97 % |
-| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Continuous (V6 + C1) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Continuous (constant flow, 100 % design flow) | 98.9 | 94.0 | 79.4 | >107.2 | 0.37 | mould-safe with the junctions of this envelope | comfort 94.0 % < 97 % |
-| fails comfort only (existing radiators) | Conventional, office as exhaust room, Continuous (V2.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 95.9 | 94.3 | 80.0 | >108.4 | 0.36 | mould-safe with the junctions of this envelope | comfort 94.3 % < 97 % |
-| fails comfort only (existing radiators) | Conventional, standard layout, Continuous (V2.1 + C1) | trickle vents in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 96.2 | 94.4 | 79.9 | >109.8 | 0.36 | mould-safe with the junctions of this envelope | comfort 94.4 % < 97 % |
+| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Local control (V6 + C4) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Local control (room-level demand control) | 99 | 96 | 80 | >81 | 0.47 | mould-safe with the junctions of this envelope | comfort 96 % < 97 % |
+| fails comfort only (existing radiators) | Central hall, Local control (V4 + C4) | supply only in the entrance hall, by natural supply; exhaust in all rooms, dry and wet | Local control (room-level demand control) | 97 | 95 | 83 (high humidity) | >88 | 0.61 | mould-safe with the junctions of this envelope | comfort 95 % < 97 % |
+| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Max RH / CO₂ (V6 + C2) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Max RH / CO₂ (central demand control) | 99 | 95 | 80 | >90 | 0.41 | mould-safe with the junctions of this envelope | comfort 95 % < 97 % |
+| fails comfort only (existing radiators) | Conventional, office as exhaust room, Max RH / CO₂ (V2.2 + C2) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Max RH / CO₂ (central demand control) | 96 | 95 | 80 | >95 | 0.40 | mould-safe with the junctions of this envelope | comfort 95 % < 97 % |
+| fails comfort only (existing radiators) | Conventional, standard layout, Max RH / CO₂ (V2.1 + C2) | trickle vents in the dry rooms, exhaust in the wet rooms | Max RH / CO₂ (central demand control) | 96 | 95 | 80 | >96 | 0.40 | mould-safe with the junctions of this envelope | comfort 95 % < 97 % |
+| fails comfort only (existing radiators) | Cascade, bedrooms supplied, Continuous (V6 + C1) | trickle vents in the bedrooms and office, exhaust in all other living spaces (first apartment); upper floors as the standard layout | Continuous (constant flow, 100 % design flow) | 99 | 94 | 79 | >107 | 0.37 | mould-safe with the junctions of this envelope | comfort 94 % < 97 % |
+| fails comfort only (existing radiators) | Conventional, office as exhaust room, Continuous (V2.2 + C1) | as the standard layout, but the office is an exhaust room, which lowers the design flow rate | Continuous (constant flow, 100 % design flow) | 96 | 94 | 80 | >108 | 0.36 | mould-safe with the junctions of this envelope | comfort 94 % < 97 % |
+| fails comfort only (existing radiators) | Conventional, standard layout, Continuous (V2.1 + C1) | trickle vents in the dry rooms, exhaust in the wet rooms | Continuous (constant flow, 100 % design flow) | 96 | 94 | 80 | >110 | 0.36 | mould-safe with the junctions of this envelope | comfort 94 % < 97 % |
 
 ## Wooden apartment building (EE-A1)
 
@@ -628,7 +629,7 @@ A timber apartment building from the historic districts of Estonian towns, built
 - D5.1 Case-study selection at building and neighbourhood levels: Sec. 4.3.1 (‘Lender’ type) and 4.3.2 (‘Tallinn’ type): history, façades and floor plans (https://doi.org/10.5281/zenodo.15365503)
 - D5.4 Baseline scenarios: Sec. 5.2 and 5.4: the Estonian archetypes and their state before renovation (https://doi.org/10.5281/zenodo.15656309)
 
-> Compared with the original state, the heat need of the building rises by 33 % with mechanical exhaust, 27 % with room units and Continuous control, 14 % with room units and wet-room demand control, and 5.4 % with a flat unit with heat recovery (internal doors open). Room units lose most of their advantage because the WC and bathroom exhaust draws in unheated outdoor air; demand control of that exhaust halves the increase. *(D3.5 Sec. 8.4.4)*
+> Compared with the original state, the heat need of the building rises by 33 % with mechanical exhaust, 27 % with room units and Continuous control, 14 % with room units and wet-room demand control, and 5 % with a flat unit with heat recovery (internal doors open). Room units lose most of their advantage because the WC and bathroom exhaust draws in unheated outdoor air; demand control of that exhaust halves the increase. *(D3.5 Sec. 8.4.4)*
 > Local control of the flat unit gives the lowest ventilation energy, but with closed internal doors it misses the CO₂ target at a control range of 800 → 1 000 ppm, so it is not listed. Its set points must suit the bedroom limit of 950 ppm. *(D3.5 Sec. 8.4.4, Chapter 11)*
 > Energy here (‡) is the primary energy of the ventilation energy relative to the original state: the heat need of the concept minus that of the original ventilation, plus fan electricity, per heated floor area, with closed internal doors, the building gas boiler (about 1.03 kWh of primary energy per kWh of heat) and the Estonian weighting factors (natural gas 1.0, electricity 2.0). It is not the total primary energy of the Belgian cases: compare it between Estonian concepts, not with other archetypes. Heritage values are given per concept. *(D3.5 Annex B.2, notes on Estonia)*
 
@@ -699,12 +700,12 @@ The original envelope, without renovation: timber walls, the original type of do
 - Requirements: CO₂ Cat. II ≥ 95 % of the occupied hours.
 - The CO₂ limits are the same as in the Belgian cases. All values are for closed internal doors and four persons.
 - Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases.
-- Humidity (RH90, reported only): 57.1–58.5 %, above 80 % in 0 of 4 combinations.
+- Humidity (RH90, reported only): 57–59 %, above 80 % in 0 of 4 combinations.
 - ᵃ The critical f excludes the bathroom: it is that of the kitchen, on the exterior wall. The bathroom is an interior room and is not mould-safe in any option: because of humidity peaks it needs f > 1.00 in all variants, which no junction reaches, so improving the junctions cannot solve it.
-- Lowest energy: Conventional, Continuous (V1 + C1), 17.7 ‡ kWh/(m²·year), Central ventilation with heat recovery.
+- Lowest energy: 18 ‡ kWh/(m²·year) with Conventional, Continuous (V1 + C1).
 - Mould, with the junctions of this envelope: none of the 4 combinations that meet CO₂ and comfort is mould-safe in every zone that was assessed.
 - To lower the f a room needs: D3.5 Annex E gives design charts and look-up tables of the airflow per f-value and room type (full data set on Zenodo, DOI to come).
-- Control strategy: Wet-room demand (C5) is cheapest in 1 of 1 concepts.
+- Control strategy: lowest energy with Wet-room demand (C5) in 1 of 1 concepts.
 
 **Where to find more**
 
@@ -723,12 +724,12 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 - **Needs**: a central unit and supply and exhaust ducts to the rooms
 - **Effect on the façade**: It leaves the front façade untouched. The limit is the interior: the ducts need a route, for example through unused chimneys, with the unit in the attic and, if needed, a second unit on the roof of the rear extension (D3.5 Sec. 7.2.1).
 - 1 of 1 combinations meet CO₂ and comfort.
-- Primary energy of those: 17.7 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
+- Primary energy of those: 18 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
 - Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases.
 
 **Airflow principles**
 
-- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: one unit for the flat, supply in the living room and bedrooms, exhaust in the kitchen, bathroom and WC. 1 of 1 meet CO₂ and comfort, none mould-safe, 17.7 kWh/(m²·year).
+- **Conventional (V1)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: one unit for the flat, supply in the living room and bedrooms, exhaust in the kitchen, bathroom and WC. 1 of 1 meet CO₂ and comfort, none mould-safe, 18 kWh/(m²·year).
 
 **Control strategies**
 
@@ -743,7 +744,7 @@ One fan supplies fresh air and another extracts stale air. Both airstreams pass 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Conventional, Continuous (V1 + C1) | one unit for the flat, supply in the living room and bedrooms, exhaust in the kitchen, bathroom and WC | Continuous (constant flow, 100 % design flow) | 97.3 | 95.3 | 57.1 | 17.7 ‡ | 0.61 | the bathroom (an interior room) is not mould-safe in any option | – |
+| meets CO₂ and comfort | Conventional, Continuous (V1 + C1) | one unit for the flat, supply in the living room and bedrooms, exhaust in the kitchen, bathroom and WC | Continuous (constant flow, 100 % design flow) | 97 | 95 | 57 | 18 ‡ | 0.61 | the bathroom (an interior room) is not mould-safe in any option | – |
 
 #### Decentralised ventilation units: Wooden apartment building, unrenovated (as built), q50 = 6 m³/(h·m²)
 
@@ -754,12 +755,12 @@ Small units in the rooms bring in fresh air and extract stale air through the fa
 - **Needs**: a façade opening per room unit, no supply ducts
 - **Effect on the façade**: Every unit needs an opening in the façade with a grille outside, which weighs heavily on a protected façade. In return it avoids ducts through the interior (D3.5 Sec. 7.2.6).
 - 2 of 2 combinations meet CO₂ and comfort.
-- Primary energy of those: 31.6–56.5 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
+- Primary energy of those: 32–57 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
 - Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases.
 
 **Airflow principles**
 
-- **Room units, exhaust in the wet rooms (V15)**: Units with a heat exchanger supply and extract air in the main rooms; separate fans extract air from the wet rooms. In this building: room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC. 2 of 2 meet CO₂ and comfort, none mould-safe, 31.6–56.5 kWh/(m²·year).
+- **Room units, exhaust in the wet rooms (V15)**: Units with a heat exchanger supply and extract air in the main rooms; separate fans extract air from the wet rooms. In this building: room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC. 2 of 2 meet CO₂ and comfort, none mould-safe, 32–57 kWh/(m²·year).
 
 **Control strategies**
 
@@ -774,8 +775,8 @@ Small units in the rooms bring in fresh air and extract stale air through the fa
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Room units, exhaust in the wet rooms, Wet-room demand (V15 + C5) | room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC | Wet-room demand control of exhaust | 95.3 | 94.3 | 58.4 | 31.6 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
-| meets CO₂ and comfort | Room units, exhaust in the wet rooms, Continuous (V15 + C1) | room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC | Continuous (constant flow, 100 % design flow) | 97.6 | 94.2 | 58.5 | 56.5 ‡ | 0.85 | the bathroom (an interior room) is not mould-safe in any option; with the junctions of this envelope, another zone is not either | – |
+| meets CO₂ and comfort | Room units, exhaust in the wet rooms, Wet-room demand (V15 + C5) | room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC | Wet-room demand control of exhaust | 95 | 94 | 58 | 32 ‡ | > 1.00 | not mould-safe: the worst zone needs f > 1.00, which no junction reaches | – |
+| meets CO₂ and comfort | Room units, exhaust in the wet rooms, Continuous (V15 + C1) | room units with heat recovery in the living room, bedrooms and kitchen, exhaust in the bathroom and WC | Continuous (constant flow, 100 % design flow) | 98 | 94 | 59 | 57 ‡ | 0.85 | the bathroom (an interior room) is not mould-safe in any option; with the junctions of this envelope, another zone is not either | – |
 
 #### Mechanical exhaust with trickle vents: Wooden apartment building, unrenovated (as built), q50 = 6 m³/(h·m²)
 
@@ -786,12 +787,12 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 - **Needs**: exhaust ducts, and trickle vents as supply openings in the façade or the hallway
 - **Effect on the façade**: The trickle vents need openings in the façade or the windows. Vents built into existing roller shutter boxes avoid cutting the brickwork or the window frames, so they can also suit a higher heritage value (D3.5 Sec. 7.2.2).
 - 1 of 1 combinations meet CO₂ and comfort.
-- Primary energy of those: 64.8 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
+- Primary energy of those: 65 kWh/(m²·year) (‡: only the ventilation energy relative to the original state).
 - Thermal comfort is assumed to be acceptable by definition: the model uses ideal heaters, which always deliver the heat that is needed, so it does not assess the existing radiators. The values (94–96 %) are only reported. They use another indicator (class II of EN 16798-1 instead of the adaptive comfort model), so do not compare them with the 97 % of the Belgian cases.
 
 **Airflow principles**
 
-- **Conventional (V2)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: air inlet valves in the living room and bedrooms, exhaust in the kitchen, bathroom and WC. 1 of 1 meet CO₂ and comfort, none mould-safe, 64.8 kWh/(m²·year).
+- **Conventional (V2)**: Fresh air enters the living rooms, bedrooms and office; stale air leaves from the kitchen, bathroom and WC. On its way it passes the hallways, through the gaps under the doors. In this building: air inlet valves in the living room and bedrooms, exhaust in the kitchen, bathroom and WC. 1 of 1 meet CO₂ and comfort, none mould-safe, 65 kWh/(m²·year).
 
 **Control strategies**
 
@@ -806,4 +807,4 @@ Fans extract stale air and create a slight underpressure in the building. Fresh 
 
 | Status | Option | Concept | Control | Time in CO₂ Category II [% of occupied hours] | Thermal comfort [% of time] | Humidity, 90th percentile [%] | Primary energy use [kWh/(m²·year)] | Junction f needed | Mould | Why not |
 |---|---|---|---|---|---|---|---|---|---|---|
-| meets CO₂ and comfort | Conventional, Continuous (V2 + C1) | air inlet valves in the living room and bedrooms, exhaust in the kitchen, bathroom and WC | Continuous (constant flow, 100 % design flow) | 97.5 | 95.8 | 58.3 | 64.8 ‡ | 0.60 | the bathroom (an interior room) is not mould-safe in any option | – |
+| meets CO₂ and comfort | Conventional, Continuous (V2 + C1) | air inlet valves in the living room and bedrooms, exhaust in the kitchen, bathroom and WC | Continuous (constant flow, 100 % design flow) | 98 | 96 | 58 | 65 ‡ | 0.60 | the bathroom (an interior room) is not mould-safe in any option | – |

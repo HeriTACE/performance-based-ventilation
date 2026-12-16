@@ -149,7 +149,7 @@ td.st{font-weight:600}
 .panel text.sub{fill:var(--muted);font-size:10.5px}
 .panel .grid{stroke:var(--line);stroke-width:.75}
 .panel .met,.ckeys .met{fill:var(--good)}
-.base{stroke:var(--strong);stroke-width:3}
+.base{fill:var(--no);stroke:var(--strong)}
 .ring{fill:none;stroke:var(--fg);stroke-width:1.1}
 .lim{stroke:var(--fg);stroke-width:1.5;stroke-dasharray:3 3}
 .you{stroke:var(--sel);stroke-width:2}
@@ -251,7 +251,7 @@ function mould(o, c) {
   if (c.fj === null || o.fixed) return o.mould;
   const f = o.f.toFixed(2);
   if (c.fj >= o.f - 1e-9) return [true, "mould-safe", `mould-safe with your junctions: it needs f ≥ ${f}`];
-  if (c.fj > o.f - 0.01 + 1e-9) return [false, "at the limit for mould", `your junction (f = ${c.fj}) is at the limit: the f needed is ${f}, rounded to two decimals`];
+  if (c.fj > o.f - 0.01 + 1e-9) return [false, "at the limit for mould", `your junction (f = ${c.fj}) is at the limit: the f needed is ${f}, rounded up to two decimals`];
   return [false, "junctions need improving", `needs f ≥ ${f}, your weakest junction has f = ${c.fj}`];
 }
 // the result of a group of options in words, as count_text() and energy_text() in build_guide.py
@@ -267,8 +267,8 @@ function summary(s, c) {
     text: `${ok.length} of ${opts.length} meet CO₂ and comfort` +
       (ok.length && known ? `, ${safe.length || "none"} mould-safe${c.fj !== null ? " with your junctions" : ""}${limit ? `, ${limit} at the limit` : ""}` : "") +
       (fail ? `; ${fail} fail${fail === 1 ? "s" : ""} comfort` : ""),
-    energy: ok.length ? `energy from ${low(ok).toFixed(1)} kWh/(m²·year)${vent}` +
-      (known && safe.length && low(safe) > low(ok) ? `, mould-safe from ${low(safe).toFixed(1)}` : "") : ""};
+    energy: ok.length ? `energy from ${low(ok)} kWh/(m²·year)${vent}` +
+      (known && safe.length && low(safe) > low(ok) ? `, mould-safe from ${low(safe)}` : "") : ""};
 }
 // the options behind a text: one system or airflow principle, or for an envelope its simulated systems that are shown
 const group = el => el.closest(".node[data-col='2']") ?
@@ -420,7 +420,7 @@ function charts(sel) {
     .filter(([, rows]) => rows.length);
 }
 // marker shape = variant of the concept (circle 1, square 2, triangle 3, diamond 4), colour = control strategy,
-// open = thermal comfort below the requirement
+// open = thermal comfort below the requirement, grey pentagon = the building without ventilation system
 const SHAPES = [
   (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`,
   (x, y, r) => `M${x - r * .9} ${y - r * .9}h${r * 1.8}v${r * 1.8}h${-r * 1.8}z`,
@@ -429,18 +429,19 @@ const SHAPES = [
 ];
 const marker = (variant, colour, open, x, y) => `<path class="mk" d="${SHAPES[variant - 1](x, y, 5.5)}" fill="${colour}"/>` +
   (open ? `<path class="mk in" d="${SHAPES[variant - 1](x, y, 2.6)}"/>` : "");
+const pentagon = (x, y) => `<path class="base" d="M${[0, 1, 2, 3, 4].map(i => (x + 7 * Math.sin(i * 1.2566)).toFixed(1) + " " + (y - 7 * Math.cos(i * 1.2566)).toFixed(1)).join("L")}z"/>`;
 const ring = (x, y) => `<circle class="ring" cx="${x}" cy="${y}" r="8.5"/>`;  // mould needs attention
 const colourOf = o => o.st === "no" ? "var(--no)" : `var(--c${o.ctrl.slice(1)})`;
 const keyMark = (variant, colour, open) => `<svg width="15" height="15">${marker(variant, colour, open, 7.5, 7.5)}</svg> `;
-const fmt = (k, v) => v === null || v === undefined ? "–" : k === "f" ? v.toFixed(2) : v.toFixed(1);
+const fmt = (k, v) => v === null || v === undefined ? "–" : k === "f" ? v.toFixed(2) : String(v);
 // a value as in the matrix: > lower bound, ≈ approximate, ‡ primary energy of the ventilation energy only
 const val = (m, o) => m.k === "f" && o.fgt ? `> ${o.f.toFixed(2)}` :
   (m.k === "pe" && o.lower ? ">" : "") + ((m.k === "co2" || m.k === "comfort") && o.approx ? "≈" : "") +
   fmt(m.k, o[m.k]) + (m.k === "pe" && o.vent ? " ‡" : "") + (m.k === "rh90" && o.rhhigh ? " (high humidity)" : "");
 const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + "…" : t;
-function niceTicks(lo, hi, n) {
-  const step0 = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(step0)));
-  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= step0);
+function niceTicks(lo, hi, n, unit) {
+  const step0 = Math.max((hi - lo) / n, unit), mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= step0 - 1e-9);
   const out = [];
   for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
   return out;
@@ -468,12 +469,12 @@ function renderCompare() {
     [...new Set(all.filter(o => o.variant === v).map(o => esc(o.concept)))].join(" / ")));
   if (all.some(o => o.st === "comfort")) keys.push(keyMark(1, "var(--no)", true) + "open: fails comfort, below the requirement");
   if (all.some(o => !mould(o, c)[0])) keys.push(`<svg width="19" height="19">${marker(1, "var(--no)", false, 9.5, 9.5)}${ring(9.5, 9.5)}</svg> ring: mould needs attention${c.fj !== null ? " with your junctions" : ""}`);
-  if (sel.some(s => s.base && !s.opts.every(o => o.vent))) keys.push(line("base") + "the same building without ventilation system, which misses the CO₂ requirement" + (sel.some(s => s.proxy) ? "; for an indication, with that other envelope" : ""));
+  if (sel.some(s => s.base && !s.opts.every(o => o.vent))) keys.push(`<svg width="17" height="17">${pentagon(8.5, 8.5)}</svg> ` + "the same building without ventilation system, which misses the CO₂ requirement" + (sel.some(s => s.proxy) ? "; for an indication, with that other envelope" : ""));
   if (sel.some(s => s.proxy)) keys.push(`<svg width="15" height="15"><g class="proxy">${marker(1, "var(--no)", false, 7.5, 7.5)}</g></svg> dashed, lighter: indication, results with another envelope`);
-  keys.push("faded: does not fit your constraints", line("lim") + `requirement; for humidity a good reference (${sel[0].limits.rh90} %), not a requirement`, '<svg width="16" height="12"><rect class="met" width="16" height="12" rx="2"/></svg> green area: requirement met, or humidity better than the reference');
+  keys.push("faded: does not fit your constraints", line("lim") + `requirement, half a unit to the left because a value equal to it is enough; for humidity a good reference (${sel[0].limits.rh90} %), not a requirement`, '<svg width="16" height="12"><rect class="met" width="16" height="12" rx="2"/></svg> green area: requirement met, or humidity better than the reference');
   if (c.fj !== null) keys.push(line("you") + `your junction f (${c.fj})`);
   if (all.some(o => o.lower || o.fgt)) keys.push("‹ the real value lies further left: energy is a lower bound (existing radiators too small), or no junction reaches the f needed");
-  keys.push(...[...new Set(all.flatMap(o => o.notes))].map(esc), "every axis: worse to the left, better to the right");
+  keys.push(...[...new Set(all.flatMap(o => o.notes))].map(esc), "markers stacked or side by side have the same value", "every axis: worse to the left, better to the right");
   h += '<div class="ckeys">' + keys.map(k => `<span>${k}</span>`).join("") + "</div>";
   const list = charts(sel);
   h += list.map(([m], i) => `<div class="panel"><div class="ttl">${m.t} [${m.u}] <small>${m.better} is better</small></div><div id="p${i}"></div></div>`).join("");
@@ -484,8 +485,8 @@ function renderCompare() {
   sel.forEach(s => {
     const ok = s.opts.filter(o => fits(o, c)[0]);
     const safe = ok.filter(o => mould(o, c)[0]), unknown = s.proxy && c.fj === null;
-    const best = l => { const b = l.slice().sort((a, b) => a.pe - b.pe)[0];
-      return b ? `${esc(b.name)} (${esc(b.code)}): ${esc(val(METRICS[0], b))}` : "none"; };
+    const best = l => { const b = l.filter(o => o.pe === Math.min(...l.map(p => p.pe)));  // all options that tie
+      return b.length ? `${esc(val(METRICS[0], b[0]))}: ` + b.map(o => `${esc(o.name)} (${esc(o.code)})`).join("; ") : "none"; };
     h += `<tr><td>${esc(what(s))}</td><td>${esc(s.case + ind(s))}</td>` +
       `<td class="n">${ok.length} of ${s.opts.length}</td><td class="n">${unknown ? "–" : safe.length}</td><td>${best(ok)}</td><td>${unknown ? `– (${esc(s.opts[0].mould[1])})` : best(safe)}</td>` +
       `<td class="n">${(() => { const k = ok.filter(o => o.f !== null).sort((a, b) => a.f - b.f || a.fgt - b.fgt);
@@ -504,50 +505,65 @@ function renderCompare() {
   list.forEach(([m, rows], i) => drawPanel($("p" + i), m, rows, c));
 }
 function drawPanel(el, m, sel, c) {
-  const W = Math.max(520, el.clientWidth), L = 300, R = 24, RH = 40, top = 6, H = top + RH * sel.length + 26;
+  const W = Math.max(520, el.clientWidth), L = 300, R = 24, top = 6, unit = m.k === "f" ? .01 : 1;  // the precision of a result
   const vals = sel.flatMap(s => s.opts.map(o => o[m.k])).filter(v => v !== null && v !== undefined)
     .concat(m.lim ? sel.map(s => s.limits[m.lim]).filter(v => v != null) : [])
     .concat(m.you && c.fj !== null ? [c.fj] : [])
     .concat(m.k === "pe" ? sel.map(s => s.opts.every(o => o.vent) ? null : s.base).filter(v => v != null) : []);
   if (!vals.length) { el.innerHTML = '<p class="hint">Not yet available for the selected systems.</p>'; return; }
   let lo = Math.min(...vals), hi = Math.max(...vals);
-  const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad;
+  const pad = Math.max((hi - lo) * 0.06, unit * .6); lo -= pad; hi += pad;
   // better to the right: axes where lower is better run from high (left) to low (right)
   const flip = m.better === "lower", x = v => L + (flip ? hi - v : v - lo) / (hi - lo) * (W - L - R);
-  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(m.t)} per option, one row per system">`;
-  sel.forEach((sy, r) => {  // the good side of the line, per row: a case without a requirement (Estonian comfort) has none
-    const v = sy.limits[m.lim];
-    if (m.lim && v != null) s += `<rect class="met" x="${x(v)}" y="${top + RH * r}" width="${W - R - x(v)}" height="${RH}"/>`;
+  const xl = v => x(v + (flip ? .5 : -.5));  // a limit: half a unit to the left, so a value that equals it lies on the good side
+  // Equal values form a cluster: up to three high, then wider as far as the room of one unit on the axis allows, then
+  // higher. A row is as high as its largest cluster.
+  const D = 13, cols = Math.max(1, Math.floor((W - L - R) / (hi - lo) * unit * .9 / D));
+  const wide = g => Math.min(cols, Math.ceil(g.length / 3)), high = g => Math.ceil(g.length / wide(g));
+  let bottom = top;
+  const rows = sel.map(sy => {
+    const items = sy.opts.map((o, j) => ({o, j, v: o[m.k]}));
+    if (m.k === "pe" && sy.base && !sy.opts.every(o => o.vent)) items.push({v: sy.base});
+    const same = {};
+    items.filter(i => i.v != null).forEach(i => (same[i.v] ??= []).push(i));
+    const groups = Object.values(same), rh = Math.max(40, ...groups.map(g => high(g) * D + 12)), cy = bottom + rh / 2;
+    bottom += rh;
+    groups.forEach(g => g.forEach((i, k) => {
+      const w = wide(g), line = Math.floor(k / w), n = Math.min(w, g.length - line * w);
+      i.x = x(i.v) + (k % w - (n - 1) / 2) * D;
+      i.y = cy + (line - (high(g) - 1) / 2) * D;
+      i.r = g.length > 1 ? 7 : 12;  // pointer area
+    }));
+    return {sy, cy, rh, items: groups.flat()};
   });
-  niceTicks(lo, hi, 6).forEach(t => {
-    s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${top + RH * sel.length}"/>` +
+  const H = bottom + 26;
+  let s = `<svg width="${W}" height="${H}" role="img" aria-label="${esc(m.t)} per option, one row per system">`;
+  rows.forEach(({sy, cy, rh}) => {  // the good side of the line, per row: a case without a requirement (Estonian comfort) has none
+    const v = sy.limits[m.lim];
+    if (m.lim && v != null) s += `<rect class="met" x="${xl(v)}" y="${cy - rh / 2}" width="${W - R - xl(v)}" height="${rh}"/>`;
+  });
+  niceTicks(lo, hi, 6, unit).forEach(t => {
+    s += `<line class="grid" x1="${x(t)}" x2="${x(t)}" y1="${top}" y2="${bottom}"/>` +
       `<text x="${x(t)}" y="${H - 8}" text-anchor="middle">${m.k === "f" ? t.toFixed(2) : t}</text>`;
   });
-  sel.forEach((sy, r) => {
-    const cy = top + RH * r + RH / 2;
+  rows.forEach(({sy, cy, rh, items}) => {
     s += `<text class="lab" x="0" y="${cy - 2}">${esc(cut(sy.name, 40))}</text>` +
       `<text class="sub" x="0" y="${cy + 11}">${esc(cut(sy.case_code + (sy.proxy ? ` · indication, results with ${sy.proxy}` : "") + " · " + (sy.sys ? sy.sys + " · " : "") + sy.case, 52))}</text>`;
     if (sy.opts.every(o => o[m.k] === null || o[m.k] === undefined))
       s += `<text x="${L + 4}" y="${cy + 4}">not yet available</text>`;
     if (m.lim && sy.limits[m.lim] != null)
-      s += `<line class="lim" x1="${x(sy.limits[m.lim])}" x2="${x(sy.limits[m.lim])}" y1="${cy - RH / 2 + 3}" y2="${cy + RH / 2 - 3}"><title>${m.ref ? "good reference, not a requirement" : "limit of this case"}: ${sy.limits[m.lim]} %</title></line>`;
-    if (m.k === "pe" && sy.base && !sy.opts.every(o => o.vent))
-      s += `<line class="base" x1="${x(sy.base)}" x2="${x(sy.base)}" y1="${cy - RH / 2 + 5}" y2="${cy + RH / 2 - 5}"><title>without ventilation system: ${sy.base} kWh/(m²·year)</title></line>`;
-    // options with the same value are spread a little vertically so none hides another
-    const seen = {};
-    sy.opts.forEach((o, j) => {
-      if (o[m.k] === null || o[m.k] === undefined) return;
-      const v = o[m.k], key = v.toFixed(m.k === "f" ? 2 : 1), n = seen[key] = (seen[key] || 0) + 1;
-      const dy = n === 1 ? 0 : (n % 2 ? 1 : -1) * Math.ceil((n - 1) / 2) * 5;
-      s += `<circle class="hit" tabindex="0" cx="${x(v)}" cy="${cy + dy}" r="12" data-s="${sy.id}" data-o="${j}"/>` +
-        `<g class="${(blocked(o, c) ? "out " : "") + (sy.proxy ? "proxy" : "")}">${marker(o.variant, colourOf(o), o.st === "comfort", x(v), cy + dy)}` +
-        (mould(o, c)[0] ? "" : ring(x(v), cy + dy)) +
+      s += `<line class="lim" x1="${xl(sy.limits[m.lim])}" x2="${xl(sy.limits[m.lim])}" y1="${cy - rh / 2 + 3}" y2="${cy + rh / 2 - 3}"><title>${m.ref ? "good reference, not a requirement" : "limit of this case"}: ${sy.limits[m.lim]} %</title></line>`;
+    items.forEach(({o, j, v, x: px, y: py, r}) => {
+      if (!o) { s += `<g>${pentagon(px, py)}<title>without ventilation system: ${v} kWh/(m²·year)</title></g>`; return; }
+      s += `<circle class="hit" tabindex="0" cx="${px}" cy="${py}" r="${r}" data-s="${sy.id}" data-o="${j}"/>` +
+        `<g class="${(blocked(o, c) ? "out " : "") + (sy.proxy ? "proxy" : "")}">${marker(o.variant, colourOf(o), o.st === "comfort", px, py)}` +
+        (mould(o, c)[0] ? "" : ring(px, py)) +
         ((m.k === "pe" && o.lower) || (m.k === "f" && o.fgt) ?  // the real value lies further left
-          `<path d="M${x(v) - 9} ${cy + dy - 3} l-4 3 l4 3" fill="none" stroke="var(--fg)" stroke-width="1.5"/>` : "") + "</g>";
+          `<path d="M${px - 9} ${py - 3} l-4 3 l4 3" fill="none" stroke="var(--fg)" stroke-width="1.5"/>` : "") + "</g>";
     });
   });
   if (m.you && c.fj !== null)
-    s += `<line class="you" x1="${x(c.fj)}" x2="${x(c.fj)}" y1="${top - 4}" y2="${top + RH * sel.length + 4}"><title>your junction f</title></line>`;
+    s += `<line class="you" x1="${x(c.fj)}" x2="${x(c.fj)}" y1="${top - 4}" y2="${bottom + 4}"><title>your junction f</title></line>`;
   el.innerHTML = s + "</svg>";
   el.querySelectorAll(".hit").forEach(dot => {
     const show = ev => {

@@ -22,6 +22,7 @@ import tomllib
 import zipfile
 import xml.etree.ElementTree as ET
 from collections import Counter
+from math import floor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -68,6 +69,13 @@ def num(s):
     return float(m.group().replace(",", ".")) if m else None
 
 
+def whole(s):
+    """A result as a whole number, halves up (round() would give 94 for 94.5): the models cannot resolve smaller
+    differences, so D3.5 rounds a result before it compares it with a limit (Section 7.4.4)."""
+    v = num(s)
+    return None if v is None else floor(v + 0.5)
+
+
 def parse(rows):
     head = rows[0]
     idx = {}
@@ -90,8 +98,8 @@ def parse(rows):
             envelope=re.sub(r"^BS(\d+)_RB$", r"RB\1", arch[2] or "as built"),  # D2.1 writes BS1_RB, D3.5 RB1
             hv=["HV" + h for h in re.split(r"[;/,\s]+", g("hv").replace("HV", "")) if h],
             q50=num(g("q50")), concept=vent[1] + (vent[2] or ""), base=vent[1], window=vent[3],
-            control=g("ctrl"), co2=num(g("co2")), comfort=num(g("comfort")), comfort_mark="*" in g("comfort"),
-            rh10=num(g("rh10")), rh90=num(g("rh90")), pe=num(g("pe")), pe_lower=">" in g("pe"),
+            control=g("ctrl"), co2=whole(g("co2")), comfort=whole(g("comfort")), comfort_mark="*" in g("comfort"),
+            rh10=whole(g("rh10")), rh90=whole(g("rh90")), pe=whole(g("pe")), pe_lower=">" in g("pe"),
             pe_vent="‡" in g("pe"), approx="≈" in g("co2") + g("comfort"),
             f1=float(f_vals[0].replace(",", ".")) if f_vals else None,
             f1_str=f_vals[0].replace(",", ".") if f_vals else None,  # as written, e.g. 0.60
@@ -144,7 +152,7 @@ def fixed(r, cfg):
 def mould(r, cfg, f=None):
     """Mould verdict of a row: (mould-safe?, few words, sentence). Without f, with the junctions of the simulated envelope:
     the † of the matrix. With f, the weakest junction of the designer's building against the critical f of the worst zone
-    (class 1), as in D3.5 Chapter 10. The critical f has two decimals, so just below it is "at the limit".
+    (class 1), as in D3.5 Chapter 10. The critical f is rounded up to two decimals, so just below it is "at the limit".
     mould() in guide_template.html follows the same rule for the f that a reader fills in."""
     if fix := fixed(r, cfg):
         return False, *fix
@@ -154,7 +162,7 @@ def mould(r, cfg, f=None):
     if f >= r["f1"] - 1e-9:
         return True, "mould-safe", f"mould-safe with your junctions: it needs f ≥ {r['f1_str']}"
     if f > r["f1"] - 0.01 + 1e-9:
-        return False, "at the limit for mould", f"your junction (f = {f:g}) is at the limit: the f needed is {r['f1_str']}, rounded to two decimals"
+        return False, "at the limit for mould", f"your junction (f = {f:g}) is at the limit: the f needed is {r['f1_str']}, rounded up to two decimals"
     return False, "junctions need improving", f"needs f ≥ {r['f1_str']}, your weakest junction has f = {f:g}"
 
 
@@ -164,12 +172,12 @@ def score(rows, cfg, junction_override=None):
         r["fails"] = []
         r["pe_vent"] = r["pe_vent"] or r["archetype"] in cfg["criteria"].get("energy_relative", [])
         if r["co2"] < cfg["criteria"]["co2_min"]:
-            r["fails"].append(("IAQ", f"CO₂ Cat. II {r['co2']:.1f} % < {cfg['criteria']['co2_min']:g} %"))
+            r["fails"].append(("IAQ", f"CO₂ Cat. II {r['co2']} % < {cfg['criteria']['co2_min']:g} %"))
         limit = comfort_limit(r["archetype"], r["envelope"], cfg)
         if limit is not None:
             low = r["comfort"] < limit
             if low:
-                r["fails"].append(("comfort", f"comfort {r['comfort']:.1f} % < {limit:g} %"))
+                r["fails"].append(("comfort", f"comfort {r['comfort']} % < {limit:g} %"))
             if r["comfort_mark"] != low:
                 warnings.append(f"row {r['num']}: comfort marker (*) in the matrix disagrees with the limit of {limit:g} %")
         kinds = {k for k, _ in r["fails"]}
@@ -268,8 +276,15 @@ def variant(r, cfg):
 
 
 def rank(rows):
+    """Best first: by status, then energy. Equal energy (whole numbers) is a tie: mould-safe first, then the lowest f needed."""
     order = {"ok": 0, "comfort": 1, "no": 2}
-    return sorted(rows, key=lambda r: (order[r["status"]], r["pe"]))
+    return sorted(rows, key=lambda r: (order[r["status"]], r["pe"], not r["mould"][0], r["f1"] or 9))
+
+
+def lowest(rows, cfg):
+    """The lowest energy use in a list of rows, with every option that has it."""
+    best = [r for r in rank(rows) if r["pe"] == min(x["pe"] for x in rows)]
+    return f"{fmt_pe(best[0])} kWh/(m²·year) with " + "; ".join(named(r, cfg) for r in best)
 
 
 # ------------------------------------------------------------------ graph
@@ -306,9 +321,9 @@ def energy_text(rows):
     ok = [r for r in rows if r["status"] == "ok"]
     if not ok:
         return ""
-    low, safe = min(ok, key=lambda r: r["pe"]), [r["pe"] for r in ok if r["mould"][0]]
-    return (f"energy from {low['pe']:.1f} kWh/(m²·year)" + (" ‡" if low.get("pe_vent") else "")
-            + (f", mould-safe from {min(safe):.1f}" if safe and min(safe) > low["pe"] else ""))
+    low, safe = min(r["pe"] for r in ok), [r["pe"] for r in ok if r["mould"][0]]
+    return (f"energy from {low} kWh/(m²·year)" + (" ‡" if ok[0].get("pe_vent") else "")
+            + (f", mould-safe from {min(safe)}" if safe and min(safe) > low else ""))
 
 
 def without_ventilation(arch, env, cfg):
@@ -356,13 +371,13 @@ def attach_principles(node, cfg):
 def fmt_pe(r):
     """> lower bound (existing radiators too small); ‡ primary energy of the ventilation energy relative to the
     original state (Estonian case)."""
-    return (">" if r["pe_lower"] else "") + f"{r['pe']:.1f}" + (" ‡" if r.get("pe_vent") else "")
+    return (">" if r["pe_lower"] else "") + f"{r['pe']}" + (" ‡" if r.get("pe_vent") else "")
 
 
 def fmt_rh(r, cfg):
     if r["rh90"] is None:
         return "–"
-    return f"{r['rh90']:.1f}" + (" (high humidity)" if r["rh90"] > cfg["criteria"]["rh90_high"] else "")
+    return f"{r['rh90']}" + (" (high humidity)" if r["rh90"] > cfg["criteria"]["rh90_high"] else "")
 
 
 MARKS = {  # explained in the tooltip of an option and below the table in its window
@@ -417,7 +432,7 @@ def explain_case(node, cfg, q50):
     rh = [r["rh90"] for r in rows if r["rh90"] is not None]
     if rh:
         high = cfg["criteria"]["rh90_high"]
-        node.why.append(f"Humidity (RH90, reported only): {min(rh):.1f}–{max(rh):.1f} %, above {high:g} % in "
+        node.why.append(f"Humidity (RH90, reported only): {min(rh)}–{max(rh)} %, above {high:g} % in "
                         f"{sum(x > high for x in rh)} of {len(rh)} combinations"
                         + (f" ({case_of(c['archetype'], c['envelope'], cfg).get('rh90_note', 'high humidity')})"
                            if max(rh) > high else "") + ".")
@@ -427,17 +442,15 @@ def explain_case(node, cfg, q50):
     if not ok:
         node.why.append("No combination meets CO₂ and comfort in this case.")
         return
-    low = min(ok, key=lambda r: r["pe"])
-    node.why.append(f"Lowest energy: {named(low, cfg)}, {fmt_pe(low)} kWh/(m²·year), {family_of(low['base'], cfg)}.")
+    node.why.append(f"Lowest energy: {lowest(ok, cfg)}.")
     safe, open_ = [r for r in ok if r["mould"][0]], [r for r in ok if not fixed(r, cfg)]
     node.why.append(f"Mould, with the junctions of this envelope: {len(safe) or 'none'} of the {len(ok)} combinations that meet CO₂ and "
                     f"comfort {'is' if len(safe) < 2 else 'are'} mould-safe in every zone that was assessed"
                     + ("." if safe or not open_ else "; improve the junctions first."))
-    if safe and min(safe, key=lambda r: r["pe"]) is not low:
-        best = min(safe, key=lambda r: r["pe"])
-        node.why.append(f"Lowest energy of the mould-safe ones: {named(best, cfg)}, {fmt_pe(best)} kWh/(m²·year).")
+    if safe and len(safe) < len(ok):
+        node.why.append(f"Lowest energy of the mould-safe ones: {lowest(safe, cfg)}.")
     if open_:
-        robust = min(open_, key=lambda r: r["f1"])
+        robust = min(open_, key=lambda r: (r["f1"], r["pe"]))
         node.why.append(f"Least demanding for the junctions: {named(robust, cfg)} (needs f ≥ {robust['f1_str']}, "
                         f"{fmt_pe(robust)} kWh/(m²·year)).")
     if n := sum(r["f1"] is None for r in ok):
@@ -450,10 +463,11 @@ def explain_case(node, cfg, q50):
         grp = [r for r in ok if (r["concept"], r["window"]) == key]
         if len(grp) > 1:
             n += 1
-            wins[min(grp, key=lambda r: r["pe"])["control"]] += 1
+            wins.update({r["control"] for r in grp if r["pe"] == min(x["pe"] for x in grp)})
     if n:
-        node.why.append("Control strategy: " + ", ".join(f"{nm(cfg, 'controls', k)} ({k}) is cheapest in {v} of {n} concepts"
-                                                         for k, v in wins.most_common()) + ".")
+        node.why.append("Control strategy: lowest energy with " + ", ".join(
+            f"{nm(cfg, 'controls', k)} ({k}) in {v} of {n} concepts" for k, v in wins.most_common())
+            + (" (a tie counts for both)" if wins.total() > n else "") + ".")
 
 
 def explain_family(node, cfg, fam, rows):
@@ -490,8 +504,8 @@ def explain_family(node, cfg, fam, rows):
 
 
 def pe_range(pes):
-    lo, hi = f"{min(pes):.1f}", f"{max(pes):.1f}"
-    return (lo if lo == hi else f"{lo}–{hi}") + " kWh/(m²·year)"
+    lo, hi = min(pes), max(pes)
+    return (f"{lo}" if lo == hi else f"{lo}–{hi}") + " kWh/(m²·year)"
 
 
 def airtightness(arch, q50, cfg):
@@ -632,8 +646,8 @@ def row_cells(r, cfg):
     what = concept + (f"; {win}" if win else "")
     why = "; ".join(t for _, t in r["fails"]) or "–"
     ax = "≈" if r.get("approx") else ""
-    return [named(r, cfg), what, cfg["controls"].get(r["control"], r["control"]), f"{ax}{r['co2']:.1f}",
-            "–" if r["comfort"] is None else f"{ax}{r['comfort']:.1f}", fmt_rh(r, cfg), fmt_pe(r), fmt_f(r),
+    return [named(r, cfg), what, cfg["controls"].get(r["control"], r["control"]), f"{ax}{r['co2']}",
+            "–" if r["comfort"] is None else f"{ax}{r['comfort']}", fmt_rh(r, cfg), fmt_pe(r), fmt_f(r),
             r["mould"][2], why]
 
 
@@ -755,8 +769,8 @@ def to_html(root, cfg):
                   f'<small>{e(label(r, cfg))}{"<br>" + e(why) if why else ""}'
                   f'<span class="m">{"" if like or r["mould"][0] else e(r["mould"][1])}</span></small></td>'
                   + "".join(f'<td class="n">{e(v)}</td>' for v in (
-                      fmt_pe(r), f"{ax}{r['co2']:.1f}", "–" if r["comfort"] is None else f"{ax}{r['comfort']:.1f}",
-                      "–" if r["rh90"] is None else f"{r['rh90']:.1f}", fmt_f(r))) + "</tr>")
+                      fmt_pe(r), f"{ax}{r['co2']}", "–" if r["comfort"] is None else f"{ax}{r['comfort']}",
+                      "–" if r["rh90"] is None else f"{r['rh90']}", fmt_f(r))) + "</tr>")
         h += "</table>" + "".join(f'<p class="hint small">{e(k)}: {e(MARKS[k])}</p>' for k in marked)
         h += "".join(f'<p class="hint small">{e(w)}</p>' for _, w in box_notes(grp))
         h += ("<details><summary>The control strategies</summary><ul>" + "".join(

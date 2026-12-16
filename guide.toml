@@ -13,13 +13,14 @@ status_text = "Work in progress on deliverable D3.5: the results and recommendat
 funding = "Funded by the European Union. Views and opinions expressed are however those of the author(s) only and do not necessarily reflect those of the European Union or the European Research Executive Agency. Neither the European Union nor the granting authority can be held responsible for them. Grant Agreement n°101138672."
 
 # ---------------------------------------------------------------- criteria
-# The same two requirements for every case (D3.5 Annex B). RH90, RH10 and the critical f are reported, not used to
+# The same two requirements for every case (D3.5 Annex B). Results are whole numbers: the script rounds them, halves up,
+# before it compares them with a limit (96.98 counts as 97, 94.6 as 95). RH90, RH10 and the critical f are reported, not used to
 # exclude a combination.
 [criteria]
 co2_min = 95.0          # % of occupied hours in CO2 Category II
 comfort_min = 97.0      # % comfortable hours, occupant with the lowest value
 rh90_good = 70.0        # % RH90; good reference, a line in the Compare chart, not a requirement
-rh90_high = 80.0        # % RH90; above this, the value gets a note
+rh90_high = 80.0        # % RH90; above this (whole numbers, so from 81), the value gets a note
 # Archetypes whose energy is the primary energy of the ventilation energy relative to the original state, not the
 # total primary energy of the building: their values get the mark ‡.
 energy_relative = ["EE-A1"]
@@ -42,7 +43,7 @@ remarks = [{ short = "thermal comfort: assumed acceptable by definition (ideal h
 [baseline_energy]
 "BE-A1 RB3" = 37
 "BE-A1 RB1" = 74
-"BE-A4 RB2" = 54.5
+"BE-A4 RB2" = 55
 
 # ---------------------------------------------------------------- mould
 # Mould does not exclude an option, but its verdict stands next to CO₂ and comfort everywhere. By default it holds for the
@@ -383,7 +384,7 @@ source = "D3.5 Table B.5 note †"
 
 [[principle]]
 archetype = "EE-A1"
-text = "Compared with the original state, the heat need of the building rises by 33 % with mechanical exhaust, 27 % with room units and Continuous control, 14 % with room units and wet-room demand control, and 5.4 % with a flat unit with heat recovery (internal doors open). Room units lose most of their advantage because the WC and bathroom exhaust draws in unheated outdoor air; demand control of that exhaust halves the increase."
+text = "Compared with the original state, the heat need of the building rises by 33 % with mechanical exhaust, 27 % with room units and Continuous control, 14 % with room units and wet-room demand control, and 5 % with a flat unit with heat recovery (internal doors open). Room units lose most of their advantage because the WC and bathroom exhaust draws in unheated outdoor air; demand control of that exhaust halves the increase."
 source = "D3.5 Sec. 8.4.4"
 
 [[principle]]

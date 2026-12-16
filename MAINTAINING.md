@@ -30,6 +30,9 @@ optionally the f-value of their critical junction and the system families that a
 
 ## How the script judges a row
 
+The script first rounds every result to a whole number, halves up (`whole()`), also when the matrix holds decimals; the
+page shows the same whole numbers. The critical f keeps two decimals (rounded up in D3.5) and q50 one.
+
 - **meets CO₂ and comfort**: CO₂ Cat. II ≥ `co2_min` and comfort ≥ `comfort_min` (`[criteria]` in `guide.toml`, the same
   for every case). RH90 is reported, not used to exclude.
 - **fails comfort only**: acceptable IAQ, but the existing radiators are too small.
@@ -46,7 +49,7 @@ A case with `comfort_checked = false` in `[criteria.cases."<archetype> <envelope
 `note` says why. `remarks` there hold what every reader of the case must know, such as a zone that is not counted: they
 show in the boxes, windows and Compare. `[baseline_energy]` gives the energy use without ventilation system. Archetypes in `energy_relative` get the mark ‡ on their energy. Rows without an envelope scenario get the envelope `as built`. Heritage names
 come from `[heritage_by_country.<country>]`, falling back to `[heritage]`. Within a system, options are ranked by
-status, then by energy. The script warns when the `*` marker in the matrix disagrees with the comfort
+status, then by energy; a tie goes to the mould-safe option, then to the lowest critical f (`rank()`). The script warns when the `*` marker in the matrix disagrees with the comfort
 limit.
 
 ## Updating the results
@@ -54,6 +57,8 @@ limit.
 1. Update Table B.5 in the deliverable. Copy the Word file first if it is open (Word locks it), then:
    `python build_guide.py --docx copy.docx --write-tsv`. This stores the table in `selection_matrix.tsv` and
    rebuilds `out/`. Check `git diff selection_matrix.tsv`: only the rows you changed should differ.
+   The table should hold whole numbers rounded from the original results: rounding a value that was already rounded
+   can be one off (98.46 → 98.5 → 99).
 2. Read the warnings it prints. When a criterion does not apply to a new case, or its energy is not the total
    primary energy, say so in `[criteria]` of `guide.toml`. Check the counts in the README table and the principles
    against the new results.
@@ -74,8 +79,7 @@ limit.
    and its one-line description to `[variant_help]`. Use the names of D3.5 Section 7.2, not "variant 2".
 7. When a system is possible with an envelope but was not simulated with it, list it in `[[not_simulated]]`, so the page
    shows it as a dashed box; remove it there once the matrix has its results. An envelope without any results, such as RB2
-   for BE-A1 (HV3.2), also needs `hv` there. The build warns when such a heritage value still has results in the matrix:
-   D3.5 Table B.5 listed HV3.2 under RB1 until it is corrected in Word, so `--write-tsv` would bring it back.
+   for BE-A1 (HV3.2), also needs `hv` there. The build warns when such a heritage value still has results in the matrix.
    `[[left_out]]` lists systems that the page does not offer for a heritage value, even when they were simulated (now:
    decentralised units for the Belgian HV2, HV3.2 and HV3.3). Their results stay in the matrix and in `scored_matrix.csv`.
 8. Give a new airflow principle a text, and where useful a strong point (`plus`) and point of attention (`minus`) per code,
